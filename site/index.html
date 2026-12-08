@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Castoff Matchmaker | Castoff Pet Rescue</title>
+  <link rel="icon" type="image/png" href="images/cpr_logo.png" />
+  <style>
+    :root {
+      --deep-violet: #2a1640;
+      --violet: #49256f;
+      --lilac: #cab6e1;
+      --lilac-soft: #f5f0fb;
+      --mango: #ff6d4d;
+      --mango-dark: #e65535;
+      --white: #ffffff;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text-dark: #1f1230;
+      --muted: #5d4b75;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--deep-violet) 0%, #3a1d5a 100%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 32px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      padding: 2px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--lilac);
+    }
+
+    .mute-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(202, 182, 225, 0.35);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(14, 5, 25, 0.35);
+    }
+
+    /* Start screen */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-avatars {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    .hero-avatars img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 12px rgba(42, 22, 64, 0.2);
+      margin-left: -12px;
+    }
+
+    .hero-avatars img:first-child { margin-left: 0; }
+
+    .hero h2 {
+      font-size: 1.5rem;
+      color: var(--deep-violet);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 400px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--lilac-soft);
+      color: var(--violet);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--mango);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(255, 109, 77, 0.35);
+    }
+
+    .btn-primary:hover { background: var(--mango-dark); }
+
+    .btn-secondary {
+      background: var(--violet);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: var(--lilac-soft);
+      color: var(--deep-violet);
+      border: 2px solid var(--lilac);
+    }
+
+    /* HUD */
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hud-box {
+      background: var(--lilac-soft);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--deep-violet);
+    }
+
+    .hud-val.urgent { color: var(--red); }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: #e9dff4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--mango), var(--violet));
+      transition: width 0.2s linear;
+    }
+
+    /* Adopter prompt */
+    .adopter-card {
+      background: linear-gradient(135deg, #2a1640 0%, #49256f 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .adopter-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--mango);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .adopter-text {
+      font-size: 0.96rem;
+      line-height: 1.42;
+      font-weight: 500;
+    }
+
+    /* Pet options */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pet-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 2px solid #e4d8f2;
+      border-radius: 16px;
+      padding: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    }
+
+    .pet-btn:hover:not(:disabled) {
+      border-color: var(--violet);
+      background: #faf7fe;
+    }
+
+    .pet-btn:active:not(:disabled) { transform: scale(0.99); }
+
+    .pet-btn.correct {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .pet-btn.wrong {
+      border-color: var(--red);
+      background: #fef2f2;
+    }
+
+    .pet-btn:disabled { cursor: default; }
+
+    .pet-photo {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .pet-info { flex: 1; min-width: 0; }
+
+    .pet-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pet-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--deep-violet);
+    }
+
+    .pet-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pet-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pet-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--lilac-soft);
+      color: var(--violet);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Feedback banner */
+    .feedback {
+      margin-top: 12px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: #ecfdf5; border: 1px solid #86efac; color: #14532d; }
+    .feedback.no { background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    .feedback strong { display: block; margin-bottom: 3px; font-size: 0.94rem; }
+
+    .next-wrap { margin-top: 12px; display: none; }
+    .next-wrap.show { display: block; }
+
+    /* Results */
+    .result-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      background: var(--lilac-soft);
+      color: var(--violet);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--deep-violet);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .spotlight {
+      background: var(--lilac-soft);
+      border: 2px solid var(--lilac);
+      border-radius: 18px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .spotlight-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--mango-dark);
+      margin-bottom: 8px;
+    }
+
+    .spotlight-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-top img {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--white);
+      flex-shrink: 0;
+    }
+
+    .spotlight-top h3 {
+      font-size: 1.15rem;
+      color: var(--deep-violet);
+    }
+
+    .spotlight-top .fee {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--violet);
+      margin: 2px 0 4px;
+    }
+
+    .spotlight-blurb {
+      font-size: 0.84rem;
+      color: var(--text-dark);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cta-row .btn {
+      font-size: 0.86rem;
+      padding: 11px 10px;
+    }
+
+    .share-toast {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--violet);
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--lilac);
+      line-height: 1.5;
+      padding: 4px 8px;
+    }
+
+    .footer a { color: var(--white); font-weight: 600; }
+
+    .footer-badge {
+      width: 140px;
+      margin: 8px auto 4px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      background: var(--lilac-soft);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--violet);
+      color: var(--white);
+      box-shadow: 0 3px 8px rgba(42, 22, 64, 0.2);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fallConfetti 1.5s ease-out forwards;
+    }
+
+    @keyframes fallConfetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(95vh) rotate(540deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <img src="images/cpr_logo.png" alt="Castoff Pet Rescue logo" />
+        <div class="brand-text">
+          <h1>Castoff Matchmaker</h1>
+          <span>CPR saves lives.</span>
+        </div>
+      </div>
+      <button id="muteBtn" class="mute-btn" type="button">Sound: On</button>
+    </div>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card hero">
+      <div class="hero-avatars" id="heroAvatars"></div>
+      <h2>Match 6 Real Shelter Pets</h2>
+      <p>
+        Every Castoff dog and cat has their own quirks and needs. Read each family's home setup and pick the best real Castoff match before the round timer runs out. Round 1 gives you extra time, then each round gets faster!
+      </p>
+      <div class="mode-toggle" id="modeToggle" role="group" aria-label="Choose pet type">
+        <button type="button" class="mode-btn active" data-mode="all" id="modeAll">Both</button>
+        <button type="button" class="mode-btn" data-mode="dog" id="modeDog">Dogs Only</button>
+        <button type="button" class="mode-btn" data-mode="cat" id="modeCat">Cats Only</button>
+      </div>
+      <div class="pill-row">
+        <span class="pill">6 Rounds (Gets Faster!)</span>
+        <span class="pill">100% Real Adoptable Pets</span>
+        <span class="pill" id="liveCountPill">Live Shelterluv Sync</span>
+      </div>
+      <button id="startBtn" class="btn btn-primary" type="button">Play Castoff Matchmaker</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="card hidden">
+      <div class="hud">
+        <div class="hud-box">
+          <div class="hud-label">Round</div>
+          <div class="hud-val" id="hudRound">1 / 6</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Matches</div>
+          <div class="hud-val" id="hudScore">0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Time Left</div>
+          <div class="hud-val" id="hudTime">60s</div>
+        </div>
+      </div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar"></div></div>
+      <div id="streakWrap" class="hidden"><span class="streak-pill" id="streakPill"></span></div>
+
+      <div class="adopter-card">
+        <div class="adopter-kicker">Incoming Adopter Profile</div>
+        <div class="adopter-text" id="adopterPrompt"></div>
+      </div>
+
+      <div class="choices" id="choices"></div>
+
+      <div id="feedback" class="feedback"></div>
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="btn btn-secondary" type="button">Next Adopter</button>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultScreen" class="card hidden">
+      <div class="result-head">
+        <div class="rank-badge" id="rankBadge">Shelter Matchmaker</div>
+        <div class="score-big" id="finalScore">6 / 6</div>
+        <div class="score-sub" id="finalSub"></div>
+      </div>
+
+      <div class="spotlight" id="spotlightBox">
+        <div class="spotlight-kicker">Real Castoff Pet Waiting Right Now</div>
+        <div class="spotlight-top">
+          <img id="spotPhoto" src="" alt="" />
+          <div>
+            <h3 id="spotName"></h3>
+            <div class="fee" id="spotFee"></div>
+            <div class="pet-tags" id="spotTags"></div>
+          </div>
+        </div>
+        <p class="spotlight-blurb" id="spotBlurb"></p>
+        <div class="cta-row">
+          <a id="adoptLink" class="btn btn-primary" target="_blank" rel="noopener">Apply to Adopt</a>
+          <a id="fosterLink" class="btn btn-secondary" target="_blank" rel="noopener">Offer to Foster</a>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <button id="shareBtn" class="btn btn-outline" type="button">Copy Shareable Score</button>
+        <div class="share-toast" id="shareToast"></div>
+        <button id="replayBtn" class="btn btn-primary" type="button">Play Again</button>
+        <a id="allPetsLink" class="btn btn-outline" href="https://castoffpetrescue.org/?source=game" target="_blank" rel="noopener">
+          See All Adoptable Pets at castoffpetrescue.org
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Every animal, photo, and bio fact is real. No personal info is collected in this game.</div>
+      <div>Castoff Pet Rescue | 240 Patton Place, Blairsville, GA | (706) 400-7089</div>
+      <img class="footer-badge" src="images/charter_badge.png" alt="Charter for the Responsible Use of AI in Animal Welfare" />
+      <div>Proud supporter of the Charter for the Responsible Use of AI in Animal Welfare: <a href="https://bestfriends.org/charter" target="_blank" rel="noopener">bestfriends.org/charter</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Embedded fallback so opening index.html directly via file:// works seamlessly,
+    // while HTTP / GitHub Pages automatically loads live-refreshed animals.json.
+    const FALLBACK_DATA = {
+      "animals": [
+        {
+          "id": "CPRG-A-883", "name": "Sterling", "species": "dog", "age": "5 years",
+          "photo": "images/sterling.jpg", "fee": "Medical care covered for life by CPR",
+          "tags": ["Only pet", "Potty breaks every few hrs", "Slow & steady"],
+          "blurb": "Sweet 55-lb silvery-beige gentleman with Stage 2 kidney failure and crunchy knees. CPR pays for his medical care for life.",
+          "adopter_prompt": "Retired couple in Blairsville who are home all day for regular potty breaks, have no other pets, and want a gentle, slow-paced leaner to spoil.",
+          "match_reason": "Sterling takes life slow and steady, needs potty breaks every few hours for his kidneys, and wants to be your only pet. CPR covers his vet care for life!",
+          "miss_hint": "Look for the home that can offer frequent potty breaks, a calm pace, and an only-pet spot for a sweet medical-foster gentleman."
+        },
+        {
+          "id": "CPRG-A-569", "name": "Socko", "species": "dog", "age": "4 years",
+          "photo": "images/socko.jpg", "fee": "Rehoming fee: $300",
+          "tags": ["Adult-only", "Only pet", "Tall fence (6 ft+)"],
+          "blurb": "Housetrained, great on a leash, cautious at first (warms up fastest to men), then an ear-kissing sweetheart. Can scale a 4-ft fence.",
+          "adopter_prompt": "Patient, experienced adult with a 6-foot privacy fence, no kids or other pets, ready to earn trust slowly with a sensitive pit mix.",
+          "match_reason": "Socko is housetrained and deeply loyal once he trusts you, and he needs a calm adult-only, only-pet home with a tall fence (he can hop a 4-footer!).",
+          "miss_hint": "Socko needs an experienced adult-only, only-pet home with a tall fence because he can scale a 4-foot fence."
+        },
+        {
+          "id": "CPRG-A-39", "name": "Izzy", "species": "dog", "age": "4 years",
+          "photo": "images/izzy.jpg", "fee": "Rehoming fee: $300",
+          "tags": ["Adult-only", "Tall fence", "Treat-motivated"],
+          "blurb": "Smart, energetic American Foxhound who starts shy, then gives you 'I would do crimes for treats' eyes. Olympic-level yard jumper.",
+          "adopter_prompt": "Active adult household with a tall fenced yard and a fully stocked treat jar, looking for a clever, adventurous foxhound.",
+          "match_reason": "Izzy is an energetic, treat-motivated American Foxhound who thrives in an adult-only home with a tall fence to match her athletic hops!",
+          "miss_hint": "Izzy is a smart, adventurous foxhound who needs an adult-only home, lots of snacks, and a tall fence."
+        },
+        {
+          "id": "CPRG-A-178", "name": "Dahlia", "species": "dog", "age": "5 years",
+          "photo": "images/dahlia.jpg", "fee": "Rehoming fee: $300",
+          "tags": ["Adult-only", "Only pet", "Athletic runner"],
+          "blurb": "Fast legs, soft heart, and a signature goofy ear. Waiting over 1,000 days for her person.",
+          "adopter_prompt": "Active adults with no other pets who love zoomies, morning walks, and a goofy-eared best friend who has waited over 1,000 days.",
+          "match_reason": "Dahlia has fast legs, a soft heart, and a signature undecided ear. She is ready for an adult-only home as your one and only pet!",
+          "miss_hint": "Dahlia is an athletic long-stay girl looking for an adult-only home as your only pet."
+        },
+        {
+          "id": "CPRG-A-421", "name": "Bean", "species": "cat", "age": "3 years",
+          "photo": "images/bean.jpg", "fee": "Rehoming fee: $100",
+          "tags": ["Not a lap cat", "Big opinions", "Playful explorer"],
+          "blurb": "Official CPR mascot. Explorer, troublemaker, and full-time supervisor who will follow you from room to room.",
+          "adopter_prompt": "Cat lover who does not need a lap cat, wants a hilarious sidekick with strong opinions who will inspect every open drawer.",
+          "match_reason": "Bean is not a lap cat, but he will follow you everywhere to supervise your life and keep you laughing every day!",
+          "miss_hint": "Bean is our playful, opinionated explorer who skips the lap-cat routine in favor of supervising everything you do."
+        },
+        {
+          "id": "CPRG-A-256", "name": "Cindy", "species": "cat", "age": "5 years",
+          "photo": "images/cindy.jpg", "fee": "Rehoming fee: $100",
+          "tags": ["Adults-only", "Independent", "Hands-off"],
+          "blurb": "Beautiful calico who is unsocialized and does not want to be held. Thrives in a calm, quiet home that respects her space.",
+          "adopter_prompt": "Quiet adults-only home happy to share sunny windowsills with an independent calico who prefers her own space and never wants to be picked up.",
+          "match_reason": "Being honest about temperament gets cats home! Cindy does not want to be held, and she will thrive in a calm adults-only home on her own terms.",
+          "miss_hint": "Cindy is an independent, unsocialized calico who does not want to be held and needs a quiet adults-only home."
+        }
+      ]
+    };
+
+    const ROUND_TIMES = [40, 34, 28, 24, 20, 16];
+    let animals = [];
+    let selectedMode = 'all';
+    let deck = [];
+    let usedIds = new Set();
+    let roundIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let resultsLog = [];
+    let roundMaxTime = 40;
+    let timeLeft = 40;
+    let timerId = null;
+    let roundLocked = false;
+    let muted = false;
+    let audioCtx = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function playTone(freq, dur, type = 'sine', gainVal = 0.14) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function playSuccess() {
+      playTone(523.25, 0.12, 'triangle', 0.16);
+      setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.16), 90);
+      setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.16), 180);
+    }
+
+    function playMiss() {
+      playTone(280, 0.16, 'sawtooth', 0.08);
+      setTimeout(() => playTone(220, 0.22, 'sawtooth', 0.08), 120);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function burstConfetti(count = 28) {
+      const colors = ['#ff6d4d', '#cab6e1', '#49256f', '#22c55e', '#facc15', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.background = colors[i % colors.length];
+        el.style.animationDelay = `${Math.random() * 0.25}s`;
+        el.style.animationDuration = `${1.2 + Math.random() * 0.6}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2000);
+      }
+    }
+
+    async function loadAnimals() {
+      let updatedAt = '';
+      try {
+        const res = await fetch('animals.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.animals) && data.animals.length >= 3) {
+            animals = data.animals;
+            updatedAt = data.updated_at || '';
+          }
+        }
+      } catch (_) {}
+      if (!animals.length) animals = FALLBACK_DATA.animals;
+
+      const dogs = animals.filter((a) => a.species === 'dog').length;
+      const cats = animals.filter((a) => a.species === 'cat').length;
+      $('modeAll').textContent = `Both (${animals.length})`;
+      $('modeDog').textContent = `Dogs (${dogs})`;
+      $('modeCat').textContent = `Cats (${cats})`;
+      if (updatedAt) $('liveCountPill').textContent = `Updated ${updatedAt}`;
+
+      const wrap = $('heroAvatars');
+      wrap.innerHTML = '';
+      animals.slice(0, 5).forEach((pet) => {
+        const img = document.createElement('img');
+        img.src = pet.photo;
+        img.alt = pet.name;
+        wrap.appendChild(img);
+      });
+    }
+
+    function getPool() {
+      if (selectedMode === 'dog') return animals.filter((a) => a.species === 'dog');
+      if (selectedMode === 'cat') return animals.filter((a) => a.species === 'cat');
+      return animals;
+    }
+
+    function startGame() {
+      const pool = getPool();
+      const curated = shuffle(pool.filter((a) => a.curated));
+      const dynamic = shuffle(pool.filter((a) => !a.curated));
+      const picked = [...curated.slice(0, 3), ...dynamic.slice(0, 6)];
+      deck = shuffle(picked).slice(0, Math.min(6, pool.length));
+      // Reserve all 6 round targets up front so no target repeats as an earlier distractor
+      usedIds = new Set(deck.map((a) => a.id));
+      roundIdx = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      resultsLog = [];
+
+      $('startScreen').classList.add('hidden');
+      $('resultScreen').classList.add('hidden');
+      $('gameScreen').classList.remove('hidden');
+      $('streakWrap').classList.add('hidden');
+
+      renderRound();
+    }
+
+    function startRoundTimer() {
+      clearInterval(timerId);
+      roundMaxTime = ROUND_TIMES[roundIdx] ?? 16;
+      timeLeft = roundMaxTime;
+      updateHud();
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        updateHud();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateHud() {
+      $('hudRound').textContent = `${Math.min(roundIdx + 1, deck.length)} / ${deck.length}`;
+      $('hudScore').textContent = `${score}`;
+      const tEl = $('hudTime');
+      tEl.textContent = `${Math.max(0, timeLeft)}s`;
+      tEl.classList.toggle('urgent', timeLeft <= 4);
+      $('timerBar').style.width = `${Math.max(0, (timeLeft / roundMaxTime) * 100)}%`;
+    }
+
+    function renderRound() {
+      roundLocked = false;
+      const target = deck[roundIdx];
+      $('adopterPrompt').textContent = target.adopter_prompt;
+      $('feedback').className = 'feedback';
+      $('feedback').innerHTML = '';
+      $('nextWrap').className = 'next-wrap';
+
+      const pool = getPool();
+      const targetSig = target.tags.slice().sort().join('|');
+      // Prefer completely unseen animals with distinct tags so every round shows 3 brand-new pets
+      const unseenDistinct = pool.filter((a) => !usedIds.has(a.id) && a.tags.slice().sort().join('|') !== targetSig);
+      const unseenAny = pool.filter((a) => !usedIds.has(a.id));
+      const fallbackDistinct = pool.filter((a) => a.id !== target.id && a.tags.slice().sort().join('|') !== targetSig);
+      const fallbackAny = pool.filter((a) => a.id !== target.id);
+
+      let distractors = shuffle(unseenDistinct).slice(0, 2);
+      if (distractors.length < 2) {
+        const pickedSet = new Set(distractors.map((d) => d.id));
+        for (const cand of shuffle(unseenAny)) {
+          if (distractors.length >= 2) break;
+          if (!pickedSet.has(cand.id)) { distractors.push(cand); pickedSet.add(cand.id); }
+        }
+      }
+      if (distractors.length < 2) {
+        const pickedSet = new Set(distractors.map((d) => d.id));
+        for (const cand of shuffle(fallbackDistinct.length >= 2 ? fallbackDistinct : fallbackAny)) {
+          if (distractors.length >= 2) break;
+          if (!pickedSet.has(cand.id)) { distractors.push(cand); pickedSet.add(cand.id); }
+        }
+      }
+      distractors.forEach((d) => usedIds.add(d.id));
+      const options = shuffle([target, ...distractors]);
+
+      const container = $('choices');
+      container.innerHTML = '';
+      options.forEach((pet) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pet-btn';
+        btn.dataset.id = pet.id;
+        btn.innerHTML = `
+          <img class="pet-photo" src="${pet.photo}" alt="${pet.name}" />
+          <div class="pet-info">
+            <div class="pet-name-row">
+              <span class="pet-name">${pet.name}</span>
+              <span class="pet-meta">${pet.species === 'dog' ? 'Dog' : 'Cat'} | ${pet.age}</span>
+            </div>
+            <div class="pet-tags">
+              ${pet.tags.map((t) => `<span class="pet-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+        `;
+        btn.addEventListener('click', () => handlePick(pet, target, btn));
+        container.appendChild(btn);
+      });
+
+      startRoundTimer();
+    }
+
+    function handleTimeout() {
+      if (roundLocked) return;
+      roundLocked = true;
+      const target = deck[roundIdx];
+      const btns = Array.from(document.querySelectorAll('.pet-btn'));
+      btns.forEach((b) => { b.disabled = true; });
+      const rightBtn = btns.find((b) => b.dataset.id === target.id);
+      if (rightBtn) rightBtn.classList.add('correct');
+
+      streak = 0;
+      $('streakWrap').classList.add('hidden');
+      resultsLog.push(false);
+      playMiss();
+      const fb = $('feedback');
+      fb.className = 'feedback show no';
+      fb.innerHTML = `<strong>Time's up! Best fit was ${target.name}</strong>${target.miss_hint}`;
+
+      $('nextBtn').textContent = roundIdx + 1 >= deck.length ? 'See My Results' : `Next Adopter (${ROUND_TIMES[roundIdx + 1] ?? 16}s)`;
+      $('nextWrap').className = 'next-wrap show';
+    }
+
+    function handlePick(picked, target, clickedBtn) {
+      if (roundLocked) return;
+      roundLocked = true;
+      clearInterval(timerId);
+      const btns = Array.from(document.querySelectorAll('.pet-btn'));
+      btns.forEach((b) => { b.disabled = true; });
+
+      const fb = $('feedback');
+      if (picked.id === target.id) {
+        score += 1;
+        streak += 1;
+        if (streak > bestStreak) bestStreak = streak;
+        resultsLog.push(true);
+        clickedBtn.classList.add('correct');
+        playSuccess();
+        if (streak >= 2) {
+          $('streakPill').textContent = `${streak} in a row!`;
+          $('streakWrap').classList.remove('hidden');
+        }
+        if (streak >= 3) burstConfetti(18);
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `<strong>Great match: ${target.name}!</strong>${target.match_reason}`;
+      } else {
+        streak = 0;
+        $('streakWrap').classList.add('hidden');
+        resultsLog.push(false);
+        clickedBtn.classList.add('wrong');
+        const rightBtn = btns.find((b) => b.dataset.id === target.id);
+        if (rightBtn) rightBtn.classList.add('correct');
+        playMiss();
+        fb.className = 'feedback show no';
+        fb.innerHTML = `<strong>Best fit was ${target.name}</strong>${target.miss_hint}`;
+      }
+
+      updateHud();
+      $('nextBtn').textContent = roundIdx + 1 >= deck.length ? 'See My Results' : `Next Adopter (${ROUND_TIMES[roundIdx + 1] ?? 16}s)`;
+      $('nextWrap').className = 'next-wrap show';
+    }
+
+    function finishGame() {
+      clearInterval(timerId);
+      $('gameScreen').classList.add('hidden');
+      $('resultScreen').classList.remove('hidden');
+
+      const total = deck.length;
+      const pct = score / total;
+      let rank = 'Junior Kennel Helper';
+      if (pct === 1) {
+        rank = 'Certified Castoff Matchmaker';
+        burstConfetti(42);
+      } else if (pct >= 0.66) rank = 'Shelter Bio Whisperer';
+      else if (pct >= 0.34) rank = 'Rising Rescue Pro';
+
+      $('rankBadge').textContent = rank;
+      $('finalScore').textContent = `${score} / ${total}`;
+      $('finalSub').textContent = `You made it through all 6 rounds (from 40s down to 16s)! Every match helps pets find the right home.`;
+
+      // Pick a real available pet from this round to spotlight
+      const spot = deck[Math.floor(Math.random() * deck.length)];
+      const spSlug = spot.species === 'dog' ? 'Dog' : 'Cat';
+      $('spotPhoto').src = spot.photo;
+      $('spotPhoto').alt = spot.name;
+      $('spotName').textContent = `${spot.name} (${spot.age})`;
+      $('spotFee').textContent = spot.fee;
+      $('spotTags').innerHTML = spot.tags.map((t) => `<span class="pet-tag">${t}</span>`).join('');
+      $('spotBlurb').textContent = spot.blurb;
+      $('adoptLink').href = `https://new.shelterluv.com/matchme/adopt/CPRG/${spSlug}?source=game`;
+      $('fosterLink').href = `https://new.shelterluv.com/matchme/foster/CPRG/${spSlug}?source=game`;
+      $('shareToast').textContent = '';
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    $('startBtn').addEventListener('click', startGame);
+    $('replayBtn').addEventListener('click', startGame);
+    $('nextBtn').addEventListener('click', () => {
+      roundIdx += 1;
+      if (roundIdx >= deck.length) finishGame(false);
+      else {
+        updateHud();
+        renderRound();
+      }
+    });
+
+    $('muteBtn').addEventListener('click', () => {
+      muted = !muted;
+      $('muteBtn').textContent = muted ? 'Sound: Off' : 'Sound: On';
+    });
+
+    $('shareBtn').addEventListener('click', async () => {
+      const squares = resultsLog.map((ok) => (ok ? '🟣' : '⬜')).join('');
+      const msg = `Castoff Matchmaker: ${score}/${deck.length} (${$('rankBadge').textContent})\n${squares}\nPlay & meet real Blairsville shelter pets: https://castoffpetrescue.org/?source=game`;
+      try {
+        await navigator.clipboard.writeText(msg);
+        $('shareToast').textContent = 'Score copied! Paste it in a Facebook comment or text.';
+      } catch (_) {
+        $('shareToast').textContent = msg;
+      }
+    });
+
+    loadAnimals();
+  </script>
+</body>
+</html>
