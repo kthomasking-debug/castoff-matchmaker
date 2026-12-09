@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BEAN DOOM: 4:00 AM | Castoff Pet Rescue</title>
+  <link rel="icon" type="image/png" href="images/cpr_logo.png" />
+  <style>
+    :root {
+      --deep-violet: #2a1640;
+      --violet: #49256f;
+      --lilac: #cab6e1;
+      --mango: #ff6d4d;
+      --white: #ffffff;
+      --hud-bg: #262030;
+      --hud-border: #6c5a82;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: #140b20;
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 8px 24px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+    }
+    .brand h1 {
+      font-size: 1.05rem;
+      color: var(--mango);
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #000;
+    }
+    .brand small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--lilac);
+    }
+    .hdr-btns { display: flex; gap: 6px; }
+    .mini-btn {
+      background: var(--violet);
+      border: 2px solid var(--lilac);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cabinet {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border: 4px solid var(--violet);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    }
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      image-rendering: pixelated;
+      cursor: crosshair;
+      background: #111;
+    }
+
+    /* Classic 1993 Bottom Status HUD */
+    .doom-hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr 94px 1fr 1fr;
+      align-items: center;
+      background: linear-gradient(180deg, #3a3048 0%, #241c2e 100%);
+      border-top: 3px solid var(--hud-border);
+      padding: 6px 8px;
+      gap: 6px;
+      text-align: center;
+    }
+    .hud-cell {
+      background: #181122;
+      border: 2px inset #5b4b70;
+      border-radius: 6px;
+      padding: 5px 4px;
+    }
+    .hud-num {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--mango);
+      line-height: 1.1;
+      text-shadow: 1px 1px 0 #000;
+    }
+    .hud-lbl {
+      font-size: 0.62rem;
+      color: var(--lilac);
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .bean-mug-wrap {
+      width: 82px;
+      height: 76px;
+      margin: 0 auto;
+      border: 3px inset #7b6894;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #181122;
+      position: relative;
+    }
+    #beanMug {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+    .bean-mug-wrap.hurt { border-color: #ef4444; }
+    .bean-mug-wrap.happy { border-color: #22c55e; }
+
+    /* Touch controls for phones/tablets */
+    .touch-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px 2px;
+    }
+    .dpad {
+      display: grid;
+      grid-template-columns: 52px 52px 52px;
+      grid-template-rows: 46px 46px;
+      gap: 5px;
+    }
+    .tbtn {
+      background: var(--violet);
+      border: 2px solid var(--lilac);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .tbtn:active { background: var(--mango); transform: scale(0.96); }
+    .swat-btn {
+      flex: 1;
+      max-width: 180px;
+      height: 92px;
+      background: var(--mango);
+      border: 3px solid #ffd5cc;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      border-radius: 16px;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 5px 16px rgba(255, 109, 77, 0.4);
+    }
+    .swat-btn:active { transform: scale(0.95); background: #e05334; }
+
+    /* Overlays (Title / Win / Game Over) */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 10, 32, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      z-index: 20;
+      overflow-y: auto;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h2 {
+      font-size: 1.7rem;
+      color: var(--mango);
+      text-shadow: 3px 3px 0 #000;
+      margin-bottom: 6px;
+      letter-spacing: 1.5px;
+    }
+    .overlay p {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      color: #eee6f7;
+      max-width: 480px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .bean-hero {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 3px solid var(--mango);
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--mango);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 4px;
+    }
+    .btn:hover { background: #e65535; }
+    .btn-sec { background: var(--violet); border: 2px solid var(--lilac); }
+
+    .spotlight {
+      background: rgba(73, 37, 111, 0.55);
+      border: 2px solid var(--lilac);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 460px;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .spotlight img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+    }
+    .spotlight h3 { font-size: 1rem; color: #fff; margin-bottom: 2px; }
+    .spotlight span { font-size: 0.78rem; color: var(--lilac); display: block; line-height: 1.3; }
+
+    .controls-hint {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.78rem;
+      color: var(--lilac);
+      text-align: center;
+    }
+    .footer {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--lilac);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+    .footer a { color: #fff; font-weight: 700; }
+    .footer img { width: 130px; margin: 6px auto 2px; display: block; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <img src="images/cpr_logo.png" alt="Castoff Pet Rescue" />
+        <div>
+          <h1>BEAN DOOM: 4:00 AM</h1>
+          <small>1993-Style Cat Room Raycaster | CPR saves lives.</small>
+        </div>
+      </div>
+      <div class="hdr-btns">
+        <button id="mapBtn" class="mini-btn" type="button">Map: On</button>
+        <button id="muteBtn" class="mini-btn" type="button">SFX: On</button>
+      </div>
+    </div>
+
+    <div class="cabinet">
+      <canvas id="gameCanvas" width="480" height="300"></canvas>
+
+      <!-- START OVERLAY -->
+      <div id="startOverlay" class="overlay">
+        <img class="bean-hero" src="images/bean.jpg" alt="Bean" />
+        <h2>BEAN DOOM: 4:00 AM</h2>
+        <p>
+          It is 4:00 AM in the Castoff Cat Room. Roaming evil vacuums stand between Bean and the Forever Couch!
+          Swat yarn balls to poof the vacuums, grab the Golden Catnip Key, and reach the orange Exit Door.
+        </p>
+        <button id="startBtn" class="btn" type="button">START MISSION</button>
+        <div class="controls-hint" style="margin-top:8px;">
+          Desktop: WASD or Arrow Keys to move, Space or Click to Swat Yarn Ball | Mobile: Use buttons below
+        </div>
+      </div>
+
+      <!-- END OVERLAY (WIN / GAME OVER) -->
+      <div id="endOverlay" class="overlay hidden">
+        <h2 id="endTitle">LEVEL CLEARED!</h2>
+        <p id="endSub"></p>
+        <div class="spotlight" id="spotCard">
+          <img id="spotImg" src="images/bean.jpg" alt="Adoptable Cat" />
+          <div>
+            <h3 id="spotName">Bean</h3>
+            <span id="spotDesc">Waiting for his forever couch at Castoff Pet Rescue in Blairsville, GA!</span>
+          </div>
+        </div>
+        <div>
+          <a id="adoptBtn" class="btn" href="https://new.shelterluv.com/matchme/adopt/CPRG/Cat?source=bean_doom" target="_blank" rel="noopener">Adopt a Cat</a>
+          <button id="replayBtn" class="btn btn-sec" type="button">Play Again</button>
+        </div>
+      </div>
+
+      <!-- CLASSIC 1993 DOOM-STYLE BOTTOM HUD -->
+      <div class="doom-hud">
+        <div class="hud-cell">
+          <div class="hud-num" id="hudScore">0</div>
+          <div class="hud-lbl">Score</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-num" id="hudHealth">100%</div>
+          <div class="hud-lbl">Purr HP</div>
+        </div>
+        <div class="bean-mug-wrap" id="beanWrap">
+          <img id="beanMug" src="images/bean.jpg" alt="Bean HUD" />
+        </div>
+        <div class="hud-cell">
+          <div class="hud-num" id="hudVacs">0</div>
+          <div class="hud-lbl">Vacuums</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-num" id="hudKey">NO</div>
+          <div class="hud-lbl">Catnip Key</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOUCH CONTROLS -->
+    <div class="touch-bar">
+      <div class="dpad">
+        <div></div>
+        <button class="tbtn" data-key="up" type="button">▲</button>
+        <div></div>
+        <button class="tbtn" data-key="left" type="button">◀</button>
+        <button class="tbtn" data-key="down" type="button">▼</button>
+        <button class="tbtn" data-key="right" type="button">▶</button>
+      </div>
+      <button id="swatBtn" class="swat-btn" type="button">SWAT<br>YARN!</button>
+    </div>
+
+    <div class="controls-hint">
+      Keys: W/A/S/D or Arrows to move &amp; turn | Space or Click viewport to swat Yarn Balls | M toggles minimap
+    </div>
+
+    <footer class="footer">
+      <div>Original 1993-style HTML5 raycaster made for Castoff Pet Rescue (zero copyrighted WAD assets, no personal info collected).</div>
+      <div>Castoff Pet Rescue | 240 Patton Place, Blairsville, GA | <a href="https://castoffpetrescue.org/?source=bean_doom" target="_blank" rel="noopener">castoffpetrescue.org</a></div>
+      <img src="images/charter_badge.png" alt="Responsible AI Charter" />
+      <div>Proud supporter of the Charter for the Responsible Use of AI in Animal Welfare: <a href="https://bestfriends.org/charter" target="_blank" rel="noopener">bestfriends.org/charter</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const $ = (id) => document.getElementById(id);
+
+    // 1 = Deep Violet Shelter Wall, 2 = Catio Wood/Mesh Wall, 3 = Forever Couch Exit Door
+    const MAP = [
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,0,0,1,0,0,0,0,0,0,1],
+      [1,0,2,2,0,0,1,0,2,2,2,0,0,1],
+      [1,0,2,0,0,0,0,0,0,0,2,0,0,1],
+      [1,0,0,0,1,1,0,1,1,0,0,0,0,1],
+      [1,0,0,0,1,0,0,0,1,0,2,2,0,1],
+      [1,1,0,1,1,0,0,0,0,0,2,0,0,1],
+      [1,0,0,0,0,0,2,2,0,0,0,0,0,1],
+      [1,0,2,0,0,0,2,0,0,1,1,0,0,1],
+      [1,0,2,2,0,0,0,0,0,1,0,0,0,3],
+      [1,0,0,0,0,0,0,0,0,1,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    ];
+    const MAP_H = MAP.length;
+    const MAP_W = MAP[0].length;
+
+    let running = false;
+    let showMap = true;
+    let muted = false;
+    let audioCtx = null;
+    let animals = [];
+
+    let player = { x: 1.5, y: 1.5, ang: 0.2, hp: 100, score: 0, hasKey: false, bob: 0, swatTimer: 0, hurtFlash: 0, happyFlash: 0 };
+    let sprites = [];
+    let yarnBalls = [];
+    let keys = { up: false, down: false, left: false, right: false };
+    let message = { text: '', timer: 0 };
+
+    function playTone(freq, dur, type = 'square', vol = 0.09, slideTo = null) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function sfxSwat() { playTone(380, 0.11, 'triangle', 0.12, 140); }
+    function sfxPoof() { playTone(220, 0.16, 'sawtooth', 0.12, 55); setTimeout(() => playTone(520, 0.12, 'square', 0.08, 780), 70); }
+    function sfxCan() { playTone(523, 0.09, 'square', 0.09); setTimeout(() => playTone(659, 0.14, 'square', 0.09), 80); }
+    function sfxKey() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'square', 0.1), i * 80)); }
+    function sfxHurt() { playTone(180, 0.2, 'sawtooth', 0.12, 90); }
+
+    function showBanner(txt, sec = 2.4) {
+      message.text = txt;
+      message.timer = sec;
+    }
+
+    function resetGame() {
+      player = { x: 1.5, y: 1.5, ang: 0.1, hp: 100, score: 0, hasKey: false, bob: 0, swatTimer: 0, hurtFlash: 0, happyFlash: 0 };
+      yarnBalls = [];
+      sprites = [
+        // Evil Vacuums (hp=2)
+        { type: 'vac', x: 5.5, y: 3.5, hp: 2, alive: true, speed: 0.9, hitFlash: 0, cd: 0 },
+        { type: 'vac', x: 8.5, y: 6.5, hp: 2, alive: true, speed: 0.95, hitFlash: 0, cd: 0 },
+        { type: 'vac', x: 3.5, y: 7.5, hp: 2, alive: true, speed: 0.9, hitFlash: 0, cd: 0 },
+        { type: 'vac', x: 11.5, y: 3.5, hp: 2, alive: true, speed: 1.0, hitFlash: 0, cd: 0 },
+        { type: 'vac', x: 11.5, y: 9.5, hp: 2, alive: true, speed: 1.05, hitFlash: 0, cd: 0 },
+        // Wet-Food Cans (score + HP)
+        { type: 'can', x: 3.5, y: 3.5, alive: true },
+        { type: 'can', x: 6.5, y: 5.5, alive: true },
+        { type: 'can', x: 1.5, y: 9.5, alive: true },
+        { type: 'can', x: 12.2, y: 1.8, alive: true },
+        // Golden Catnip Key (unlocks exit door)
+        { type: 'key', x: 7.5, y: 1.5, alive: true },
+      ];
+      showBanner('4:00 AM! Find the Golden Catnip Key & escape the vacuums!', 3.2);
+      updateHud();
+    }
+
+    function isWall(x, y) {
+      const mx = Math.floor(x);
+      const my = Math.floor(y);
+      if (mx < 0 || my < 0 || mx >= MAP_W || my >= MAP_H) return 1;
+      return MAP[my][mx];
+    }
+
+    function swatYarn() {
+      if (!running || player.swatTimer > 0) return;
+      player.swatTimer = 0.28;
+      sfxSwat();
+      yarnBalls.push({
+        x: player.x + Math.cos(player.ang) * 0.3,
+        y: player.y + Math.sin(player.ang) * 0.3,
+        vx: Math.cos(player.ang) * 7.5,
+        vy: Math.sin(player.ang) * 7.5,
+        life: 1.2,
+      });
+    }
+
+    function updateHud() {
+      $('hudScore').textContent = player.score;
+      $('hudHealth').textContent = `${Math.max(0, Math.round(player.hp))}%`;
+      const vacsLeft = sprites.filter((s) => s.type === 'vac' && s.alive).length;
+      $('hudVacs').textContent = vacsLeft;
+      $('hudKey').textContent = player.hasKey ? 'YES!' : 'NO';
+      $('hudKey').style.color = player.hasKey ? '#22c55e' : '#ff6d4d';
+
+      const mug = $('beanMug');
+      const wrap = $('beanWrap');
+      let tx = 0;
+      if (keys.left) tx = -5;
+      if (keys.right) tx = 5;
+      mug.style.transform = `translateX(${tx}px) scale(${player.swatTimer > 0 ? 1.08 : 1})`;
+      wrap.classList.toggle('hurt', player.hurtFlash > 0);
+      wrap.classList.toggle('happy', player.happyFlash > 0);
+    }
+
+    function endGame(won) {
+      running = false;
+      $('endOverlay').classList.remove('hidden');
+      if (won) {
+        sfxKey();
+        $('endTitle').textContent = 'FOREVER COUCH REACHED!';
+        $('endSub').textContent = `Bean conquered the 4:00 AM Cat Room with ${player.score} points! Now help a real Castoff cat find their couch:`;
+      } else {
+        sfxHurt();
+        $('endTitle').textContent = 'VACUUMED! (BEAN RETREATS)';
+        $('endSub').textContent = `Bean scored ${player.score} points before retreating to the top shelf. Meet a real Castoff cat waiting in Blairsville:`;
+      }
+      const cats = animals.filter((a) => a.species === 'cat');
+      if (cats.length) {
+        const pick = cats[Math.floor(Math.random() * cats.length)];
+        $('spotImg').src = pick.photo;
+        $('spotImg').alt = pick.name;
+        $('spotName').textContent = `${pick.name} (${pick.age}) | ${pick.fee}`;
+        $('spotDesc').textContent = pick.blurb;
+      }
+    }
+
+    function update(dt) {
+      if (!running) return;
+      const turnSpeed = 2.4;
+      const moveSpeed = 3.1;
+      if (keys.left) player.ang -= turnSpeed * dt;
+      if (keys.right) player.ang += turnSpeed * dt;
+
+      let move = 0;
+      if (keys.up) move += 1;
+      if (keys.down) move -= 0.75;
+
+      if (move !== 0) {
+        const nx = player.x + Math.cos(player.ang) * move * moveSpeed * dt;
+        const ny = player.y + Math.sin(player.ang) * move * moveSpeed * dt;
+        const pad = 0.24;
+
+        // Check Exit Door (tile 3)
+        if (isWall(nx + Math.cos(player.ang) * 0.25, ny + Math.sin(player.ang) * 0.25) === 3) {
+          if (player.hasKey) {
+            player.score += 500;
+            updateHud();
+            endGame(true);
+            return;
+          } else {
+            showBanner('Door locked! Grab the Golden Catnip Key first!', 2.0);
+          }
+        }
+
+        if (isWall(nx + pad, player.y) === 0 && isWall(nx - pad, player.y) === 0) player.x = nx;
+        if (isWall(player.x, ny + pad) === 0 && isWall(player.x, ny - pad) === 0) player.y = ny;
+        player.bob += dt * 10;
+      }
+
+      if (player.swatTimer > 0) player.swatTimer = Math.max(0, player.swatTimer - dt);
+      if (player.hurtFlash > 0) player.hurtFlash = Math.max(0, player.hurtFlash - dt);
+      if (player.happyFlash > 0) player.happyFlash = Math.max(0, player.happyFlash - dt);
+      if (message.timer > 0) message.timer = Math.max(0, message.timer - dt);
+
+      // Update yarn balls
+      for (let i = yarnBalls.length - 1; i >= 0; i--) {
+        const b = yarnBalls[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.life -= dt;
+        if (b.life <= 0 || isWall(b.x, b.y) !== 0) {
+          yarnBalls.splice(i, 1);
+          continue;
+        }
+        // Check vacuum hit
+        for (const s of sprites) {
+          if (s.type === 'vac' && s.alive && Math.hypot(s.x - b.x, s.y - b.y) < 0.45) {
+            s.hp -= 1;
+            s.hitFlash = 0.18;
+            yarnBalls.splice(i, 1);
+            if (s.hp <= 0) {
+              s.alive = false;
+              player.score += 150;
+              player.happyFlash = 0.35;
+              sfxPoof();
+              showBanner('Vacuum defeated! +150 pts', 1.6);
+            } else {
+              playTone(300, 0.08, 'sawtooth', 0.08, 180);
+            }
+            break;
+          }
+        }
+      }
+
+      // Update sprites (pickups & vacuums)
+      for (const s of sprites) {
+        if (!s.alive) continue;
+        const dist = Math.hypot(player.x - s.x, player.y - s.y);
+        if (s.type === 'can' && dist < 0.55) {
+          s.alive = false;
+          player.score += 100;
+          player.hp = Math.min(100, player.hp + 20);
+          player.happyFlash = 0.4;
+          sfxCan();
+          showBanner('Wet Food Can! +100 pts & +20% Purr HP', 1.8);
+        } else if (s.type === 'key' && dist < 0.6) {
+          s.alive = false;
+          player.hasKey = true;
+          player.score += 250;
+          player.happyFlash = 0.6;
+          sfxKey();
+          showBanner('Got the Golden Catnip Key! Head to the orange Exit Door!', 3.2);
+        } else if (s.type === 'vac') {
+          if (s.hitFlash > 0) s.hitFlash -= dt;
+          if (s.cd > 0) s.cd -= dt;
+          if (dist < 6.0 && dist > 0.55) {
+            const dx = (player.x - s.x) / dist;
+            const dy = (player.y - s.y) / dist;
+            const nx = s.x + dx * s.speed * dt;
+            const ny = s.y + dy * s.speed * dt;
+            if (isWall(nx, s.y) === 0) s.x = nx;
+            if (isWall(s.x, ny) === 0) s.y = ny;
+          }
+          if (dist < 0.62 && s.cd <= 0) {
+            s.cd = 1.1;
+            player.hp -= 18;
+            player.hurtFlash = 0.3;
+            sfxHurt();
+            showBanner('Bumped by an Evil Vacuum! -18% Purr HP', 1.4);
+            if (player.hp <= 0) {
+              updateHud();
+              endGame(false);
+              return;
+            }
+          }
+        }
+      }
+      updateHud();
+    }
+
+    function render() {
+      // Ceiling & Floor gradients (Castoff shelter palette)
+      const ceilGrad = ctx.createLinearGradient(0, 0, 0, H / 2);
+      ceilGrad.addColorStop(0, '#160b24');
+      ceilGrad.addColorStop(1, '#2a1640');
+      ctx.fillStyle = ceilGrad;
+      ctx.fillRect(0, 0, W, H / 2);
+
+      const floorGrad = ctx.createLinearGradient(0, H / 2, 0, H);
+      floorGrad.addColorStop(0, '#2c2238');
+      floorGrad.addColorStop(1, '#4c3e5e');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, H / 2, W, H / 2);
+
+      const fov = Math.PI / 3;
+      const zBuffer = new Float32Array(W);
+
+      // Raycast walls
+      for (let x = 0; x < W; x += 2) {
+        const rayAng = player.ang - fov / 2 + (x / W) * fov;
+        const cos = Math.cos(rayAng);
+        const sin = Math.sin(rayAng);
+        let dist = 0.05;
+        let hit = 0;
+        let side = 0;
+
+        while (dist < 18) {
+          dist += 0.03;
+          const rx = player.x + cos * dist;
+          const ry = player.y + sin * dist;
+          hit = isWall(rx, ry);
+          if (hit !== 0) {
+            const fx = rx - Math.floor(rx);
+            const fy = ry - Math.floor(ry);
+            side = Math.min(fx, 1 - fx) < Math.min(fy, 1 - fy) ? 1 : 0;
+            break;
+          }
+        }
+
+        const perpDist = Math.max(0.1, dist * Math.cos(rayAng - player.ang));
+        zBuffer[x] = perpDist;
+        zBuffer[x + 1] = perpDist;
+
+        const wallH = Math.min(H * 2, Math.floor(H / perpDist));
+        const y0 = Math.floor((H - wallH) / 2);
+        const shade = Math.max(0.25, 1 - perpDist / 12) * (side ? 0.78 : 1.0);
+
+        let r = 82, g = 45, b = 128; // Violet shelter wall
+        if (hit === 2) { r = 165; g = 122; b = 78; } // Catio wood wall
+        if (hit === 3) { r = 255; g = 109; b = 77; } // Mango Forever Couch Exit Door!
+
+        // Subtle retro vertical paneling stripe
+        const rx = player.x + cos * dist;
+        const ry = player.y + sin * dist;
+        const texU = Math.floor(((side ? ry : rx) % 1) * 8);
+        const stripe = texU === 0 ? 0.82 : 1.0;
+
+        ctx.fillStyle = `rgb(${Math.floor(r * shade * stripe)},${Math.floor(g * shade * stripe)},${Math.floor(b * shade * stripe)})`;
+        ctx.fillRect(x, y0, 2, wallH);
+      }
+
+      // Render 3D sprites (sorted far-to-near)
+      const renderList = [
+        ...sprites.filter((s) => s.alive),
+        ...yarnBalls.map((b) => ({ type: 'yarn', x: b.x, y: b.y })),
+      ];
+      renderList.sort((a, b) => Math.hypot(b.x - player.x, b.y - player.y) - Math.hypot(a.x - player.x, a.y - player.y));
+
+      for (const s of renderList) {
+        const dx = s.x - player.x;
+        const dy = s.y - player.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 0.2) continue;
+
+        let angDiff = Math.atan2(dy, dx) - player.ang;
+        while (angDiff < -Math.PI) angDiff += Math.PI * 2;
+        while (angDiff > Math.PI) angDiff -= Math.PI * 2;
+        if (Math.abs(angDiff) > fov * 0.7) continue;
+
+        const screenX = Math.floor((0.5 + angDiff / fov) * W);
+        const size = Math.min(H, Math.floor((H * 0.75) / dist));
+        const sy = Math.floor(H / 2 - size / 2 + size * 0.14);
+
+        const colIdx = Math.max(0, Math.min(W - 1, screenX));
+        if (dist > zBuffer[colIdx]) continue;
+
+        if (s.type === 'vac') {
+          // Retro pixel Evil Vacuum sprite
+          ctx.fillStyle = s.hitFlash > 0 ? '#ffffff' : '#dc2626';
+          ctx.fillRect(screenX - size * 0.24, sy + size * 0.12, size * 0.48, size * 0.56);
+          // Handle
+          ctx.fillStyle = '#d1d5db';
+          ctx.fillRect(screenX - size * 0.05, sy - size * 0.12, size * 0.1, size * 0.28);
+          // Base nozzle
+          ctx.fillStyle = '#1f2937';
+          ctx.fillRect(screenX - size * 0.34, sy + size * 0.66, size * 0.68, size * 0.16);
+          // Angry eyes
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(screenX - size * 0.15, sy + size * 0.24, size * 0.1, size * 0.09);
+          ctx.fillRect(screenX + size * 0.05, sy + size * 0.24, size * 0.1, size * 0.09);
+        } else if (s.type === 'can') {
+          // Wet-Food Can
+          const bobY = Math.sin(performance.now() * 0.006) * 4;
+          const cw = size * 0.36;
+          const ch = size * 0.28;
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(screenX - cw / 2, sy + size * 0.45 + bobY, cw, ch);
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillRect(screenX - cw / 2, sy + size * 0.45 + bobY, cw, ch * 0.25);
+        } else if (s.type === 'key') {
+          // Golden Catnip Key
+          const bobY = Math.sin(performance.now() * 0.008) * 6;
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(screenX, sy + size * 0.35 + bobY, size * 0.18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(screenX - size * 0.05, sy + size * 0.48 + bobY, size * 0.1, size * 0.26);
+          ctx.fillRect(screenX + size * 0.05, sy + size * 0.62 + bobY, size * 0.1, size * 0.08);
+        } else if (s.type === 'yarn') {
+          ctx.fillStyle = '#ff6d4d';
+          ctx.beginPath();
+          ctx.arc(screenX, H / 2 + size * 0.05, Math.max(4, size * 0.16), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // First-person Bean Paw at bottom-center (bobs & swats!)
+      const pawBobX = Math.cos(player.bob) * 8;
+      const pawBobY = Math.abs(Math.sin(player.bob)) * 8;
+      const swatLift = player.swatTimer > 0 ? -34 : 0;
+      const px = W / 2 + pawBobX;
+      const py = H - 36 + pawBobY + swatLift;
+      ctx.fillStyle = '#f5f3f7';
+      ctx.strokeStyle = '#2a1640';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(px, py + 22, 34, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Cute pink toe beans
+      ctx.fillStyle = '#f472b6';
+      [-14, 0, 14].forEach((ox) => {
+        ctx.beginPath();
+        ctx.arc(px + ox, py - 4, 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Hurt / Happy screen tint
+      if (player.hurtFlash > 0) {
+        ctx.fillStyle = `rgba(239, 68, 68, ${player.hurtFlash * 0.9})`;
+        ctx.fillRect(0, 0, W, H);
+      } else if (player.happyFlash > 0) {
+        ctx.fillStyle = `rgba(34, 197, 94, ${player.happyFlash * 0.35})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Crosshair
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 6, H / 2); ctx.lineTo(W / 2 + 6, H / 2);
+      ctx.moveTo(W / 2, H / 2 - 6); ctx.lineTo(W / 2, H / 2 + 6);
+      ctx.stroke();
+
+      // Minimap
+      if (showMap) {
+        const s = 7;
+        const ox = 8, oy = 8;
+        ctx.fillStyle = 'rgba(20, 10, 32, 0.78)';
+        ctx.fillRect(ox - 2, oy - 2, MAP_W * s + 4, MAP_H * s + 4);
+        for (let my = 0; my < MAP_H; my++) {
+          for (let mx = 0; mx < MAP_W; mx++) {
+            const v = MAP[my][mx];
+            if (v === 1) ctx.fillStyle = '#7c4dff';
+            else if (v === 2) ctx.fillStyle = '#b08968';
+            else if (v === 3) ctx.fillStyle = '#ff6d4d';
+            else continue;
+            ctx.fillRect(ox + mx * s, oy + my * s, s - 1, s - 1);
+          }
+        }
+        for (const sp of sprites) {
+          if (!sp.alive) continue;
+          ctx.fillStyle = sp.type === 'vac' ? '#ef4444' : sp.type === 'key' ? '#fde047' : '#22c55e';
+          ctx.fillRect(ox + sp.x * s - 2, oy + sp.y * s - 2, 4, 4);
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(ox + player.x * s - 2, oy + player.y * s - 2, 5, 5);
+      }
+
+      // Top status message banner
+      if (message.timer > 0) {
+        ctx.fillStyle = 'rgba(42, 22, 64, 0.85)';
+        ctx.fillRect(0, H - 24, W, 24);
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 12px Courier New, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(message.text, W / 2, H - 8);
+      }
+    }
+
+    let lastT = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    // Keyboard & Touch inputs
+    const keyMap = {
+      ArrowUp: 'up', KeyW: 'up',
+      ArrowDown: 'down', KeyS: 'down',
+      ArrowLeft: 'left', KeyA: 'left',
+      ArrowRight: 'right', KeyD: 'right',
+    };
+    window.addEventListener('keydown', (e) => {
+      if (keyMap[e.code]) { keys[keyMap[e.code]] = true; e.preventDefault(); }
+      if (e.code === 'Space') { swatYarn(); e.preventDefault(); }
+      if (e.code === 'KeyM') { showMap = !showMap; $('mapBtn').textContent = showMap ? 'Map: On' : 'Map: Off'; }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (keyMap[e.code]) keys[keyMap[e.code]] = false;
+    });
+    canvas.addEventListener('click', swatYarn);
+
+    document.querySelectorAll('.tbtn').forEach((btn) => {
+      const k = btn.dataset.key;
+      const on = (e) => { e.preventDefault(); keys[k] = true; };
+      const off = (e) => { e.preventDefault(); keys[k] = false; };
+      btn.addEventListener('pointerdown', on);
+      btn.addEventListener('pointerup', off);
+      btn.addEventListener('pointerleave', off);
+      btn.addEventListener('pointercancel', off);
+    });
+    $('swatBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); swatYarn(); });
+
+    $('startBtn').addEventListener('click', () => {
+      $('startOverlay').classList.add('hidden');
+      resetGame();
+      running = true;
+    });
+    $('replayBtn').addEventListener('click', () => {
+      $('endOverlay').classList.add('hidden');
+      resetGame();
+      running = true;
+    });
+    $('mapBtn').addEventListener('click', () => {
+      showMap = !showMap;
+      $('mapBtn').textContent = showMap ? 'Map: On' : 'Map: Off';
+    });
+    $('muteBtn').addEventListener('click', () => {
+      muted = !muted;
+      $('muteBtn').textContent = muted ? 'SFX: Off' : 'SFX: On';
+    });
+
+    fetch('../animals.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      if (d && Array.isArray(d.animals)) animals = d.animals;
+    }).catch(() => {});
+
+    resetGame();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
