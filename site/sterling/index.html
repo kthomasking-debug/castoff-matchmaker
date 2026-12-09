@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Sterling's Yard Adventure | Castoff Pet Rescue</title>
+<style>
+  :root {
+    --violet: #2d1646;
+    --violet-soft: #432466;
+    --mango: #ff6d4d;
+    --gold: #ffd646;
+    --cream: #fff8ec;
+    --ink: #241335;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #1b0e2b;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--cream);
+    touch-action: none;
+  }
+  #wrap {
+    position: relative;
+    width: 100vw; height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    background: #221333;
+  }
+
+  /* Top HUD */
+  #hud {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    pointer-events: none; z-index: 10;
+  }
+  .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(45, 22, 70, 0.88);
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700; font-size: 15px; color: var(--cream);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+  }
+  .pill img { width: 24px; height: 24px; object-fit: contain; }
+  .pill-btn {
+    cursor: pointer; border: 2px solid rgba(255,214,70,0.75);
+    transition: transform 0.12s, background 0.15s;
+  }
+  .pill-btn:hover { transform: scale(1.04); background: rgba(67, 36, 102, 0.95); }
+
+  /* On-screen controls (mobile + click friendly) */
+  #controls {
+    position: absolute; bottom: 44px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    pointer-events: none; z-index: 10;
+  }
+  .dpad, .actions { display: flex; gap: 10px; pointer-events: auto; }
+  .ctrl-btn {
+    width: 58px; height: 58px; border-radius: 50%;
+    border: 2.5px solid var(--gold);
+    background: rgba(45, 22, 70, 0.78);
+    color: var(--cream); font-size: 22px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ctrl-btn:active, .ctrl-btn.active { background: var(--mango); transform: scale(0.94); }
+  .ctrl-btn.wide { width: auto; padding: 0 18px; border-radius: 999px; font-size: 15px; gap: 6px; }
+  #btn-greet { display: none; background: var(--mango); animation: pulse 1.1s infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+  /* Charter footer bar */
+  #footer {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(27, 14, 43, 0.9);
+    border-top: 1px solid rgba(255,214,70,0.3);
+    padding: 5px 12px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    font-size: 11.5px; color: #e2d6f0; z-index: 12;
+  }
+  #footer img { height: 22px; width: auto; }
+  #footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
+
+  /* Modals (Title, Pet Card, Victory) */
+  .modal-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(20, 10, 34, 0.76);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; z-index: 30;
+    backdrop-filter: blur(5px);
+  }
+  .modal-backdrop.hidden { display: none; }
+  .card {
+    width: min(470px, 94vw);
+    max-height: 88vh; overflow-y: auto;
+    background: linear-gradient(180deg, #351b53 0%, #24113a 100%);
+    border: 3px solid var(--gold);
+    border-radius: 24px;
+    padding: 22px 22px 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .card h1 { font-size: 28px; color: var(--gold); margin-bottom: 6px; }
+  .card h2 { font-size: 24px; color: var(--gold); margin-bottom: 6px; }
+  .card p { font-size: 15px; line-height: 1.48; color: var(--cream); margin-bottom: 12px; }
+  .card .sub { font-size: 13px; color: #d5c5eb; }
+  .hero-preview {
+    width: 150px; height: 130px; object-fit: contain;
+    margin: 4px auto 8px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4));
+  }
+  .pet-photo {
+    width: 190px; height: 190px; object-fit: cover;
+    border-radius: 20px; border: 3px solid var(--gold);
+    margin: 6px auto 12px; display: block;
+    background: #1b0e2b;
+  }
+  .badge-row {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tag {
+    background: rgba(255,214,70,0.16); border: 1px solid rgba(255,214,70,0.6);
+    color: var(--gold); font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 20px; border-radius: 999px; border: none;
+    font-weight: 800; font-size: 15px; cursor: pointer; text-decoration: none;
+    transition: transform 0.12s, filter 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-primary { background: var(--mango); color: #fff; box-shadow: 0 4px 14px rgba(255,109,77,0.45); }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: var(--cream); border: 1.5px solid rgba(255,255,255,0.3); }
+  .controls-hint {
+    background: rgba(0,0,0,0.25); border-radius: 14px; padding: 10px 12px;
+    font-size: 13px; color: #e8def5; margin: 10px 0 14px;
+  }
+  .victory-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px;
+  }
+  .victory-pet {
+    background: rgba(255,255,255,0.08); border-radius: 12px; padding: 6px 4px;
+    font-size: 11.5px; font-weight: 700; color: var(--cream);
+  }
+  .victory-pet img {
+    width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px;
+    border: 2px solid var(--gold); margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- Top HUD -->
+  <div id="hud">
+    <div class="hud-group">
+      <div class="pill"><img src="assets/prop_nugget.png" alt="Nuggets"><span id="hud-nuggets">0 / 10</span></div>
+      <div class="pill"><img src="assets/prop_duck.png" alt="Duckies"><span id="hud-ducks">0 / 3</span></div>
+      <div class="pill">🐾 Friends: <span id="hud-friends">0 / 4</span></div>
+    </div>
+    <div class="hud-group">
+      <button class="pill pill-btn" id="btn-sound" title="Toggle sound">🔊 Sound On</button>
+      <a class="pill pill-btn" href="https://castoffpetrescue.org/?source=sterling_yard_game" target="_blank" rel="noopener" style="text-decoration:none;">💜 Adopt</a>
+    </div>
+  </div>
+
+  <!-- On-screen Touch / Mouse Controls -->
+  <div id="controls">
+    <div class="dpad">
+      <button class="ctrl-btn" id="btn-left" aria-label="Move left">◀</button>
+      <button class="ctrl-btn" id="btn-right" aria-label="Move right">▶</button>
+    </div>
+    <div class="actions">
+      <button class="ctrl-btn wide" id="btn-greet">🐾 Say Hi!</button>
+      <button class="ctrl-btn" id="btn-jump" aria-label="Jump">⬆</button>
+    </div>
+  </div>
+
+  <!-- Title Modal -->
+  <div class="modal-backdrop" id="modal-start">
+    <div class="card">
+      <img class="hero-preview" src="assets/sterling_3.png" alt="Sterling with yellow duck">
+      <h1>Sterling's Yard Adventure</h1>
+      <p>Help Sterling trot around the Castoff Pet Rescue yard in Blairsville, GA! Collect crispy chicken nuggets, squeaky yellow duckies, and say hi to 4 real adoptable shelter &amp; foster friends.</p>
+      <div class="controls-hint">
+        <strong>Desktop:</strong> Arrow Keys or A/D to run, Space/W to hop, E to say hi<br>
+        <strong>Phone:</strong> Tap on-screen buttons or tap anywhere in the yard
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-play">🐾 Let's Play!</button>
+      </div>
+      <p class="sub" style="margin-top:12px;margin-bottom:0;" id="roster-status">Loading live Castoff roster...</p>
+    </div>
+  </div>
+
+  <!-- Real Adoptable Pet Card Modal -->
+  <div class="modal-backdrop hidden" id="modal-pet">
+    <div class="card">
+      <h2 id="pet-name">Meet Bean!</h2>
+      <div class="badge-row" id="pet-badges"></div>
+      <img class="pet-photo" id="pet-photo" src="" alt="Adoptable pet">
+      <p id="pet-bio"></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" id="pet-adopt-link" href="#" target="_blank" rel="noopener">💜 Apply to Adopt</a>
+        <button class="btn btn-gold" id="btn-keep-playing">Keep Exploring ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div class="modal-backdrop hidden" id="modal-win">
+    <div class="card">
+      <h1>Best Yard Day Ever!</h1>
+      <p id="win-summary">Sterling collected every chicken nugget and greeted all 4 Castoff friends!</p>
+      <div class="victory-grid" id="win-grid"></div>
+      <p class="sub">Every animal you met is a real adoptable Castoff pet waiting in our shelter or foster homes in Blairsville, GA.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://www.castoffpetrescue.org/adopt-a-dog?source=sterling_yard_game" target="_blank" rel="noopener">🐶 Adopt a Dog</a>
+        <a class="btn btn-primary" href="https://www.castoffpetrescue.org/adopt-a-cat?source=sterling_yard_game" target="_blank" rel="noopener">🐱 Adopt a Cat</a>
+        <button class="btn btn-gold" id="btn-replay">🔄 Play Again (New Friends!)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsible AI Charter Footer -->
+  <div id="footer">
+    <img src="assets/ai_charter_badge.png" alt="Responsible AI Charter">
+    <span>Game artwork created with AI. Every adoptable pet, photo, and bio is real. No personal info collected. <a href="https://bestfriends.org/charter" target="_blank" rel="noopener">bestfriends.org/charter</a></span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const VIEW_W = 1280, VIEW_H = 720;
+  const WORLD_W = 2800;
+  const GROUND_Y = 612;
+
+  // WebAudio cute cozy synth (zero external audio files needed)
+  let soundOn = true;
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!soundOn) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function beep(freq, dur = 0.12, type = 'triangle', gainVal = 0.14, slideTo = null) {
+    const ac = ensureAudio();
+    if (!ac) return;
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, ac.currentTime);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, ac.currentTime + dur);
+    g.gain.setValueAtTime(gainVal, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + dur);
+  }
+  const sfxJump = () => beep(320, 0.14, 'sine', 0.14, 580);
+  const sfxNugget = () => { beep(587, 0.09, 'triangle', 0.15, 880); setTimeout(() => beep(880, 0.12, 'triangle', 0.14, 1175), 70); };
+  const sfxDuck = () => { beep(660, 0.08, 'sine', 0.15, 920); setTimeout(() => beep(740, 0.11, 'sine', 0.14, 520), 80); };
+  const sfxBounce = () => beep(240, 0.18, 'sine', 0.16, 680);
+  const sfxGreet = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.14, 'triangle', 0.13), i * 75));
+  const sfxWin = () => [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => beep(f, 0.22, 'triangle', 0.15), i * 100));
+
+  // Load images
+  const imgSources = {
+    bg: 'assets/backdrop.jpg',
+    s0: 'assets/sterling_0.png',
+    s1: 'assets/sterling_1.png',
+    s2: 'assets/sterling_2.png',
+    s3: 'assets/sterling_3.png',
+    nugget: 'assets/prop_nugget.png',
+    duck: 'assets/prop_duck.png',
+    bed: 'assets/prop_bed.png',
+    sign: 'assets/prop_sign.png',
+    npc0: 'assets/npc_0.png',
+    npc1: 'assets/npc_1.png',
+    npc2: 'assets/npc_2.png',
+    npc3: 'assets/npc_3.png',
+  };
+  const imgs = {};
+  let loadedCount = 0;
+  const totalImgs = Object.keys(imgSources).length;
+  for (const [k, src] of Object.entries(imgSources)) {
+    const im = new Image();
+    im.onload = () => { loadedCount++; };
+    im.src = src;
+    imgs[k] = im;
+  }
+
+  // Fallback pets in case animals.json is unreachable
+  const FALLBACK_PETS = [
+    { name: 'Bean', species: 'Cat', status: 'Available In Shelter', age: 'Adult', photo: '', bio: 'Our official Castoff shelter mascot and expert cat-room supervisor.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Cat' },
+    { name: 'Dahlia', species: 'Dog', status: 'Available In Shelter', age: 'Adult', photo: '', bio: 'Sweet brindle sweetheart who loves sunny walks and calm one-on-one time.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Dog' },
+    { name: 'Toona', species: 'Cat', status: 'Available In Shelter', age: 'Young', photo: '', bio: 'Curious orange-and-white sweetheart ready for a sunny window of her own.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Cat' },
+    { name: 'Cricket', species: 'Dog', status: 'Available In Shelter', age: 'Adult', photo: '', bio: 'Friendly golden-brown hound who loves yard fetch and making new friends.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Dog' },
+  ];
+
+  let allPets = [];
+  function cleanName(raw) {
+    return (raw || 'Castoff Friend')
+      .replace(/^ALPHARETTA\s*-\s*/i, '')
+      .replace(/\s*\([^)]*\)\s*/g, ' ')
+      .replace(/\s+(was|aka)\s+.*$/i, '')
+      .trim();
+  }
+
+  async function loadRoster() {
+    try {
+      const res = await fetch('../animals.json');
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data.animals || data.pets || []);
+      allPets = list.filter(p => p && p.name && p.photo).map(p => ({
+        name: cleanName(p.name),
+        species: (p.species || p.type || 'Dog').toLowerCase().includes('cat') ? 'Cat' : 'Dog',
+        status: p.status || 'Available',
+        age: p.age || p.age_label || '',
+        bio: p.bio || p.blurb || p.description || 'A wonderful Castoff pet waiting in Blairsville, GA for a loving home.',
+        photo: p.photo,
+        adopt_url: ((p.species || p.type || '').toLowerCase().includes('cat'))
+          ? 'https://new.shelterluv.com/matchme/adopt/CPRG/Cat?source=sterling_yard_game'
+          : 'https://new.shelterluv.com/matchme/adopt/CPRG/Dog?source=sterling_yard_game',
+      }));
+      const dogs = allPets.filter(p => p.species === 'Dog').length;
+      const cats = allPets.filter(p => p.species === 'Cat').length;
+      document.getElementById('roster-status').textContent =
+        `Synced with ${allPets.length} real adoptable Castoff pets (${dogs} dogs, ${cats} cats)`;
+    } catch (e) {
+      allPets = FALLBACK_PETS;
+      document.getElementById('roster-status').textContent = 'Ready to meet our Blairsville Castoff friends!';
+    }
+    assignNpcPets();
+  }
+
+  // Game State
+  let started = false;
+  let paused = false;
+  let won = false;
+  let camX = 0;
+  let time = 0;
+
+  const player = {
+    x: 340, y: GROUND_Y, vx: 0, vy: 0,
+    facing: 1, onGround: true, walkT: 0,
+    targetX: null,
+  };
+
+  let nuggets = [];
+  let ducks = [];
+  let beds = [];
+  let npcs = [];
+  let particles = [];
+  let fireflies = [];
+  let activeNpc = null;
+
+  function pickRandom(arr, usedNames, preferredNames = []) {
+    for (const pref of preferredNames) {
+      const hit = arr.find(p => p.name.toLowerCase() === pref.toLowerCase() && !usedNames.has(p.name));
+      if (hit) { usedNames.add(hit.name); return hit; }
+    }
+    const pool = arr.filter(p => !usedNames.has(p.name));
+    if (!pool.length) return null;
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    usedNames.add(chosen.name);
+    return chosen;
+  }
+
+  function assignNpcPets() {
+    const cats = allPets.filter(p => p.species === 'Cat');
+    const dogs = allPets.filter(p => p.species === 'Dog' && p.name.toLowerCase() !== 'sterling');
+    const used = new Set();
+    const chosen = [
+      pickRandom(cats, used, ['Bean', 'Tux', 'Salem']) || FALLBACK_PETS[0],
+      pickRandom(dogs, used, ['Dahlia', 'Blanche Devereaux', 'Izzy']) || FALLBACK_PETS[1],
+      pickRandom(cats, used, ['Toona', 'Cheddar Dills', 'Cheeto Dills', 'Sunbeam']) || FALLBACK_PETS[2],
+      pickRandom(dogs, used, ['Cricket', 'Padre Reginald', 'Socko']) || FALLBACK_PETS[3],
+    ];
+    npcs = [
+      { id: 0, sprite: 'npc0', x: 760,  y: GROUND_Y, h: 126, pet: chosen[0], greeted: false },
+      { id: 1, sprite: 'npc1', x: 1380, y: GROUND_Y, h: 158, pet: chosen[1], greeted: false },
+      { id: 2, sprite: 'npc2', x: 1960, y: GROUND_Y, h: 124, pet: chosen[2], greeted: false },
+      { id: 3, sprite: 'npc3', x: 2520, y: GROUND_Y, h: 162, pet: chosen[3], greeted: false },
+    ];
+  }
+
+  function resetWorld(shufflePets = false) {
+    won = false;
+    paused = false;
+    player.x = 340; player.y = GROUND_Y; player.vx = 0; player.vy = 0; player.facing = 1; player.onGround = true; player.targetX = null;
+    camX = 0;
+    nuggets = [
+      { x: 520, y: 515, got: false },
+      { x: 640, y: 455, got: false },
+      { x: 930, y: 505, got: false },
+      { x: 1120, y: 430, got: false },
+      { x: 1260, y: 490, got: false },
+      { x: 1580, y: 445, got: false },
+      { x: 1740, y: 505, got: false },
+      { x: 2120, y: 445, got: false },
+      { x: 2300, y: 500, got: false },
+      { x: 2660, y: 465, got: false },
+    ];
+    ducks = [
+      { x: 1020, y: 375, got: false },
+      { x: 1840, y: 375, got: false },
+      { x: 2410, y: 380, got: false },
+    ];
+    beds = [
+      { x: 1020, y: GROUND_Y + 4, bounceT: 0 },
+      { x: 1840, y: GROUND_Y + 4, bounceT: 0 },
+    ];
+    particles = [];
+    fireflies = Array.from({ length: 28 }, () => ({
+      x: Math.random() * WORLD_W,
+      y: 120 + Math.random() * 440,
+      r: 2 + Math.random() * 3,
+      p: Math.random() * Math.PI * 2,
+      s: 0.6 + Math.random() * 1.1,
+    }));
+    if (shufflePets && allPets.length) {
+      // Pure random shuffle on replay so players meet 4 brand new pets!
+      const cats = allPets.filter(p => p.species === 'Cat');
+      const dogs = allPets.filter(p => p.species === 'Dog' && p.name.toLowerCase() !== 'sterling');
+      const used = new Set();
+      npcs = [
+        { id: 0, sprite: 'npc0', x: 760,  y: GROUND_Y, h: 126, pet: pickRandom(cats, used) || FALLBACK_PETS[0], greeted: false },
+        { id: 1, sprite: 'npc1', x: 1380, y: GROUND_Y, h: 158, pet: pickRandom(dogs, used) || FALLBACK_PETS[1], greeted: false },
+        { id: 2, sprite: 'npc2', x: 1960, y: GROUND_Y, h: 124, pet: pickRandom(cats, used) || FALLBACK_PETS[2], greeted: false },
+        { id: 3, sprite: 'npc3', x: 2520, y: GROUND_Y, h: 162, pet: pickRandom(dogs, used) || FALLBACK_PETS[3], greeted: false },
+      ];
+    } else if (!npcs.length) {
+      assignNpcPets();
+    } else {
+      npcs.forEach(n => n.greeted = false);
+    }
+    updateHud();
+  }
+
+  function spawnBurst(x, y, color, emoji = null, count = 12) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 70 + Math.random() * 150;
+      particles.push({
+        x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 70,
+        life: 0.75 + Math.random() * 0.35, maxLife: 1.0,
+        color, emoji, size: 5 + Math.random() * 5,
+      });
+    }
+  }
+
+  function updateHud() {
+    const nGot = nuggets.filter(n => n.got).length;
+    const dGot = ducks.filter(d => d.got).length;
+    const fGot = npcs.filter(n => n.greeted).length;
+    document.getElementById('hud-nuggets').textContent = `${nGot} / ${nuggets.length}`;
+    document.getElementById('hud-ducks').textContent = `${dGot} / ${ducks.length}`;
+    document.getElementById('hud-friends').textContent = `${fGot} / ${npcs.length}`;
+  }
+
+  function checkVictory() {
+    if (won) return;
+    const allN = nuggets.every(n => n.got);
+    const allF = npcs.every(n => n.greeted);
+    if (allN && allF) {
+      won = true;
+      paused = true;
+      sfxWin();
+      const dGot = ducks.filter(d => d.got).length;
+      document.getElementById('win-summary').textContent =
+        `Sterling grabbed all ${nuggets.length} chicken nuggets, ${dGot} squeaky duckies, and greeted all 4 Castoff friends!`;
+      const grid = document.getElementById('win-grid');
+      grid.innerHTML = '';
+      npcs.forEach(n => {
+        const div = document.createElement('div');
+        div.className = 'victory-pet';
+        div.innerHTML = `<img src="${n.pet.photo || 'assets/' + n.sprite + '.png'}" alt="${n.pet.name}"><div>${n.pet.name}</div>`;
+        grid.appendChild(div);
+      });
+      document.getElementById('modal-win').classList.remove('hidden');
+    }
+  }
+
+  function openPetCard(npc) {
+    paused = true;
+    npc.greeted = true;
+    sfxGreet();
+    spawnBurst(npc.x, npc.y - 90, '#ff6d4d', '💜', 10);
+    updateHud();
+
+    const p = npc.pet;
+    document.getElementById('pet-name').textContent = `Meet ${p.name}!`;
+    const badges = document.getElementById('pet-badges');
+    badges.innerHTML = '';
+    [p.species, p.age, p.status].filter(Boolean).forEach(t => {
+      const s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = t;
+      badges.appendChild(s);
+    });
+    const photoEl = document.getElementById('pet-photo');
+    photoEl.src = p.photo || ('assets/' + npc.sprite + '.png');
+    const shortBio = p.bio.length > 210 ? p.bio.slice(0, 207).trim() + '...' : p.bio;
+    document.getElementById('pet-bio').textContent = shortBio;
+    document.getElementById('pet-adopt-link').href = p.adopt_url;
+    document.getElementById('modal-pet').classList.remove('hidden');
+  }
+
+  // Input handling
+  const keys = { left: false, right: false, jump: false };
+  window.addEventListener('keydown', e => {
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') { keys.left = true; player.targetX = null; }
+    if (e.code === 'ArrowRight' || e.code === 'KeyD') { keys.right = true; player.targetX = null; }
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+      e.preventDefault();
+      if (!paused && started && player.onGround) {
+        player.vy = -590; player.onGround = false; sfxJump();
+      }
+    }
+    if ((e.code === 'KeyE' || e.code === 'Enter') && !paused && started && activeNpc) {
+      openPetCard(activeNpc);
+    }
+  });
+  window.addEventListener('keyup', e => {
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+    if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+  });
+
+  function bindHold(id, prop) {
+    const el = document.getElementById(id);
+    const down = e => { e.preventDefault(); keys[prop] = true; player.targetX = null; el.classList.add('active'); };
+    const up = e => { e.preventDefault(); keys[prop] = false; el.classList.remove('active'); };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointerleave', up);
+    el.addEventListener('pointercancel', up);
+  }
+  bindHold('btn-left', 'left');
+  bindHold('btn-right', 'right');
+  document.getElementById('btn-jump').addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (!paused && started && player.onGround) {
+      player.vy = -590; player.onGround = false; sfxJump();
+    }
+  });
+  document.getElementById('btn-greet').addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (!paused && started && activeNpc) openPetCard(activeNpc);
+  });
+
+  // Tap anywhere on canvas to walk there (or tap an NPC directly to greet!)
+  canvas.addEventListener('pointerdown', e => {
+    if (!started || paused) return;
+    const rect = canvas.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) * (VIEW_W / rect.width);
+    const sy = (e.clientY - rect.top) * (VIEW_H / rect.height);
+    const wx = sx + camX;
+    for (const npc of npcs) {
+      if (Math.abs(wx - npc.x) < 90 && Math.abs(sy - (npc.y - npc.h * 0.5)) < 110 && Math.abs(player.x - npc.x) < 170) {
+        openPetCard(npc);
+        return;
+      }
+    }
+    if (sy < 370 && player.onGround) {
+      player.vy = -590; player.onGround = false; sfxJump();
+    }
+    player.targetX = Math.max(120, Math.min(WORLD_W - 120, wx));
+  });
+
+  // Buttons
+  document.getElementById('btn-play').addEventListener('click', () => {
+    ensureAudio();
+    started = true;
+    paused = false;
+    document.getElementById('modal-start').classList.add('hidden');
+  });
+  document.getElementById('btn-keep-playing').addEventListener('click', () => {
+    document.getElementById('modal-pet').classList.add('hidden');
+    paused = false;
+    checkVictory();
+  });
+  document.getElementById('btn-replay').addEventListener('click', () => {
+    document.getElementById('modal-win').classList.add('hidden');
+    resetWorld(true);
+    started = true;
+    paused = false;
+  });
+  document.getElementById('btn-sound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    document.getElementById('btn-sound').textContent = soundOn ? '🔊 Sound On' : '🔇 Muted';
+  });
+
+  // Physics & update
+  function update(dt) {
+    time += dt;
+    if (!started || paused) return;
+
+    const speed = 340;
+    let move = 0;
+    if (keys.left) move -= 1;
+    if (keys.right) move += 1;
+    if (move === 0 && player.targetX !== null) {
+      const diff = player.targetX - player.x;
+      if (Math.abs(diff) > 16) move = Math.sign(diff);
+      else player.targetX = null;
+    }
+
+    player.vx = move * speed;
+    if (move !== 0) {
+      player.facing = move > 0 ? 1 : -1;
+      player.walkT += dt * 9;
+    } else {
+      player.walkT = 0;
+    }
+
+    player.x = Math.max(95, Math.min(WORLD_W - 95, player.x + player.vx * dt));
+    player.vy += 1450 * dt;
+    player.y += player.vy * dt;
+    if (player.y >= GROUND_Y) {
+      player.y = GROUND_Y;
+      player.vy = 0;
+      player.onGround = true;
+    }
+
+    // Bounce on cozy blue dog beds!
+    for (const b of beds) {
+      if (b.bounceT > 0) b.bounceT = Math.max(0, b.bounceT - dt * 4);
+      if (player.vy > 0 && Math.abs(player.x - b.x) < 70 && player.y >= GROUND_Y - 24) {
+        player.vy = -760;
+        player.onGround = false;
+        b.bounceT = 1;
+        sfxBounce();
+        spawnBurst(b.x, GROUND_Y - 30, '#ffd646', '✨', 8);
+      }
+    }
+
+    // Collect Chicken Nuggets
+    for (const n of nuggets) {
+      if (!n.got && Math.hypot(player.x - n.x, (player.y - 65) - n.y) < 76) {
+        n.got = true;
+        sfxNugget();
+        spawnBurst(n.x, n.y, '#ffd646', '🍗', 10);
+        updateHud();
+        checkVictory();
+      }
+    }
+
+    // Collect Bonus Rubber Duckies
+    for (const d of ducks) {
+      if (!d.got && Math.hypot(player.x - d.x, (player.y - 65) - d.y) < 76) {
+        d.got = true;
+        sfxDuck();
+        spawnBurst(d.x, d.y, '#ffd646', '🦆', 12);
+        updateHud();
+      }
+    }
+
+    // Check nearby NPC
+    activeNpc = null;
+    for (const npc of npcs) {
+      if (Math.abs(player.x - npc.x) < 130) {
+        activeNpc = npc;
+        break;
+      }
+    }
+    const btnGreet = document.getElementById('btn-greet');
+    if (activeNpc) {
+      btnGreet.style.display = 'inline-flex';
+      btnGreet.textContent = activeNpc.greeted ? `💜 See ${activeNpc.pet.name}` : `🐾 Meet ${activeNpc.pet.name}!`;
+    } else {
+      btnGreet.style.display = 'none';
+    }
+
+    // Smooth camera
+    const targetCam = Math.max(0, Math.min(WORLD_W - VIEW_W, player.x - VIEW_W * 0.42));
+    camX += (targetCam - camX) * Math.min(1, dt * 6);
+
+    // Update particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 320 * dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+  }
+
+  // Render
+  function draw() {
+    ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+
+    // Seamless panoramic yard backdrop (original left half + mirrored right half)
+    if (imgs.bg && imgs.bg.complete && imgs.bg.naturalWidth > 0) {
+      const tileW = 1400;
+      ctx.save();
+      ctx.translate(-camX, 0);
+      ctx.drawImage(imgs.bg, 0, 0, tileW, VIEW_H);
+      ctx.save();
+      ctx.translate(tileW * 2, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(imgs.bg, 0, 0, tileW, VIEW_H);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(-camX, 0);
+
+    // Subtle floating golden fireflies / sun motes
+    for (const f of fireflies) {
+      const fx = f.x + Math.sin(time * f.s + f.p) * 18;
+      const fy = f.y + Math.cos(time * f.s * 0.8 + f.p) * 12;
+      const a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(time * 2.2 + f.p));
+      ctx.fillStyle = `rgba(255, 232, 130, ${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Paw Signpost near shelter cottage
+    if (imgs.sign && imgs.sign.complete) {
+      ctx.drawImage(imgs.sign, 430, GROUND_Y - 120, 96, 120);
+    }
+
+    // Bouncy Blue Dog Beds
+    for (const b of beds) {
+      if (imgs.bed && imgs.bed.complete) {
+        const squash = 1 + Math.sin(b.bounceT * Math.PI) * 0.22;
+        const bw = 136 * squash, bh = 90 / squash;
+        ctx.drawImage(imgs.bed, b.x - bw / 2, b.y - bh + 12, bw, bh);
+      }
+    }
+
+    // Chicken Nuggets
+    for (let i = 0; i < nuggets.length; i++) {
+      const n = nuggets[i];
+      if (n.got) continue;
+      const bob = Math.sin(time * 3.5 + i) * 8;
+      if (imgs.nugget && imgs.nugget.complete) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(255, 214, 70, 0.7)';
+        ctx.shadowBlur = 14;
+        ctx.drawImage(imgs.nugget, n.x - 32, n.y - 32 + bob, 64, 60);
+        ctx.restore();
+      }
+    }
+
+    // Bonus Yellow Duckies
+    for (let i = 0; i < ducks.length; i++) {
+      const d = ducks[i];
+      if (d.got) continue;
+      const bob = Math.sin(time * 4 + i * 2) * 9;
+      if (imgs.duck && imgs.duck.complete) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(255, 214, 70, 0.85)';
+        ctx.shadowBlur = 18;
+        ctx.drawImage(imgs.duck, d.x - 32, d.y - 34 + bob, 64, 68);
+        ctx.restore();
+      }
+    }
+
+    // Shelter Friends NPCs
+    for (const npc of npcs) {
+      const im = imgs[npc.sprite];
+      if (im && im.complete && im.naturalWidth > 0) {
+        const aspect = im.naturalWidth / im.naturalHeight;
+        const h = npc.h;
+        const w = h * aspect;
+        const breath = Math.sin(time * 2.6 + npc.id * 1.4) * 2.5;
+        // Ground shadow
+        ctx.fillStyle = 'rgba(30, 18, 45, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(npc.x, npc.y + 4, w * 0.38, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.drawImage(im, npc.x - w / 2, npc.y - h + breath, w, h);
+
+        // Name / greeting bubble above head
+        const near = activeNpc && activeNpc.id === npc.id;
+        const label = near
+          ? (npc.greeted ? `💜 ${npc.pet.name} (Press E)` : `🐾 Meet ${npc.pet.name}! (Press E)`)
+          : (npc.greeted ? `✓ ${npc.pet.name}` : npc.pet.name);
+        ctx.font = 'bold 16px system-ui, sans-serif';
+        const tw = ctx.measureText(label).width;
+        const bx = npc.x - tw / 2 - 14;
+        const by = npc.y - h - 42 + (near ? Math.sin(time * 6) * 4 : 0);
+        ctx.fillStyle = near ? '#ff6d4d' : (npc.greeted ? 'rgba(45,22,70,0.85)' : 'rgba(45,22,70,0.82)');
+        ctx.strokeStyle = '#ffd646';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw + 28, 30, 15);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fff8ec';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, npc.x, by + 20);
+      }
+    }
+
+    // Playable Sterling!
+    let sImg = imgs.s0;
+    if (!player.onGround) {
+      sImg = imgs.s3;
+    } else if (Math.abs(player.vx) > 10) {
+      sImg = (Math.floor(player.walkT) % 2 === 0) ? imgs.s1 : imgs.s2;
+    }
+    if (sImg && sImg.complete && sImg.naturalWidth > 0) {
+      const sh = 165;
+      const sw = sh * (sImg.naturalWidth / sImg.naturalHeight);
+      // Soft ground shadow shrinks when hopping
+      const lift = Math.max(0, GROUND_Y - player.y);
+      const shadowScale = Math.max(0.45, 1 - lift / 360);
+      ctx.fillStyle = 'rgba(28, 16, 40, 0.34)';
+      ctx.beginPath();
+      ctx.ellipse(player.x, GROUND_Y + 6, 62 * shadowScale, 13 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(player.x, player.y);
+      ctx.scale(player.facing, 1);
+      ctx.drawImage(sImg, -sw / 2, -sh + 6, sw, sh);
+      ctx.restore();
+    }
+
+    // Sparkle & Heart Particles
+    for (const p of particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      if (p.emoji) {
+        ctx.font = '24px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.emoji, p.x, p.y);
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  resetWorld(false);
+  loadRoster();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
