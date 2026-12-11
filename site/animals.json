@@ -129,15 +129,15 @@
       "status": "Available In Shelter",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/ea15075be272690e67cab6ae51dc766c/087a8ea5f7ef01acd6efd061bc5e89f1.png",
       "fee": "Ask us about rehoming details",
-      "curated": false,
+      "curated": true,
       "tags": [
-        "No cats",
+        "No other cats",
         "Litter box trained"
       ],
-      "blurb": "3 yrs cat available at Castoff Pet Rescue. Key traits: No cats, Litter box trained.",
-      "adopter_prompt": "North Georgia adopter looking for a 3-year-old cat who fits a cat-free home.",
-      "match_reason": "Adeline needs a cat-free home!",
-      "miss_hint": "Check Adeline's tags (No cats, Litter box trained) to spot her ideal match."
+      "blurb": "Adeline came to Castoff pregnant and raised her babies in foster care. Now it is her turn for a home. A volunteer filmed her enjoying head scratches and meowing.",
+      "adopter_prompt": "A home without other cats for a mother cat ready for her own family.",
+      "match_reason": "Adeline raised her babies in foster care and is ready for a home without other cats.",
+      "miss_hint": "Adeline needs a home without other cats."
     },
     {
       "id": "CPRG-A-985",

@@ -33,6 +33,13 @@ DO_NOT_POST_CODES = {"CPRG-A-1208"}
 
 # Hand-crafted profiles for signature animals (only included when LIVE Available in Shelterluv)
 CURATED_OVERRIDES = {
+    "Adeline": {
+        "tags": ["No other cats", "Litter box trained"],
+        "blurb": "Adeline came to Castoff pregnant and raised her babies in foster care. Now it is her turn for a home. A volunteer filmed her enjoying head scratches and meowing.",
+        "adopter_prompt": "A home without other cats for a mother cat ready for her own family.",
+        "match_reason": "Adeline raised her babies in foster care and is ready for a home without other cats.",
+        "miss_hint": "Adeline needs a home without other cats.",
+    },
     "Sterling": {
         "fee": "Medical care covered for life by CPR",
         "tags": ["Only pet", "Potty breaks every few hrs", "Slow & steady"],
