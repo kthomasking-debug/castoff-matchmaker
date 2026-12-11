@@ -86,7 +86,50 @@ CURATED_OVERRIDES = {
 }
 
 
-STORY_BLURBS = {'CPRG-A-508': 'Banjo is a sleek black cat whose shelter profile describes him as relaxed and good with people and other cats.', 'CPRG-A-467': 'Boots is a shy gray-and-white cat looking for a calm home. He appreciates patience and a person who enjoys a cat’s quiet company.', 'CPRG-A-255': 'Cleo is a gentle girl who has been waiting at Castoff since May 2024 for a person of her own.', 'CPRG-A-325': 'Toby was rescued after taking shelter under a car dashboard. Shelter notes describe him as semi-socialized and easily scared, so he needs patience.', 'CPRG-A-588': 'Sunbeam is a shy cat looking for a patient person who will give him time to feel safe.', 'CPRG-A-216': 'Snowflake is a white cat looking for a quiet home where he can be the only cat.', 'CPRG-A-405': 'Buddy Boy loves fetch and swimming. He is house-trained and needs a structured, adult-only home with people ready to help him feel secure.', 'CPRG-A-391': 'Chester is the laid-back half of a bonded Great Pyrenees pair. He and his brother Cooper must be adopted together and need a tall, secure fence.', 'CPRG-A-390': 'Cooper is a watchful Great Pyrenees who is bonded with his brother Chester. They must be adopted together and need a tall, secure fence.', 'CPRG-A-680': 'River came to Castoff as a mother cat and raised her kittens. She is waiting for a home of her own.', 'CPRG-A-381': 'Rosie came to Castoff as a kitten and has spent her life at the rescue. She is waiting for a home of her own.', 'CPRG-A-1081': 'Puddles is a dilute tortoiseshell cat with soft gray and cream coloring.', 'CPRG-A-378': 'Flower is a black-and-white cat with green eyes and white whiskers. She has been photographed resting with her paws tucked under her.'}
+STORY_BLURBS = {
+    "CPRG-A-508": "Banjo is a sleek black cat whose shelter profile describes him as relaxed and good with people and other cats.",
+    "CPRG-A-467": "Boots is a shy gray-and-white cat looking for a calm home. He appreciates patience and a person who enjoys a cat’s quiet company.",
+    "CPRG-A-255": "Cleo is a gentle girl who has been waiting at Castoff since May 2024 for a person of her own.",
+    "CPRG-A-325": "Toby was rescued after taking shelter under a car dashboard. Shelter notes describe him as semi-socialized and easily scared, so he needs patience.",
+    "CPRG-A-588": "Sunbeam is a shy cat looking for a patient person who will give him time to feel safe.",
+    "CPRG-A-216": "Snowflake is a white cat looking for a quiet home where he can be the only cat.",
+    "CPRG-A-405": "Buddy Boy loves fetch and swimming. He is house-trained and needs a structured, adult-only home with people ready to help him feel secure.",
+    "CPRG-A-391": "Chester is the laid-back half of a bonded Great Pyrenees pair. He and his brother Cooper must be adopted together and need a tall, secure fence.",
+    "CPRG-A-390": "Cooper is a watchful Great Pyrenees who is bonded with his brother Chester. They must be adopted together and need a tall, secure fence.",
+    "CPRG-A-680": "River came to Castoff as a mother cat and raised her kittens. She is waiting for a home of her own.",
+    "CPRG-A-381": "Rosie came to Castoff as a kitten and has spent her life at the rescue. She is waiting for a home of her own.",
+    "CPRG-A-1081": "Puddles is a spunky torbie who has been living in foster care. Her memo lists her as good with children and other cats.",
+    "CPRG-A-378": "Flower is semi-socialized and needs time to settle in. Her memo lists her as good with other cats and dogs.",
+    "CPRG-A-985": "Annie is adventurous, affectionate and playful. Her kennel memo says she gets along with other cats.",
+    "CPRG-A-1128": "Boo Boo is friendly and litter box trained. His kennel memo lists him as good with children, dogs and other cats.",
+    "CPRG-A-1145": "Cheddar Dills is friendly, gentle and affectionate, with plenty of playful energy. His memo says he gets along with cats, dogs and children.",
+    "CPRG-A-1146": "Cheeto Dills is adventurous, affectionate and gentle. His memo says he gets along with cats, dogs and children.",
+    "CPRG-A-1147": "Daisy Dills is affectionate, friendly and huggable. Her memo says she gets along with cats, dogs and children.",
+    "CPRG-A-1182": "Eeyore is a friendly, gentle and playful tabby. Her memo says she gets along with other cats.",
+    "CPRG-A-737": "Emmy is an affectionate, gentle tabby who enjoys attention.",
+    "CPRG-A-259": "Edwina likes to watch from a perch and get to know people on her own timeline. She is looking for a patient home.",
+    "CPRG-A-387": "George is a quiet, easygoing tuxedo cat who enjoys sharing a room without demanding constant attention.",
+    "CPRG-A-1061": "Hitch loves playing and snuggling, and enjoys sharing snacks. His memo says he is bonded with his brother MoonPie and is good with dogs.",
+    "CPRG-A-1077": "MoonPie loves playing with his brother Hitch and curling up in a lap. His memo says the brothers are bonded and grew up around other cats and a dog.",
+    "CPRG-A-967": "Jade has been enjoying foster care. Her foster reports that she has come out of her shell and now lets people hold and pet her.",
+    "CPRG-A-1084": "Jelly is a sleek black cat who is litter box trained and good with other cats, according to her kennel memo.",
+    "CPRG-A-982": "Lewis is adventurous, affectionate and friendly. His memo says he likes being picked up and gets along with other cats.",
+    "CPRG-A-965": "Livy has been living in foster care. Her memo lists her as good with children, dogs and other cats.",
+    "CPRG-A-1129": "Lola is a gentle, quiet tortoiseshell who enjoys having her own space. Her memo says she gets along with other cats.",
+    "CPRG-A-884": "Nona is playful, curious and likes being near her people. Her memo says she does well with children and can be selective about other cats.",
+    "CPRG-A-818": "Penny is a mature black cat looking for a peaceful home. Her kennel memo says she is good with other cats.",
+    "CPRG-A-1083": "Puddin’ is a sleek black cat whose kennel memo says she is litter box trained and good with other cats.",
+    "CPRG-A-736": "Stella is a gentle black-and-white cat who is bonded with Lola. Her kennel memo asks that they stay together.",
+    "CPRG-A-1160": "Texaco is an adventurous, affectionate orange-and-white cat. His memo says he gets along with other cats.",
+    "CPRG-A-1275": "Bandit is a White Shepherd who has been finding shelter life overwhelming. His memo asks for a foster or adoptive home.",
+    "CPRG-A-1192": "Boyd is a happy, playful and energetic dog who greets new people like friends.",
+    "CPRG-A-1093": "Cricket is an affectionate, energetic and playful coonhound with a gentle disposition.",
+    "CPRG-A-1212": "Ginger is a laid-back, affectionate dog who enjoys lounging near people.",
+    "CPRG-A-1250": "Jaxy is an affectionate dog who loves being close to his people and curling up with them.",
+    "CPRG-A-1220": "Padre Reginald, or Reg for short, is a friendly, affectionate and smart dog waiting for a family.",
+    "CPRG-A-1191": "Raylan, also called Ray-Ray, is an active, playful and smart Border Collie mix.",
+    "CPRG-A-1202": "Sadie Rose is a sweet dog looking for a medical foster or adopter. Ask the shelter about her care needs."
+}
 
 def clean_display_name(name: str) -> str:
     """Strip Shelterluv record suffixes like 'was ...', 'aka ...', '(Mom)' for clean game cards."""
