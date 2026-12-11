@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sterling's Yard Adventure | Castoff Pet Rescue</title>
 <style>
   :root {
@@ -19,7 +19,7 @@
     background: #1b0e2b;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--cream);
-    touch-action: none;
+    touch-action: manipulation;
   }
   #wrap {
     position: relative;
@@ -28,8 +28,7 @@
   }
   canvas {
     display: block;
-    width: 100%; height: 100%;
-    object-fit: contain;
+    flex: none; touch-action: none;
     background: #221333;
   }
 
@@ -160,6 +159,18 @@
     width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px;
     border: 2px solid var(--gold); margin-bottom: 4px;
   }
+  #yard-hint { position:absolute; bottom:118px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; text-align:center; background:var(--violet); padding:6px 12px; border-radius:12px; pointer-events:none; }
+  #sterling-photo { width:140px; height:140px; object-fit:cover; border-radius:16px; }
+  .ctrl-btn { touch-action:none; }
+  @media (max-width:600px) {
+    #hud { top:6px; left:6px; right:6px; flex-wrap:wrap; gap:4px; }
+    .pill { font-size:12px; padding:4px 7px; }
+    .pill img { width:18px; height:18px; }
+    #controls { left:8px; right:8px; bottom:56px; }
+    .ctrl-btn { width:44px; height:44px; }
+    .ctrl-btn.wide { padding:0 8px; font-size:13px; }
+    .dpad,.actions { gap:4px; }
+  }
 </style>
 </head>
 <body>
@@ -170,16 +181,17 @@
   <div id="hud">
     <div class="hud-group">
       <div class="pill"><img src="assets/prop_nugget.png" alt="Nuggets"><span id="hud-nuggets">0 / 10</span></div>
-      <div class="pill"><img src="assets/prop_duck.png" alt="Duckies"><span id="hud-ducks">0 / 3</span></div>
+      <div class="pill"><img src="assets/prop_duck.png" alt="">Bonus ducks <span id="hud-ducks">0 / 3</span></div>
       <div class="pill">🐾 Friends: <span id="hud-friends">0 / 4</span></div>
     </div>
     <div class="hud-group">
       <button class="pill pill-btn" id="btn-sound" title="Toggle sound">🔊 Sound On</button>
-      <a class="pill pill-btn" href="https://castoffpetrescue.org/?source=sterling_yard_game" target="_blank" rel="noopener" style="text-decoration:none;">💜 Adopt</a>
+      <a class="pill pill-btn" href="https://www.castoffpetrescue.org/adopt-a-dog?source=sterling_yard_game" target="_blank" rel="noopener" style="text-decoration:none;">💜 Adopt</a>
     </div>
   </div>
 
   <!-- On-screen Touch / Mouse Controls -->
+  <div id="yard-hint" role="status" hidden></div>
   <div id="controls">
     <div class="dpad">
       <button class="ctrl-btn" id="btn-left" aria-label="Move left">◀</button>
@@ -196,13 +208,13 @@
     <div class="card">
       <img class="hero-preview" src="assets/sterling_3.png" alt="Sterling with yellow duck">
       <h1>Sterling's Yard Adventure</h1>
-      <p>Help Sterling trot around the Castoff Pet Rescue yard in Blairsville, GA! Collect crispy chicken nuggets, squeaky yellow duckies, and say hi to 4 real adoptable shelter &amp; foster friends.</p>
+      <p>Help Sterling trot around the Castoff Pet Rescue yard in Blairsville, GA! Find 10 chicken nuggets and greet 4 friends to finish. Squeaky yellow ducks are a bonus.</p>
       <div class="controls-hint">
         <strong>Desktop:</strong> Arrow Keys or A/D to run, Space/W to hop, E to say hi<br>
         <strong>Phone:</strong> Tap on-screen buttons or tap anywhere in the yard
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary" id="btn-play">🐾 Let's Play!</button>
+        <button class="btn btn-primary" id="btn-play" disabled>🐾 Let's Play!</button>
       </div>
       <p class="sub" style="margin-top:12px;margin-bottom:0;" id="roster-status">Loading live Castoff roster...</p>
     </div>
@@ -228,7 +240,10 @@
       <h1>Best Yard Day Ever!</h1>
       <p id="win-summary">Sterling collected every chicken nugget and greeted all 4 Castoff friends!</p>
       <div class="victory-grid" id="win-grid"></div>
-      <p class="sub">Every animal you met is a real adoptable Castoff pet waiting in our shelter or foster homes in Blairsville, GA.</p>
+      <h2>Meet the real Sterling</h2>
+      <img id="sterling-photo" src="assets/sterling_portrait.jpg" alt="Sterling resting with his chin on a cushion">
+      <p>You ran the yard with him. Come meet the dog behind the game.</p>
+      <a id="sterling-foster" class="btn btn-primary" href="https://new.shelterluv.com/matchme/foster/CPRG/Dog?source=sterling_yard_game" target="_blank" rel="noopener">Ask about fostering Sterling</a>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://www.castoffpetrescue.org/adopt-a-dog?source=sterling_yard_game" target="_blank" rel="noopener">🐶 Adopt a Dog</a>
         <a class="btn btn-primary" href="https://www.castoffpetrescue.org/adopt-a-cat?source=sterling_yard_game" target="_blank" rel="noopener">🐱 Adopt a Cat</a>
@@ -248,7 +263,16 @@
 (() => {
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  const VIEW_W = 1280, VIEW_H = 720;
+  const VIEW_H = 720;
+  function sizeYard() {
+    const {width, height} = document.getElementById('wrap').getBoundingClientRect();
+    canvas.width = Math.round(Math.max(520, Math.min(1280, VIEW_H * width / height)));
+    const scale = Math.min(width / canvas.width, height / VIEW_H);
+    canvas.style.width = canvas.width * scale + 'px';
+    canvas.style.height = VIEW_H * scale + 'px';
+  }
+  sizeYard();
+  new ResizeObserver(sizeYard).observe(document.getElementById('wrap'));
   const WORLD_W = 2800;
   const GROUND_Y = 612;
 
@@ -311,12 +335,11 @@
   }
 
   // Fallback pets in case animals.json is unreachable
-  const FALLBACK_PETS = [
-    { name: 'Bean', species: 'Cat', status: 'Available In Shelter', age: 'Adult', photo: '', bio: 'Our official Castoff shelter mascot and expert cat-room supervisor.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Cat' },
-    { name: 'Dahlia', species: 'Dog', status: 'Available In Shelter', age: 'Adult', photo: '', bio: 'Sweet brindle sweetheart who loves sunny walks and calm one-on-one time.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Dog' },
-    { name: 'Toona', species: 'Cat', status: 'Available In Shelter', age: 'Young', photo: '', bio: 'Curious orange-and-white sweetheart ready for a sunny window of her own.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Cat' },
-    { name: 'Cricket', species: 'Dog', status: 'Available In Shelter', age: 'Adult', photo: '', bio: 'Friendly golden-brown hound who loves yard fetch and making new friends.', adopt_url: 'https://new.shelterluv.com/matchme/adopt/CPRG/Dog' },
-  ];
+  const yardGuides = ['Garden Cat', 'Gate Dog', 'Porch Cat', 'Fence Dog'].map((name, i) => ({
+    name, species: i % 2 ? 'Dog' : 'Cat', guide: true,
+    bio: 'Thanks for exploring with me! Visit Castoff to meet the pets currently looking for homes.',
+    adopt_url: 'https://www.castoffpetrescue.org/adopt-a-' + (i % 2 ? 'dog' : 'cat'),
+  }));
 
   let allPets = [];
   function cleanName(raw) {
@@ -329,10 +352,12 @@
 
   async function loadRoster() {
     try {
-      const res = await fetch('../animals.json');
+      const source = location.pathname.split('/').includes('sterling') ? '../animals.json' : 'animals.json';
+      const res = await fetch(source, {signal: AbortSignal.timeout(6000)});
+      if (!res.ok) throw new Error('Roster unavailable');
       const data = await res.json();
       const list = Array.isArray(data) ? data : (data.animals || data.pets || []);
-      allPets = list.filter(p => p && p.name && p.photo).map(p => ({
+      allPets = list.filter(p => p && p.name && p.photo && /^available\b/i.test(p.status)).map(p => ({
         name: cleanName(p.name),
         species: (p.species || p.type || 'Dog').toLowerCase().includes('cat') ? 'Cat' : 'Dog',
         status: p.status || 'Available',
@@ -348,9 +373,11 @@
       document.getElementById('roster-status').textContent =
         `Synced with ${allPets.length} real adoptable Castoff pets (${dogs} dogs, ${cats} cats)`;
     } catch (e) {
-      allPets = FALLBACK_PETS;
+      allPets = [];
       document.getElementById('roster-status').textContent = 'Ready to meet our Blairsville Castoff friends!';
     }
+    if (!allPets.length) document.getElementById('roster-status').textContent = 'Yard guides are ready. Their cards link to current Castoff pets.';
+    document.getElementById('btn-play').disabled = false;
     assignNpcPets();
   }
 
@@ -392,10 +419,10 @@
     const dogs = allPets.filter(p => p.species === 'Dog' && p.name.toLowerCase() !== 'sterling');
     const used = new Set();
     const chosen = [
-      pickRandom(cats, used, ['Bean', 'Tux', 'Salem']) || FALLBACK_PETS[0],
-      pickRandom(dogs, used, ['Dahlia', 'Blanche Devereaux', 'Izzy']) || FALLBACK_PETS[1],
-      pickRandom(cats, used, ['Toona', 'Cheddar Dills', 'Cheeto Dills', 'Sunbeam']) || FALLBACK_PETS[2],
-      pickRandom(dogs, used, ['Cricket', 'Padre Reginald', 'Socko']) || FALLBACK_PETS[3],
+      pickRandom(cats, used, ['Bean', 'Tux', 'Salem']) || yardGuides[0],
+      pickRandom(dogs, used, ['Dahlia', 'Blanche Devereaux', 'Izzy']) || yardGuides[1],
+      pickRandom(cats, used, ['Toona', 'Cheddar Dills', 'Cheeto Dills', 'Sunbeam']) || yardGuides[2],
+      pickRandom(dogs, used, ['Cricket', 'Padre Reginald', 'Socko']) || yardGuides[3],
     ];
     npcs = [
       { id: 0, sprite: 'npc0', x: 760,  y: GROUND_Y, h: 126, pet: chosen[0], greeted: false },
@@ -406,6 +433,7 @@
   }
 
   function resetWorld(shufflePets = false) {
+    document.getElementById('yard-hint').hidden = true;
     won = false;
     paused = false;
     player.x = 340; player.y = GROUND_Y; player.vx = 0; player.vy = 0; player.facing = 1; player.onGround = true; player.targetX = null;
@@ -445,10 +473,10 @@
       const dogs = allPets.filter(p => p.species === 'Dog' && p.name.toLowerCase() !== 'sterling');
       const used = new Set();
       npcs = [
-        { id: 0, sprite: 'npc0', x: 760,  y: GROUND_Y, h: 126, pet: pickRandom(cats, used) || FALLBACK_PETS[0], greeted: false },
-        { id: 1, sprite: 'npc1', x: 1380, y: GROUND_Y, h: 158, pet: pickRandom(dogs, used) || FALLBACK_PETS[1], greeted: false },
-        { id: 2, sprite: 'npc2', x: 1960, y: GROUND_Y, h: 124, pet: pickRandom(cats, used) || FALLBACK_PETS[2], greeted: false },
-        { id: 3, sprite: 'npc3', x: 2520, y: GROUND_Y, h: 162, pet: pickRandom(dogs, used) || FALLBACK_PETS[3], greeted: false },
+        { id: 0, sprite: 'npc0', x: 760,  y: GROUND_Y, h: 126, pet: pickRandom(cats, used) || yardGuides[0], greeted: false },
+        { id: 1, sprite: 'npc1', x: 1380, y: GROUND_Y, h: 158, pet: pickRandom(dogs, used) || yardGuides[1], greeted: false },
+        { id: 2, sprite: 'npc2', x: 1960, y: GROUND_Y, h: 124, pet: pickRandom(cats, used) || yardGuides[2], greeted: false },
+        { id: 3, sprite: 'npc3', x: 2520, y: GROUND_Y, h: 162, pet: pickRandom(dogs, used) || yardGuides[3], greeted: false },
       ];
     } else if (!npcs.length) {
       assignNpcPets();
@@ -495,9 +523,18 @@
       npcs.forEach(n => {
         const div = document.createElement('div');
         div.className = 'victory-pet';
-        div.innerHTML = `<img src="${n.pet.photo || 'assets/' + n.sprite + '.png'}" alt="${n.pet.name}"><div>${n.pet.name}</div>`;
+        const img = new Image();
+        img.src = n.pet.photo || imgSources[n.sprite];
+        img.alt = '';
+        img.onerror = () => { img.hidden = true; };
+        const label = document.createElement('div');
+        label.textContent = n.pet.name;
+        div.append(img, label);
         grid.appendChild(div);
       });
+      const foster = document.getElementById('sterling-foster');
+      const listed = allPets.some(p => p.name === 'Sterling' && p.species === 'Dog');
+      foster.textContent = listed ? 'Ask about fostering Sterling' : 'Ask Castoff about fostering';
       document.getElementById('modal-win').classList.remove('hidden');
     }
   }
@@ -520,7 +557,12 @@
       badges.appendChild(s);
     });
     const photoEl = document.getElementById('pet-photo');
-    photoEl.src = p.photo || ('assets/' + npc.sprite + '.png');
+    photoEl.hidden = false;
+    photoEl.style.display = 'block';
+    photoEl.onerror = () => { photoEl.style.display = 'none'; };
+    photoEl.alt = p.guide ? 'Illustrated yard guide' : p.name;
+    photoEl.src = p.photo || imgSources[npc.sprite];
+    document.getElementById('pet-adopt-link').textContent = p.guide ? 'See current adoptable pets' : '💜 Apply to Adopt';
     const shortBio = p.bio.length > 210 ? p.bio.slice(0, 207).trim() + '...' : p.bio;
     document.getElementById('pet-bio').textContent = shortBio;
     document.getElementById('pet-adopt-link').href = p.adopt_url;
@@ -573,7 +615,7 @@
   canvas.addEventListener('pointerdown', e => {
     if (!started || paused) return;
     const rect = canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * (VIEW_W / rect.width);
+    const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
     const sy = (e.clientY - rect.top) * (VIEW_H / rect.height);
     const wx = sx + camX;
     for (const npc of npcs) {
@@ -692,8 +734,20 @@
       btnGreet.style.display = 'none';
     }
 
+    const hint = document.getElementById('yard-hint');
+    hint.hidden = player.x < WORLD_W - 210 || won;
+    if (!hint.hidden) {
+      const missed = [...nuggets.filter(n => !n.got), ...npcs.filter(n => !n.greeted)]
+        .sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
+      if (missed) {
+        const direction = missed.x < player.x ? 'left' : 'right';
+        const message = missed.pet ? `Head ${direction} to greet ${missed.pet.name}.` : `Look ${direction} for a nugget. Try a hop!`;
+        if (hint.textContent !== message) hint.textContent = message;
+      }
+    }
+
     // Smooth camera
-    const targetCam = Math.max(0, Math.min(WORLD_W - VIEW_W, player.x - VIEW_W * 0.42));
+    const targetCam = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.42));
     camX += (targetCam - camX) * Math.min(1, dt * 6);
 
     // Update particles
@@ -709,7 +763,7 @@
 
   // Render
   function draw() {
-    ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+    ctx.clearRect(0, 0, canvas.width, VIEW_H);
 
     // Seamless panoramic yard backdrop (original left half + mirrored right half)
     if (imgs.bg && imgs.bg.complete && imgs.bg.naturalWidth > 0) {
