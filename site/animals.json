@@ -171,7 +171,7 @@
         "Cat-friendly",
         "Pets for Patriots"
       ],
-      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Pets for Patriots.",
+      "blurb": "Banjo is a sleek black cat whose shelter profile describes him as relaxed and good with people and other cats.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits a family with kids, resident cats already at home and a military veteran household.",
       "match_reason": "Banjo is listed as good with kids and is good with cats!",
       "miss_hint": "Check Banjo's tags (Kid-friendly, Cat-friendly, Pets for Patriots) to spot his ideal match."
@@ -209,7 +209,7 @@
         "Cat-friendly",
         "Pets for Patriots"
       ],
-      "blurb": "4 yrs cat available at Castoff Pet Rescue. Key traits: Adult-only, Cat-friendly, Pets for Patriots.",
+      "blurb": "Boots is a shy gray-and-white cat looking for a calm home. He appreciates patience and a person who enjoys a cat’s quiet company.",
       "adopter_prompt": "North Georgia adopter looking for a 4-year-old cat who fits a calm adults-only home, resident cats already at home and a military veteran household.",
       "match_reason": "Boots prefers an adult-only home and is good with cats!",
       "miss_hint": "Check Boots's tags (Adult-only, Cat-friendly, Pets for Patriots) to spot his ideal match."
@@ -265,7 +265,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "3 yrs cat available at Castoff Pet Rescue. Key traits: Pets for Patriots, Litter box trained.",
+      "blurb": "Cleo is a gentle girl who has been waiting at Castoff since May 2024 for a person of her own.",
       "adopter_prompt": "North Georgia adopter looking for a 3-year-old cat who fits a military veteran household.",
       "match_reason": "Cleo is Pets for Patriots eligible!",
       "miss_hint": "Check Cleo's tags (Pets for Patriots, Litter box trained) to spot her ideal match."
@@ -378,7 +378,7 @@
         "Cat-friendly",
         "Pets for Patriots"
       ],
-      "blurb": "3 yrs cat available at Castoff Pet Rescue. Key traits: Dog-friendly, Cat-friendly, Pets for Patriots.",
+      "blurb": "Flower is a black-and-white cat with green eyes and white whiskers. She has been photographed resting with her paws tucked under her.",
       "adopter_prompt": "North Georgia adopter looking for a 3-year-old cat who fits a friendly resident dog already at home, resident cats already at home and a military veteran household.",
       "match_reason": "Flower does well with other dogs and is good with cats!",
       "miss_hint": "Check Flower's tags (Dog-friendly, Cat-friendly, Pets for Patriots) to spot her ideal match."
@@ -619,7 +619,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "5 mo cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Litter box trained.",
+      "blurb": "Puddles is a dilute tortoiseshell cat with soft gray and cream coloring.",
       "adopter_prompt": "North Georgia adopter looking for a 5-month-old cat who fits a family with kids and resident cats already at home.",
       "match_reason": "Puddles is listed as good with kids and is good with cats!",
       "miss_hint": "Check Puddles's tags (Kid-friendly, Cat-friendly, Litter box trained) to spot her ideal match."
@@ -638,7 +638,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Litter box trained.",
+      "blurb": "River came to Castoff as a mother cat and raised her kittens. She is waiting for a home of her own.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits a family with kids and resident cats already at home.",
       "match_reason": "River is listed as good with kids and is good with cats!",
       "miss_hint": "Check River's tags (Kid-friendly, Cat-friendly, Litter box trained) to spot her ideal match."
@@ -676,7 +676,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Pets for Patriots, Litter box trained.",
+      "blurb": "Rosie came to Castoff as a kitten and has spent her life at the rescue. She is waiting for a home of her own.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits resident cats already at home and a military veteran household.",
       "match_reason": "Rosie is good with cats and is Pets for Patriots eligible!",
       "miss_hint": "Check Rosie's tags (Cat-friendly, Pets for Patriots, Litter box trained) to spot her ideal match."
@@ -731,7 +731,7 @@
         "No cats",
         "Litter box trained"
       ],
-      "blurb": "5 yrs cat available at Castoff Pet Rescue. Key traits: No cats, Litter box trained.",
+      "blurb": "Snowflake is a white cat looking for a quiet home where he can be the only cat.",
       "adopter_prompt": "North Georgia adopter looking for a 5-year-old cat who fits a cat-free home.",
       "match_reason": "Snowflake needs a cat-free home!",
       "miss_hint": "Check Snowflake's tags (No cats, Litter box trained) to spot his ideal match."
@@ -787,7 +787,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Pets for Patriots, Litter box trained.",
+      "blurb": "Sunbeam is a shy cat looking for a patient person who will give him time to feel safe.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits a military veteran household.",
       "match_reason": "Sunbeam is Pets for Patriots eligible!",
       "miss_hint": "Check Sunbeam's tags (Pets for Patriots, Litter box trained) to spot his ideal match."
@@ -824,7 +824,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Pets for Patriots, Litter box trained.",
+      "blurb": "Toby was rescued after taking shelter under a car dashboard. Shelter notes describe him as semi-socialized and easily scared, so he needs patience.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits resident cats already at home and a military veteran household.",
       "match_reason": "Toby is good with cats and is Pets for Patriots eligible!",
       "miss_hint": "Check Toby's tags (Cat-friendly, Pets for Patriots, Litter box trained) to spot his ideal match."
@@ -862,7 +862,7 @@
         "Only dog",
         "No cats"
       ],
-      "blurb": "3 yrs dog available at Castoff Pet Rescue. Key traits: Adult-only, Only dog, No cats.",
+      "blurb": "Buddy Boy loves fetch and swimming. He is house-trained and needs a structured, adult-only home with people ready to help him feel secure.",
       "adopter_prompt": "North Georgia adopter looking for a 3-year-old dog who fits a calm adults-only home, no other dogs in the house, a cat-free home and a military veteran household.",
       "match_reason": "Buddy Boy prefers an adult-only home and wants to be your only dog!",
       "miss_hint": "Check Buddy Boy's tags (Adult-only, Only dog, No cats) to spot his ideal match."
@@ -881,7 +881,7 @@
         "Dog-friendly",
         "Bonded pair"
       ],
-      "blurb": "2 yrs dog available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Bonded pair.",
+      "blurb": "Chester is the laid-back half of a bonded Great Pyrenees pair. He and his brother Cooper must be adopted together and need a tall, secure fence.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old dog who fits a family with kids, a friendly resident dog already at home and room for a bonded best-friend pair.",
       "match_reason": "Chester is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Chester's tags (Kid-friendly, Dog-friendly, Bonded pair) to spot his ideal match."
@@ -899,7 +899,7 @@
         "Kid-friendly",
         "Dog-friendly"
       ],
-      "blurb": "2 yrs dog available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly.",
+      "blurb": "Cooper is a watchful Great Pyrenees who is bonded with his brother Chester. They must be adopted together and need a tall, secure fence.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old dog who fits a family with kids and a friendly resident dog already at home.",
       "match_reason": "Cooper is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Cooper's tags (Kid-friendly, Dog-friendly) to spot his ideal match."

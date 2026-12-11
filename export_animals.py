@@ -86,6 +86,8 @@ CURATED_OVERRIDES = {
 }
 
 
+STORY_BLURBS = {'CPRG-A-508': 'Banjo is a sleek black cat whose shelter profile describes him as relaxed and good with people and other cats.', 'CPRG-A-467': 'Boots is a shy gray-and-white cat looking for a calm home. He appreciates patience and a person who enjoys a cat’s quiet company.', 'CPRG-A-255': 'Cleo is a gentle girl who has been waiting at Castoff since May 2024 for a person of her own.', 'CPRG-A-325': 'Toby was rescued after taking shelter under a car dashboard. Shelter notes describe him as semi-socialized and easily scared, so he needs patience.', 'CPRG-A-588': 'Sunbeam is a shy cat looking for a patient person who will give him time to feel safe.', 'CPRG-A-216': 'Snowflake is a white cat looking for a quiet home where he can be the only cat.', 'CPRG-A-405': 'Buddy Boy loves fetch and swimming. He is house-trained and needs a structured, adult-only home with people ready to help him feel secure.', 'CPRG-A-391': 'Chester is the laid-back half of a bonded Great Pyrenees pair. He and his brother Cooper must be adopted together and need a tall, secure fence.', 'CPRG-A-390': 'Cooper is a watchful Great Pyrenees who is bonded with his brother Chester. They must be adopted together and need a tall, secure fence.', 'CPRG-A-680': 'River came to Castoff as a mother cat and raised her kittens. She is waiting for a home of her own.', 'CPRG-A-381': 'Rosie came to Castoff as a kitten and has spent her life at the rescue. She is waiting for a home of her own.', 'CPRG-A-1081': 'Puddles is a dilute tortoiseshell cat with soft gray and cream coloring.', 'CPRG-A-378': 'Flower is a black-and-white cat with green eyes and white whiskers. She has been photographed resting with her paws tucked under her.'}
+
 def clean_display_name(name: str) -> str:
     """Strip Shelterluv record suffixes like 'was ...', 'aka ...', '(Mom)' for clean game cards."""
     name = re.sub(r"\s*\([^)]*\)", "", name)
@@ -255,6 +257,9 @@ def main() -> None:
             profile = build_auto_profile(name, sp_raw, age_str, attrs, a.get("Sex", ""))
             if not profile:
                 continue
+
+        if a.get("ID") in STORY_BLURBS:
+            profile["blurb"] = STORY_BLURBS[a["ID"]]
 
         exported.append({
             "id": f"CPRG-A-{code}" if code.isdigit() else code,
