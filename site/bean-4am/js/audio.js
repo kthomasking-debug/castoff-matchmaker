@@ -26,7 +26,7 @@ const Snd = (() => {
   // Recorded sounds. Until one has loaded (or if it can't), the generated version plays instead.
   const samples = {};
   function loadSamples() {
-    for (const n of ['purr', 'shutter']) {
+    for (const n of ['bean_purr', 'shutter']) {
       if (samples[n]) continue;
       samples[n] = { buf: null };
       fetch(`audio/sfx/${n}.mp3`)
@@ -46,6 +46,33 @@ const Snd = (() => {
     src.connect(g);
     g.connect(sfxGain);
     src.start();
+    return true;
+  }
+
+  // Bean's own purr, recorded on his pink blankey. Plays for the length asked, fades out, and stops when play stops.
+  let purring = null;
+  function stopPurr() {
+    if (!purring) return;
+    try { purring.stop(); } catch (_) { /* already over */ }
+    purring = null;
+  }
+  function beanPurr(secs) {
+    const s = samples.bean_purr;
+    if (!ctx || !s || !s.buf) return false;
+    stopPurr();
+    const t = ctx.currentTime;
+    const len = Math.min(secs, s.buf.duration);
+    const src = ctx.createBufferSource();
+    const g = ctx.createGain();
+    src.buffer = s.buf;
+    g.gain.setValueAtTime(1, t);
+    g.gain.setValueAtTime(1, t + len - 0.4);
+    g.gain.linearRampToValueAtTime(0, t + len);
+    src.connect(g);
+    g.connect(sfxGain);
+    src.start(t, 0, len);
+    src.onended = () => { if (purring === src) purring = null; };
+    purring = src;
     return true;
   }
 
@@ -159,7 +186,7 @@ const Snd = (() => {
       osc.start(t0);
       osc.stop(t0 + 0.42);
     },
-    purr() { if (!sample('purr', 1)) tone(48, 0.8, 'sawtooth', 0.08); },
+    purr(secs = 2) { if (!beanPurr(secs)) tone(48, 0.8, 'sawtooth', 0.08); },
   };
 
   // ----- Music: A minor loop, i VI VII V -----
@@ -252,6 +279,7 @@ const Snd = (() => {
   }
 
   function stopMusic() {
+    stopPurr();
     musicToken++;
     if (timer) clearInterval(timer);
     timer = null;
@@ -266,7 +294,7 @@ const Snd = (() => {
     muffle,
     get sfxVol() { return sfxVol; },
     get musicVol() { return musicVol; },
-    get info() { return { samples: Object.keys(samples).filter((n) => samples[n].buf), loop: trackSrc && [trackSrc.loopStart, trackSrc.loopEnd], cut: muffler && muffler.frequency.value }; },
+    get info() { return { purring: !!purring, samples: Object.keys(samples).filter((n) => samples[n].buf), loop: trackSrc && [trackSrc.loopStart, trackSrc.loopEnd], cut: muffler && muffler.frequency.value }; },
     setSfx(on) { sfxOn = on; apply(); remember(); },
     setMusic(on) { musicOn = on; apply(); remember(); },
     setSfxVol(v) { sfxVol = v; apply(); remember(); },

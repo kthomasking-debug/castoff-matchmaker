@@ -586,7 +586,7 @@ function update(dt) {
       player.powers[e.type] = POWER_TIME[e.type];
       game.score += 50;
       Snd.fx.power();
-      if (e.type === 'blankey') Snd.fx.purr();
+      if (e.type === 'blankey') Snd.fx.purr(POWER_TIME.blankey);
       const names = { laser: 'LASER POINTER! Rapid fire!', zoom: 'ZOOMIES! Extra speed!', bounce: 'BOUNCY YARN! Shots ricochet!', blankey: 'PINK BLANKEY! Safe for 6 seconds. Every camera is coming.' };
       showBanner(names[e.type], 2.2);
       floater(e.x, e.y, '+50', '#cab6e1');
