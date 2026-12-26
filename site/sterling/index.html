@@ -165,6 +165,14 @@
   #yard-hint { z-index:11; position:absolute; bottom:118px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; text-align:center; background:var(--violet); padding:6px 12px; border-radius:12px; pointer-events:none; }
   #yard-hint.top { top:88px; bottom:auto; border:2px solid var(--gold); font-weight:700; }
   #sterling-photo { width:140px; height:140px; object-fit:cover; border-radius:16px; }
+  #win-treat { margin:8px 0 12px; }
+  #win-cols h2 { font-size:19px; }
+  #win-adopt { margin-top:4px; }
+  @media (min-width:800px) {
+    #modal-win .card { width:min(780px, 94vw); }
+    #win-cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    #modal-win .victory-grid { grid-template-columns:repeat(2, 104px); justify-content:center; margin:0; }
+  }
   .ctrl-btn { touch-action:none; }
   @media (max-width:600px) {
     #hud { top:6px; left:6px; right:6px; flex-wrap:wrap; gap:4px; }
@@ -263,17 +271,27 @@
     <div class="card">
       <h1>Best Yard Day Ever!</h1>
       <p id="win-summary">Sterling collected every chicken nugget and greeted all 4 Castoff friends!</p>
-      <div class="victory-grid" id="win-grid"></div>
-      <h2>Meet the real Sterling</h2>
-      <img id="sterling-photo" src="assets/sterling_portrait.jpg" alt="Sterling resting with his chin on a cushion">
-      <p>You ran the yard with him. Come meet the dog behind the game.</p>
-      <a id="sterling-foster" class="btn btn-primary" href="https://new.shelterluv.com/matchme/foster/CPRG/Dog?source=sterling_yard_game" target="_blank" rel="noopener">Ask about fostering Sterling</a>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="https://www.castoffpetrescue.org/adopt-a-dog?source=sterling_yard_game" target="_blank" rel="noopener">🐶 Adopt a Dog</a>
-        <a class="btn btn-primary" href="https://www.castoffpetrescue.org/adopt-a-cat?source=sterling_yard_game" target="_blank" rel="noopener">🐱 Adopt a Cat</a>
-        <button class="btn btn-gold" id="btn-replay">🔄 Play Again (New Friends!)</button>
+      <div class="btn-row" id="win-top">
+        <button class="btn btn-gold" id="btn-replay">🔄 Play Again</button>
+        <a class="btn btn-primary" id="treat-link" href="https://treatva.onelink.me/rVix/GA447" target="_blank" rel="noopener">🦴 Play TREAT, feed our dogs</a>
       </div>
-      <a class="btn btn-ghost" id="treat-link" style="margin-top:12px" href="https://treatva.onelink.me/rVix/GA447" target="_blank" rel="noopener">🦴 Play TREAT, feed our dogs</a>
+      <p class="sub" id="win-treat">Real dogs fed by this game: 0. TREAT sends them real food.</p>
+      <div id="win-cols">
+        <div>
+          <h2>New friends</h2>
+          <div class="victory-grid" id="win-grid"></div>
+        </div>
+        <div>
+          <h2>Meet the real Sterling</h2>
+          <img id="sterling-photo" src="assets/sterling_portrait.jpg" alt="Sterling resting with his chin on a cushion">
+          <p>You ran the yard with him. Come meet the dog behind the game.</p>
+        </div>
+      </div>
+      <div class="btn-row" id="win-adopt">
+        <a id="sterling-foster" class="btn btn-ghost" href="https://new.shelterluv.com/matchme/foster/CPRG/Dog?source=sterling_yard_game" target="_blank" rel="noopener">Ask about fostering Sterling</a>
+        <a class="btn btn-ghost" href="https://www.castoffpetrescue.org/adopt-a-dog?source=sterling_yard_game" target="_blank" rel="noopener">🐶 Adopt a Dog</a>
+        <a class="btn btn-ghost" href="https://www.castoffpetrescue.org/adopt-a-cat?source=sterling_yard_game" target="_blank" rel="noopener">🐱 Adopt a Cat</a>
+      </div>
     </div>
   </div>
 
