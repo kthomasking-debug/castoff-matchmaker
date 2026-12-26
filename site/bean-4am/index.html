@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BEAN: 4:00 AM | Castoff Pet Rescue</title>
+  <link rel="icon" type="image/png" href="images/cpr_logo.png" />
+  <style>
+    :root {
+      --deep-violet: #2a1640;
+      --violet: #49256f;
+      --lilac: #cab6e1;
+      --mango: #ff6d4d;
+      --white: #ffffff;
+      --hud-bg: #262030;
+      --hud-border: #6c5a82;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: #140b20;
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 8px 24px;
+      -webkit-touch-callout: none;
+    }
+    .cabinet, .touch-bar, .header, .controls-hint { user-select: none; -webkit-user-select: none; }
+    .overlay, .overlay * { user-select: text; -webkit-user-select: text; }
+    .wrap { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 10px; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 2px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand img { width: 36px; height: 36px; border-radius: 50%; background: #fff; padding: 2px; }
+    .brand h1 { font-size: 1.05rem; color: var(--mango); letter-spacing: 1px; text-shadow: 2px 2px 0 #000; }
+    .brand small { display: block; font-size: 0.7rem; color: var(--lilac); }
+    .hdr-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn {
+      background: var(--violet); border: 2px solid var(--lilac); color: #fff;
+      font-family: inherit; font-weight: 700; font-size: 0.74rem; padding: 5px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .mini-btn:focus-visible, .btn:focus-visible, .tbtn:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+
+    .cabinet {
+      position: relative; width: 100%; background: #000; border: 4px solid var(--violet);
+      border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    }
+    #gameCanvas {
+      display: block; width: 100%; aspect-ratio: 16 / 10; image-rendering: pixelated;
+      cursor: crosshair; background: #111; touch-action: none;
+    }
+
+    .retro-hud {
+      display: grid; grid-template-columns: 1fr 1fr 94px 1fr 1fr 1fr; align-items: center;
+      background: linear-gradient(180deg, #3a3048 0%, #241c2e 100%);
+      border-top: 3px solid var(--hud-border); padding: 6px 8px; gap: 6px; text-align: center;
+    }
+    .hud-cell { background: #181122; border: 2px inset #5b4b70; border-radius: 6px; padding: 5px 4px; }
+    .hud-num { font-size: 1.15rem; font-weight: 900; color: var(--mango); line-height: 1.1; text-shadow: 1px 1px 0 #000; }
+    .hud-lbl { font-size: 0.58rem; color: var(--lilac); letter-spacing: 0.7px; text-transform: uppercase; margin-top: 2px; }
+    .bean-mug-wrap {
+      width: 82px; height: 76px; margin: 0 auto; border: 3px inset #7b6894; border-radius: 8px;
+      overflow: hidden; background: #181122; position: relative;
+    }
+    #beanMug { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform 0.1s ease, filter 0.2s ease; }
+    #beanMug.hp-mid { filter: saturate(0.7) brightness(0.92); }
+    #beanMug.hp-low { filter: grayscale(0.55) sepia(0.3) brightness(0.8); animation: wobble 0.5s infinite; }
+    @keyframes wobble { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+    .bean-mug-wrap.hurt { border-color: #ef4444; }
+    .bean-mug-wrap.happy { border-color: #22c55e; }
+
+    .touch-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 4px 2px; touch-action: none; }
+    .dpad { display: grid; grid-template-columns: 52px 52px 52px; grid-template-rows: 46px 46px; gap: 5px; }
+    .tbtn {
+      background: var(--violet); border: 2px solid var(--lilac); color: #fff; font-family: inherit;
+      font-weight: 900; font-size: 1rem; border-radius: 10px; cursor: pointer; touch-action: none;
+    }
+    .tbtn:active { background: var(--mango); transform: scale(0.96); }
+    .swat-btn {
+      flex: 1; max-width: 180px; height: 92px; background: var(--mango); border: 3px solid #ffd5cc; color: #fff;
+      font-family: inherit; font-weight: 900; font-size: 1.15rem; letter-spacing: 1px; border-radius: 16px;
+      cursor: pointer; touch-action: none; box-shadow: 0 5px 16px rgba(255, 109, 77, 0.4);
+    }
+    .swat-btn:active { transform: scale(0.95); background: #e05334; }
+
+    .overlay {
+      position: absolute; inset: 0; background: rgba(20, 10, 32, 0.985); display: flex; flex-direction: column;
+      align-items: center; justify-content: safe center; padding: 16px; text-align: center; z-index: 20; overflow-y: auto;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h2 { font-size: 1.6rem; color: var(--mango); text-shadow: 3px 3px 0 #000; margin-bottom: 6px; letter-spacing: 1.5px; }
+    .overlay p {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.9rem; color: #eee6f7;
+      max-width: 500px; line-height: 1.45; margin-bottom: 10px;
+    }
+    .bean-hero { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 3px solid var(--mango); margin-bottom: 8px; }
+    .btn {
+      display: inline-block; background: var(--mango); color: #fff; border: none; border-radius: 10px; padding: 11px 20px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 900; letter-spacing: 0.5px; cursor: pointer; text-decoration: none; margin: 4px;
+    }
+    .btn:hover { background: #e65535; }
+    .btn-sec { background: var(--violet); border: 2px solid var(--lilac); }
+    .btn-sec:hover { background: #5b3187; }
+    .btn-play { background: #fde047; color: #2a1640; border: 2px solid #fff; font-size: 1.1rem; padding: 12px 26px; box-shadow: 0 0 16px rgba(253,224,71,0.55); }
+    .btn-play:hover { background: #fff3a3; }
+
+    #caught {
+      position: absolute; top: 7%; right: 4%; width: 34%; max-width: 230px; background: #fff; padding: 6px 6px 26px; z-index: 10;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6); transform: rotate(5deg); opacity: 0; pointer-events: none;
+    }
+    #caught.show { opacity: 1; animation: snap 0.28s ease-out; }
+    #caught img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    #caughtStamp {
+      position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%) rotate(-9deg); white-space: nowrap; background: rgba(255,255,255,0.88);
+      color: #d4213d; border: 3px solid #d4213d; border-radius: 6px; padding: 2px 7px; font-weight: 900; font-size: clamp(0.55rem, 2.1vw, 0.86rem);
+    }
+    @keyframes snap { from { opacity: 0; transform: rotate(-6deg) scale(1.7); } to { opacity: 1; transform: rotate(5deg) scale(1); } }
+    .album-title { color: #ff6d4d; font-weight: 900; font-size: 0.85rem; margin-bottom: 6px; }
+    .album-title:empty, .album-list:empty { display: none; }
+    .album-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+    .album-list img { width: 76px; height: 76px; object-fit: cover; border: 3px solid #fff; border-bottom-width: 12px; }
+    .overlay p.meet { margin-bottom: 6px; font-weight: 700; }
+
+    .tips {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-align: left; font-size: 0.8rem;
+      color: #e3d8f2; line-height: 1.5; max-width: 480px; margin: 2px 0 10px; list-style: none;
+    }
+    .tips b { color: #fde047; }
+    .hi-line { font-size: 0.85rem; color: #fde047; margin-bottom: 8px; min-height: 1.1em; }
+
+    .stat-box { width: 100%; max-width: 360px; margin: 6px 0 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .stat-row { display: flex; justify-content: space-between; padding: 5px 4px; border-bottom: 1px solid rgba(202, 182, 225, 0.25); font-size: 0.9rem; }
+    .stat-row b { color: #fde047; }
+
+    .spot-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 640px; margin-bottom: 6px; }
+    .cat-card {
+      background: rgba(73, 37, 111, 0.55); border: 2px solid var(--lilac); border-radius: 12px; padding: 8px;
+      display: flex; align-items: center; gap: 8px; width: 200px; text-align: left;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .cat-card img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 2px solid #fff; background: #fff; }
+    .cat-card h3 { font-size: 0.95rem; color: #fff; margin-bottom: 1px; }
+    .cat-card span { font-size: 0.7rem; color: var(--lilac); display: block; line-height: 1.3; }
+    .cat-card .traits { color: #eee6f7; }
+    .spot-empty { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.85rem; }
+    .spot-note { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.68rem; color: var(--lilac); margin-bottom: 8px; min-height: 1em; }
+    .treat-joke { max-width: 440px; margin: 10px auto 4px; line-height: 1.4; }
+    .treat-joke b { color: #ff6d4d; }
+    .end-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; }
+    .qr { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.72rem; color: var(--lilac); text-align: left; }
+    .qr img { width: 74px; height: 74px; background: #fff; border-radius: 6px; padding: 3px; }
+
+    .settings { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; font-size: 0.74rem; color: var(--lilac); }
+    .settings label { display: flex; align-items: center; gap: 6px; }
+    .settings input[type=range] { accent-color: var(--mango); width: 110px; }
+
+    .controls-hint { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.78rem; color: var(--lilac); text-align: center; line-height: 1.4; }
+    .footer { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-align: center; font-size: 0.74rem; color: var(--lilac); line-height: 1.5; margin-top: 4px; }
+    .footer a { color: #fff; font-weight: 700; }
+    .footer img { width: 130px; margin: 6px auto 2px; display: block; border-radius: 6px; }
+
+    @media (max-width: 520px) {
+      .retro-hud { grid-template-columns: 1fr 1fr 70px 1fr 1fr 1fr; gap: 4px; padding: 5px; }
+      .bean-mug-wrap { width: 60px; height: 56px; }
+      .hud-num { font-size: 0.95rem; }
+      .hud-lbl { font-size: 0.5rem; }
+      .overlay h2 { font-size: 1.2rem; }
+      .cat-card { width: 100%; }
+      .bean-hero { width: 58px; height: 58px; margin-bottom: 4px; }
+      .overlay { padding: 10px; }
+      .overlay p { font-size: 0.8rem; margin-bottom: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #beanMug.hp-low { animation: none; } }
+  </style>
+  <!-- Anonymous play counter (GoatCounter). Counts started, finished and TREAT taps only. The game works the same if it is blocked. -->
+  <script>
+    // allow_frame: the website shows this game in a frame, which GoatCounter skips by default.
+    window.goatcounter = { no_onload: true, allow_frame: true };
+    window.countGame = (() => {
+      let waiting = [];
+      const send = (name) => {
+        // no_session: count every replay, not once per visitor
+        const hit = { path: `bean-${name}`, title: `bean ${name}`, event: true, no_session: true };
+        try { window.goatcounter.count(hit); }
+        catch (_) { try { new Image().src = window.goatcounter.url(hit); } catch (_) { /* never bother the player */ } }
+      };
+      const count = (name) => { if (waiting) { if (waiting.length < 50) waiting.push(name); } else send(name); };
+      count.ready = () => { const early = waiting || []; waiting = null; early.forEach(send); };
+      return count;
+    })();
+  </script>
+  <script data-goatcounter="https://castoffpetrescue.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="countGame.ready()"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <img src="images/cpr_logo.png" alt="Castoff Pet Rescue" />
+        <div>
+          <h1>BEAN: 4:00 AM</h1>
+          <small>1993-Style Cat Room Raycaster | CPR saves lives.</small>
+        </div>
+      </div>
+      <div class="hdr-btns">
+        <button id="mapBtn" class="mini-btn" type="button">Map: On</button>
+        <button id="musicBtn" class="mini-btn" type="button">Music: On</button>
+        <button id="muteBtn" class="mini-btn" type="button">SFX: On</button>
+        <button id="lookBtn" class="mini-btn" type="button">Mouse: Off</button>
+      </div>
+    </div>
+
+    <div class="cabinet">
+      <canvas id="gameCanvas" width="480" height="300"></canvas>
+
+      <div id="caught" aria-hidden="true"><img id="caughtImg" src="images/caught/blankey.jpg" alt="" /><span id="caughtStamp">CAUGHT BEING CUTE</span></div>
+
+      <!-- START -->
+      <div id="startOverlay" class="overlay">
+        <img class="bean-hero" src="images/bean.jpg" alt="Bean" />
+        <h2>BEAN: 4:00 AM</h2>
+        <p>
+          It is 4:00 AM in the Castoff Cat Room. Bean has been seen being cute, and the cameras are out.
+          Swat them all, grab each Golden Catnip Key, and reach the Forever Couch with your dignity.
+        </p>
+        <button id="startBtn" class="btn" type="button">START MISSION</button>
+        <ul class="tips">
+          <li><b>Swat yarn</b> at cameras and phones. Chain hits within 3 seconds for a combo.</li>
+          <li><b>Yellow flash</b> means a camera is about to snap. Swat it, back off or hide.</li>
+          <li><b>Dry food and chin scratches</b> restore Dignity. He does close his eyes for the scratches.</li>
+          <li><b>Pink blankey:</b> nothing can hurt him, but every camera comes running.</li>
+        </ul>
+        <div id="hiTitle" class="hi-line"></div>
+        <div class="controls-hint" style="margin-top:8px;">
+          WASD or arrows to move and turn | Q and E to strafe | Space or click to swat | P to pause | Mobile: buttons below, swipe to turn, tap to swat
+        </div>
+      </div>
+
+      <!-- LEVEL CLEARED -->
+      <div id="levelOverlay" class="overlay hidden">
+        <h2 id="lvlTitle">LEVEL CLEARED!</h2>
+        <div class="stat-box" id="lvlStats"></div>
+        <button id="nextBtn" class="btn" type="button">NEXT LEVEL</button>
+      </div>
+
+      <!-- PAUSED -->
+      <div id="pauseOverlay" class="overlay hidden">
+        <h2>PAUSED</h2>
+        <p>Bean is taking a nap. No photos.</p>
+        <button id="resumeBtn" class="btn" type="button">RESUME</button>
+      </div>
+
+      <!-- END -->
+      <div id="endOverlay" class="overlay hidden">
+        <h2 id="endTitle">FOREVER COUCH REACHED!</h2>
+        <p id="endSub"></p>
+        <div id="endHi" class="hi-line"></div>
+        <div id="albumTitle" class="album-title"></div>
+        <div id="albumList" class="album-list"></div>
+        <p class="meet">The real Castoff cats:</p>
+        <div class="spot-list" id="spotList"></div>
+        <div class="spot-note" id="spotNote"></div>
+        <p class="treat-joke"><b>Dogs fed by this game: 0.</b><br />Bean is fine with that. If you aren't, TREAT is a phone game that sends our dogs real food.</p>
+        <div class="end-actions">
+          <a id="adoptBtn" class="btn" data-track="adopt" href="https://new.shelterluv.com/matchme/adopt/CPRG/Cat?source=bean_4am" target="_blank" rel="noopener">Adopt a Cat</a>
+          <a class="btn btn-sec" data-track="treat" href="https://treatva.onelink.me/rVix/GA447" target="_blank" rel="noopener">🦴 Play TREAT, feed our dogs</a>
+          <a class="btn btn-sec" data-track="foster" href="https://new.shelterluv.com/matchme/foster/CPRG/Cat?source=bean_4am" target="_blank" rel="noopener">Foster a Cat</a>
+          <a class="btn btn-sec" data-track="list" href="https://www.castoffpetrescue.org/adopt-a-cat?source=bean_4am" target="_blank" rel="noopener">Our Adoptable Cats</a>
+          <button id="shareBtn" class="btn btn-sec" type="button">Share Score</button>
+          <button id="replayBtn" class="btn btn-play" type="button">Play Again</button>
+        </div>
+        <div class="qr">
+          <img src="images/qr_adopt.png" alt="QR code for the Castoff adoptable cats page" />
+          <div>Scan to see our adoptable cats.<br />Rehoming fees and applications are on the site.</div>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div class="retro-hud">
+        <div class="hud-cell"><div class="hud-num" id="hudScore">0</div><div class="hud-lbl">Score</div></div>
+        <div class="hud-cell"><div class="hud-num" id="hudHealth">100%</div><div class="hud-lbl">Dignity</div></div>
+        <div class="bean-mug-wrap" id="beanWrap"><img id="beanMug" src="images/bean.jpg" alt="Bean HUD" /></div>
+        <div class="hud-cell"><div class="hud-num" id="hudVacs">0</div><div class="hud-lbl">To Swat</div></div>
+        <div class="hud-cell"><div class="hud-num" id="hudKey">NO</div><div class="hud-lbl">Catnip Key</div></div>
+        <div class="hud-cell"><div class="hud-num" id="hudLevel">1/3</div><div class="hud-lbl">Level</div></div>
+      </div>
+    </div>
+
+    <div class="settings">
+      <label>Music <input id="musicVol" type="range" min="0" max="100" value="50" aria-label="Music volume" /></label>
+      <label>SFX <input id="sfxVol" type="range" min="0" max="100" value="80" aria-label="Sound effects volume" /></label>
+    </div>
+
+    <div class="touch-bar">
+      <div class="dpad">
+        <div></div>
+        <button class="tbtn" data-key="up" type="button" aria-label="Move forward">▲</button>
+        <div></div>
+        <button class="tbtn" data-key="left" type="button" aria-label="Turn left">◀</button>
+        <button class="tbtn" data-key="down" type="button" aria-label="Move back">▼</button>
+        <button class="tbtn" data-key="right" type="button" aria-label="Turn right">▶</button>
+      </div>
+      <button id="swatBtn" class="swat-btn" type="button">SWAT<br>YARN!</button>
+    </div>
+
+    <div class="controls-hint">
+      W/A/S/D or arrows move and turn | Q/E strafe | Space or click swats | M map | P pause | Mouse button turns on mouse look
+    </div>
+
+    <footer class="footer">
+      <div>Original 1993-style HTML5 raycaster made for Castoff Pet Rescue. Textures, sprites and most sound effects are generated in code (no copyrighted WAD assets). Music: "I Knew a Guy", "Cool Vibes" and "Covert Affair" by Kevin MacLeod (incompetech.com), shortened to loop, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a>. Cat photos are real. Your high score is saved only in your own browser.</div>
+      <div>Castoff Pet Rescue | 240 Patton Place, Blairsville, GA | <a href="https://castoffpetrescue.org/?source=bean_4am" target="_blank" rel="noopener">castoffpetrescue.org</a></div>
+      <img src="images/charter_badge.png" alt="Responsible AI Charter" />
+      <div>Proud supporter of the Charter for the Responsible Use of AI in Animal Welfare: <a href="https://bestfriends.org/charter" target="_blank" rel="noopener">bestfriends.org/charter</a></div>
+    </footer>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

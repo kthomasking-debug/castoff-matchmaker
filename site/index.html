@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Match real Castoff Pet Rescue dogs and cats to the right adopter. A quick game from Blairsville, GA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Castoff Matchmaker: can you match real shelter pets to the right home?" />
+  <meta property="og:description" content="Six quick rounds with real adoptable Castoff pets from Blairsville, GA. See how many you can match." />
+  <meta property="og:url" content="https://castoffpetrescue.org/matchmaker" />
+  <meta property="og:image" content="https://kthomasking-debug.github.io/castoff-matchmaker/images/og_matchmaker.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Castoff Matchmaker | Castoff Pet Rescue</title>
+  <link rel="icon" type="image/png" href="images/cpr_logo.png" />
+  <style>
+    :root {
+      --deep-violet: #2a1640;
+      --violet: #49256f;
+      --lilac: #cab6e1;
+      --lilac-soft: #f5f0fb;
+      --mango: #ff6d4d;
+      --mango-dark: #e65535;
+      --white: #ffffff;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text-dark: #1f1230;
+      --muted: #5d4b75;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--deep-violet) 0%, #3a1d5a 100%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 32px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      padding: 2px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--lilac);
+    }
+
+    .mute-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(202, 182, 225, 0.35);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(14, 5, 25, 0.35);
+    }
+
+    /* Start screen */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-avatars {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    .hero-avatars img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 12px rgba(42, 22, 64, 0.2);
+      margin-left: -12px;
+    }
+
+    .hero-avatars img:first-child { margin-left: 0; }
+
+    .hero h2 {
+      font-size: 1.5rem;
+      color: var(--deep-violet);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 400px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--lilac-soft);
+      color: var(--violet);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--mango);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(255, 109, 77, 0.35);
+    }
+
+    .btn-primary:hover { background: var(--mango-dark); }
+
+    .btn-secondary {
+      background: var(--violet);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: var(--lilac-soft);
+      color: var(--deep-violet);
+      border: 2px solid var(--lilac);
+    }
+
+    /* HUD */
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hud-box {
+      background: var(--lilac-soft);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--deep-violet);
+    }
+
+    .hud-val.urgent { color: var(--red); }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: #e9dff4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--mango), var(--violet));
+      transition: width 0.2s linear;
+    }
+
+    /* Adopter prompt */
+    .adopter-card {
+      background: linear-gradient(135deg, #2a1640 0%, #49256f 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .adopter-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--mango);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .adopter-text {
+      font-size: 0.96rem;
+      line-height: 1.42;
+      font-weight: 500;
+    }
+
+    /* Pet options */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pet-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 2px solid #e4d8f2;
+      border-radius: 16px;
+      padding: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    }
+
+    .pet-btn:hover:not(:disabled) {
+      border-color: var(--violet);
+      background: #faf7fe;
+    }
+
+    .pet-btn:active:not(:disabled) { transform: scale(0.99); }
+
+    .pet-btn.correct {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .pet-btn.wrong {
+      border-color: var(--red);
+      background: #fef2f2;
+    }
+
+    .pet-btn:disabled { cursor: default; }
+
+    .pet-photo {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .pet-info { flex: 1; min-width: 0; }
+
+    .pet-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pet-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--deep-violet);
+    }
+
+    .pet-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pet-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pet-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--lilac-soft);
+      color: var(--violet);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Feedback banner */
+    .feedback {
+      margin-top: 12px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: #ecfdf5; border: 1px solid #86efac; color: #14532d; }
+    .feedback.no { background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    .feedback strong { display: block; margin-bottom: 3px; font-size: 0.94rem; }
+
+    .next-wrap { margin-top: 12px; display: none; }
+    .next-wrap.show { display: block; }
+
+    /* Results */
+    .result-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      background: var(--lilac-soft);
+      color: var(--violet);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--deep-violet);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .spotlight {
+      background: var(--lilac-soft);
+      border: 2px solid var(--lilac);
+      border-radius: 18px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .spotlight-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--mango-dark);
+      margin-bottom: 8px;
+    }
+
+    .spotlight-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-top img {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--white);
+      flex-shrink: 0;
+    }
+
+    .spotlight-top h3 {
+      font-size: 1.15rem;
+      color: var(--deep-violet);
+    }
+
+    .spotlight-top .fee {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--violet);
+      margin: 2px 0 4px;
+    }
+
+    .spotlight-blurb {
+      font-size: 0.84rem;
+      color: var(--text-dark);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cta-row .btn {
+      font-size: 0.86rem;
+      padding: 11px 10px;
+    }
+
+    .share-toast {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--violet);
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--lilac);
+      line-height: 1.5;
+      padding: 4px 8px;
+    }
+
+    .footer a { color: var(--white); font-weight: 600; }
+
+    .footer-badge {
+      width: 140px;
+      margin: 8px auto 4px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      background: var(--lilac-soft);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--violet);
+      color: var(--white);
+      box-shadow: 0 3px 8px rgba(42, 22, 64, 0.2);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fallConfetti 1.5s ease-out forwards;
+    }
+
+    @keyframes fallConfetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(95vh) rotate(540deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+
+    .best-line { font-size: 0.8rem; color: var(--lilac); min-height: 1.2em; margin: 6px 0; }
+    .data-note { font-size: 0.8rem; background: rgba(255, 109, 77, 0.18); border: 1px solid var(--mango); border-radius: 10px; padding: 8px 10px; margin: 8px 0; text-align: left; }
+    .spot-where { font-size: 0.8rem; color: var(--lilac); margin: 2px 0 6px; }
+    #relaxBtn { width: 100%; }
+    .mode-btn:focus-visible, .btn:focus-visible, .pet-btn:focus-visible, .mute-btn:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .confetti-piece { display: none; }
+    }
+  </style>
+  <!-- Anonymous play counter (GoatCounter). Counts started, finished and TREAT taps only. The game works the same if it is blocked. -->
+  <script>
+    // allow_frame: the website shows this game in a frame, which GoatCounter skips by default.
+    window.goatcounter = { no_onload: true, allow_frame: true };
+    window.countGame = (() => {
+      let waiting = [];
+      const send = (name) => {
+        // no_session: count every replay, not once per visitor
+        const hit = { path: `matchmaker-${name}`, title: `matchmaker ${name}`, event: true, no_session: true };
+        try { window.goatcounter.count(hit); }
+        catch (_) { try { new Image().src = window.goatcounter.url(hit); } catch (_) { /* never bother the player */ } }
+      };
+      const count = (name) => { if (waiting) { if (waiting.length < 50) waiting.push(name); } else send(name); };
+      count.ready = () => { const early = waiting || []; waiting = null; early.forEach(send); };
+      return count;
+    })();
+  </script>
+  <script data-goatcounter="https://castoffpetrescue.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="countGame.ready()"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <img src="images/cpr_logo.png" alt="Castoff Pet Rescue logo" />
+        <div class="brand-text">
+          <h1>Castoff Matchmaker</h1>
+          <span>CPR saves lives.</span>
+        </div>
+      </div>
+      <button id="muteBtn" class="mute-btn" type="button">Sound: On</button>
+    </div>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card hero">
+      <div class="hero-avatars" id="heroAvatars"></div>
+      <h2>Match 6 Real Shelter Pets</h2>
+      <p>
+        Every Castoff dog and cat has their own quirks and needs. Read each family's home setup and pick the best real Castoff match before the round timer runs out. Round 1 gives you extra time, then each round gets faster!
+      </p>
+      <div class="mode-toggle" id="modeToggle" role="group" aria-label="Choose pet type">
+        <button type="button" class="mode-btn active" data-mode="all" id="modeAll">Both</button>
+        <button type="button" class="mode-btn" data-mode="dog" id="modeDog">Dogs Only</button>
+        <button type="button" class="mode-btn" data-mode="cat" id="modeCat">Cats Only</button>
+      </div>
+      <div class="pill-row">
+        <span class="pill">6 Rounds (Gets Faster!)</span>
+        <span class="pill">100% Real Adoptable Pets</span>
+        <span class="pill" id="liveCountPill">Live Shelterluv Sync</span>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="Game options">
+        <button type="button" class="mode-btn" id="relaxBtn" aria-pressed="false">Relaxed mode (no timer): Off</button>
+      </div>
+      <div id="dataNote" class="data-note hidden" role="status"></div>
+      <div class="best-line" id="bestLine"></div>
+      <button id="startBtn" class="btn btn-primary" type="button">Play Castoff Matchmaker</button>
+      <button id="dailyBtn" class="btn btn-secondary" type="button">Play Today's Daily Match</button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="card hidden">
+      <div class="hud">
+        <div class="hud-box">
+          <div class="hud-label">Round</div>
+          <div class="hud-val" id="hudRound">1 / 6</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Matches</div>
+          <div class="hud-val" id="hudScore">0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Time Left</div>
+          <div class="hud-val" id="hudTime">60s</div>
+        </div>
+      </div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar"></div></div>
+      <div id="streakWrap" class="hidden"><span class="streak-pill" id="streakPill"></span></div>
+
+      <div class="adopter-card">
+        <div class="adopter-kicker">Incoming Adopter Profile</div>
+        <div class="adopter-text" id="adopterPrompt"></div>
+      </div>
+
+      <div class="choices" id="choices"></div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="nextWrap" class="next-wrap">
+        <button id="nextBtn" class="btn btn-secondary" type="button">Next Adopter</button>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultScreen" class="card hidden">
+      <div class="result-head">
+        <div class="rank-badge" id="rankBadge">Shelter Matchmaker</div>
+        <div class="score-big" id="finalScore">6 / 6</div>
+        <div class="score-sub" id="finalSub"></div>
+      </div>
+
+      <div class="spotlight" id="spotlightBox">
+        <div class="spotlight-kicker">Meet a Real Castoff Pet</div>
+        <div class="spotlight-top">
+          <img id="spotPhoto" src="" alt="" />
+          <div>
+            <h3 id="spotName"></h3>
+            <div class="fee" id="spotFee"></div>
+            <div class="spot-where" id="spotWhere"></div>
+            <div class="pet-tags" id="spotTags"></div>
+          </div>
+        </div>
+        <p class="spotlight-blurb" id="spotBlurb"></p>
+        <div class="cta-row">
+          <a id="adoptLink" data-track="adopt" class="btn btn-primary" target="_blank" rel="noopener">Apply to Adopt</a>
+          <a id="fosterLink" data-track="foster" class="btn btn-secondary" target="_blank" rel="noopener">Offer to Foster</a>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <button id="shareBtn" class="btn btn-outline" type="button">Copy Shareable Score</button>
+        <div class="share-toast" id="shareToast"></div>
+        <button id="replayBtn" class="btn btn-primary" type="button">Play Again</button>
+        <a class="btn btn-outline" id="treatLink" href="https://treatva.onelink.me/rVix/GA447" target="_blank" rel="noopener">🦴 Play TREAT, feed our dogs</a>
+        <a id="allPetsLink" data-track="all_pets" class="btn btn-outline" href="https://castoffpetrescue.org/?source=game" target="_blank" rel="noopener">
+          See All Adoptable Pets at castoffpetrescue.org
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Every animal, photo, and bio fact is real. No personal info is collected in this game.</div>
+      <div>Castoff Pet Rescue | 240 Patton Place, Blairsville, GA | (706) 400-7089</div>
+      <img class="footer-badge" src="images/charter_badge.png" alt="Charter for the Responsible Use of AI in Animal Welfare" />
+      <div>Proud supporter of the Charter for the Responsible Use of AI in Animal Welfare: <a href="https://bestfriends.org/charter" target="_blank" rel="noopener">bestfriends.org/charter</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Embedded fallback so opening index.html directly via file:// works seamlessly,
+    // while HTTP / GitHub Pages automatically loads live-refreshed animals.json.
+    const FALLBACK_DATA = {
+      "animals": [
+        {
+          "id": "CPRG-A-883", "name": "Sterling", "species": "dog", "age": "5 years",
+          "photo": "images/sterling.jpg", "fee": "Medical care covered for life by CPR",
+          "tags": ["Only pet", "Potty breaks every few hrs", "Slow & steady"],
+          "blurb": "Sweet 55-lb silvery-beige gentleman with Stage 2 kidney failure and crunchy knees. CPR pays for his medical care for life.",
+          "adopter_prompt": "Retired couple in Blairsville who are home all day for regular potty breaks, have no other pets, and want a gentle, slow-paced leaner to spoil.",
+          "match_reason": "Sterling takes life slow and steady, needs potty breaks every few hours for his kidneys, and wants to be your only pet. CPR covers his vet care for life!",
+          "miss_hint": "Look for the home that can offer frequent potty breaks, a calm pace, and an only-pet spot for a sweet medical-foster gentleman."
+        },
+        {
+          "id": "CPRG-A-569", "name": "Socko", "species": "dog", "age": "4 years",
+          "photo": "images/socko.jpg", "fee": "Rehoming fee: $300",
+          "tags": ["Adult-only", "Only pet", "Tall fence (6 ft+)"],
+          "blurb": "Housetrained, great on a leash, cautious at first (warms up fastest to men), then an ear-kissing sweetheart. Can scale a 4-ft fence.",
+          "adopter_prompt": "Patient, experienced adult with a 6-foot privacy fence, no kids or other pets, ready to earn trust slowly with a sensitive pit mix.",
+          "match_reason": "Socko is housetrained and deeply loyal once he trusts you, and he needs a calm adult-only, only-pet home with a tall fence (he can hop a 4-footer!).",
+          "miss_hint": "Socko needs an experienced adult-only, only-pet home with a tall fence because he can scale a 4-foot fence."
+        },
+        {
+          "id": "CPRG-A-39", "name": "Izzy", "species": "dog", "age": "4 years",
+          "photo": "images/izzy.jpg", "fee": "Rehoming fee: $300",
+          "tags": ["Adult-only", "Tall fence", "Treat-motivated"],
+          "blurb": "Smart, energetic American Foxhound who starts shy, then gives you 'I would do crimes for treats' eyes. Olympic-level yard jumper.",
+          "adopter_prompt": "Active adult household with a tall fenced yard and a fully stocked treat jar, looking for a clever, adventurous foxhound.",
+          "match_reason": "Izzy is an energetic, treat-motivated American Foxhound who thrives in an adult-only home with a tall fence to match her athletic hops!",
+          "miss_hint": "Izzy is a smart, adventurous foxhound who needs an adult-only home, lots of snacks, and a tall fence."
+        },
+        {
+          "id": "CPRG-A-178", "name": "Dahlia", "species": "dog", "age": "5 years",
+          "photo": "images/dahlia.jpg", "fee": "Rehoming fee: $300",
+          "tags": ["Adult-only", "Only pet", "Athletic runner"],
+          "blurb": "Fast legs, soft heart, and a signature goofy ear. Waiting over 1,000 days for her person.",
+          "adopter_prompt": "Active adults with no other pets who love zoomies, morning walks, and a goofy-eared best friend who has waited over 1,000 days.",
+          "match_reason": "Dahlia has fast legs, a soft heart, and a signature undecided ear. She is ready for an adult-only home as your one and only pet!",
+          "miss_hint": "Dahlia is an athletic long-stay girl looking for an adult-only home as your only pet."
+        },
+        {
+          "id": "CPRG-A-421", "name": "Bean", "species": "cat", "age": "3 years",
+          "photo": "images/bean.jpg", "fee": "Rehoming fee: $100",
+          "tags": ["Not a lap cat", "Big opinions", "Playful explorer"],
+          "blurb": "Official CPR mascot. Explorer, troublemaker, and full-time supervisor who will follow you from room to room.",
+          "adopter_prompt": "Cat lover who does not need a lap cat, wants a hilarious sidekick with strong opinions who will inspect every open drawer.",
+          "match_reason": "Bean is not a lap cat, but he will follow you everywhere to supervise your life and keep you laughing every day!",
+          "miss_hint": "Bean is our playful, opinionated explorer who skips the lap-cat routine in favor of supervising everything you do."
+        },
+        {
+          "id": "CPRG-A-256", "name": "Cindy", "species": "cat", "age": "5 years",
+          "photo": "images/cindy.jpg", "fee": "Rehoming fee: $100",
+          "tags": ["Adults-only", "Independent", "Hands-off"],
+          "blurb": "Beautiful calico who is unsocialized and does not want to be held. Thrives in a calm, quiet home that respects her space.",
+          "adopter_prompt": "Quiet adults-only home happy to share sunny windowsills with an independent calico who prefers her own space and never wants to be picked up.",
+          "match_reason": "Being honest about temperament gets cats home! Cindy does not want to be held, and she will thrive in a calm adults-only home on her own terms.",
+          "miss_hint": "Cindy is an independent, unsocialized calico who does not want to be held and needs a quiet adults-only home."
+        }
+      ]
+    };
+
+    const ROUND_TIMES = [40, 34, 28, 24, 20, 16];
+    let animals = [];
+    let selectedMode = 'all';
+    let deck = [];
+    let usedIds = new Set();
+    let roundIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let resultsLog = [];
+    let roundMaxTime = 40;
+    let timeLeft = 40;
+    let timerId = null;
+    let roundLocked = false;
+    let muted = false;
+    let audioCtx = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    // ---------- Helpers ----------
+    const PROMPT_TAGS = new Set(['Adult-only', 'Kid-friendly', 'Only dog', 'Dog-friendly', 'No cats', 'Cat-friendly', 'Loves car rides', 'Bonded pair', 'Pets for Patriots']);
+    const STALE_DAYS = 14;
+    const CM = { best: 'cmBest', relaxed: 'cmRelaxed', daily: 'cmDaily' };
+    let dataMode = 'live'; // 'live' or 'offline' (practice list, never advertised as available)
+    let relaxed = false;
+    let dailyMode = false;
+    let rand = Math.random;
+
+    function store(key, val) {
+      try {
+        if (val === undefined) { const v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) { /* private mode */ }
+      return null;
+    }
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function hashStr(str) {
+      let h = 2166136261;
+      for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    function safeImg(src, alt) {
+      const i = new Image();
+      i.alt = alt;
+      i.loading = 'lazy';
+      i.decoding = 'async';
+      i.onerror = () => { i.onerror = null; i.src = 'images/cpr_logo.png'; };
+      i.src = src;
+      return i;
+    }
+    // Optional hook. Does nothing unless the host page defines dataLayer or MATCHMAKER_ANALYTICS_URL.
+    function track(name, data = {}) {
+      try {
+        if (window.dataLayer) window.dataLayer.push({ event: `matchmaker_${name}`, ...data });
+        if (window.MATCHMAKER_ANALYTICS_URL && navigator.sendBeacon) {
+          navigator.sendBeacon(window.MATCHMAKER_ANALYTICS_URL, JSON.stringify({ name, ...data, t: Date.now() }));
+        }
+      } catch (_) { /* ignore */ }
+    }
+    function isAdoptable(a) {
+      if (!a || !a.photo || a.do_not_post || !Array.isArray(a.tags)) return false;
+      if (a.status !== undefined && !/^Available/i.test(a.status)) return false;
+      return true;
+    }
+    function setFeedback(cls, title, text) {
+      const fb = $('feedback');
+      fb.className = `feedback show ${cls}`;
+      fb.textContent = '';
+      fb.append(el('strong', null, title), document.createTextNode(text));
+    }
+    function nextLabel() {
+      if (roundIdx + 1 >= deck.length) return 'See My Results';
+      return relaxed ? 'Next Adopter' : `Next Adopter (${ROUND_TIMES[roundIdx + 1] ?? 16}s)`;
+    }
+    function renderBest() {
+      const best = store(CM.best);
+      const daily = store(CM.daily);
+      const parts = [];
+      if (best) parts.push(`Best: ${best.score}/${best.total}`, `Best streak: ${best.streak}`);
+      if (daily && daily.date === todayKey()) parts.push(`Today's Daily Match: ${daily.score}/${daily.total}`);
+      $('bestLine').textContent = parts.join(' | ');
+    }
+
+    function playTone(freq, dur, type = 'sine', gainVal = 0.14) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function playSuccess() {
+      playTone(523.25, 0.12, 'triangle', 0.16);
+      setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.16), 90);
+      setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.16), 180);
+    }
+
+    function playMiss() {
+      playTone(280, 0.16, 'sawtooth', 0.08);
+      setTimeout(() => playTone(220, 0.22, 'sawtooth', 0.08), 120);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function burstConfetti(count = 28) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['#ff6d4d', '#cab6e1', '#49256f', '#22c55e', '#facc15', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.background = colors[i % colors.length];
+        el.style.animationDelay = `${Math.random() * 0.25}s`;
+        el.style.animationDuration = `${1.2 + Math.random() * 0.6}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2000);
+      }
+    }
+
+    async function loadAnimals() {
+      let updatedAt = '';
+      let live = false;
+      try {
+        const res = await fetch('animals.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const list = data && Array.isArray(data.animals) ? data.animals.filter(isAdoptable) : [];
+          const ageDays = (Date.now() - new Date(`${data.updated_at}T12:00:00`).getTime()) / 86400000;
+          // Never run a live game from stale data: an adopted pet must not be shown as available.
+          if (list.length >= 3 && isFinite(ageDays) && ageDays <= STALE_DAYS) {
+            animals = list;
+            updatedAt = data.updated_at;
+            live = true;
+          }
+        }
+      } catch (_) { /* fall through to practice list */ }
+      if (!live) {
+        animals = FALLBACK_DATA.animals;
+        dataMode = 'offline';
+        $('dataNote').textContent = "We couldn't load today's live list, so this game uses a practice set. These pets may no longer be available. See who is available now at castoffpetrescue.org.";
+        $('dataNote').classList.remove('hidden');
+        $('liveCountPill').textContent = 'Practice list (offline)';
+      }
+
+      const dogs = animals.filter((a) => a.species === 'dog').length;
+      const cats = animals.filter((a) => a.species === 'cat').length;
+      $('modeAll').textContent = `Both (${animals.length})`;
+      $('modeDog').textContent = `Dogs (${dogs})`;
+      $('modeCat').textContent = `Cats (${cats})`;
+      if (updatedAt) $('liveCountPill').textContent = `Updated ${updatedAt}`;
+
+      const wrap = $('heroAvatars');
+      wrap.innerHTML = '';
+      animals.slice(0, 5).forEach((pet) => wrap.appendChild(safeImg(pet.photo, pet.name)));
+    }
+
+    function getPool() {
+      let pool = animals;
+      if (selectedMode === 'dog') pool = animals.filter((a) => a.species === 'dog');
+      else if (selectedMode === 'cat') pool = animals.filter((a) => a.species === 'cat');
+      // The daily deck must come out the same for everyone, so fix the order before the seeded shuffle
+      return dailyMode ? pool.slice().sort((a, b) => String(a.id).localeCompare(String(b.id))) : pool;
+    }
+
+    function startGame(daily = false) {
+      dailyMode = daily === true;
+      rand = dailyMode ? mulberry32(hashStr(todayKey())) : Math.random;
+      const pool = getPool();
+      const curated = shuffle(pool.filter((a) => a.curated));
+      const dynamic = shuffle(pool.filter((a) => !a.curated));
+      const picked = [...curated.slice(0, 3), ...dynamic.slice(0, 6)];
+      deck = shuffle(picked).slice(0, Math.min(6, pool.length));
+      // Reserve all round targets up front so no target repeats as an earlier distractor
+      usedIds = new Set(deck.map((a) => a.id));
+      roundIdx = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      resultsLog = [];
+
+      $('startScreen').classList.add('hidden');
+      $('resultScreen').classList.add('hidden');
+      $('gameScreen').classList.remove('hidden');
+      $('streakWrap').classList.add('hidden');
+      countGame('started');
+      track('start', { daily: dailyMode, mode: selectedMode, relaxed });
+
+      renderRound();
+    }
+
+    function startRoundTimer() {
+      clearInterval(timerId);
+      roundMaxTime = ROUND_TIMES[roundIdx] ?? 16;
+      timeLeft = roundMaxTime;
+      updateHud();
+      if (relaxed) return;
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        updateHud();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateHud() {
+      $('hudRound').textContent = `${Math.min(roundIdx + 1, deck.length)} / ${deck.length}`;
+      $('hudScore').textContent = `${score}`;
+      const tEl = $('hudTime');
+      if (relaxed) {
+        tEl.textContent = 'No timer';
+        tEl.classList.remove('urgent');
+        $('timerBar').style.width = '100%';
+        return;
+      }
+      tEl.textContent = `${Math.max(0, timeLeft)}s`;
+      tEl.classList.toggle('urgent', timeLeft <= 4);
+      $('timerBar').style.width = `${Math.max(0, (timeLeft / roundMaxTime) * 100)}%`;
+    }
+
+    // A candidate is a valid answer if it satisfies every trait the adopter prompt names.
+    function promptNeeds(target) {
+      return target.curated ? target.tags : target.tags.filter((t) => PROMPT_TAGS.has(t));
+    }
+    function validFor(target, cand) {
+      if (cand.id === target.id) return true;
+      if (cand.species !== target.species) return false;
+      if (!promptNeeds(target).every((t) => cand.tags.includes(t))) return false;
+      return target.curated ? true : cand.age === target.age;
+    }
+    function lacksPromptTag(target, cand) {
+      return promptNeeds(target).some((t) => !cand.tags.includes(t));
+    }
+    function pickDistractors(target) {
+      const others = getPool().filter((a) => a.id !== target.id && !validFor(target, a));
+      const sameSp = others.filter((a) => a.species === target.species);
+      const tiers = [
+        sameSp.filter((a) => !usedIds.has(a.id) && lacksPromptTag(target, a)),
+        sameSp.filter((a) => lacksPromptTag(target, a)),
+        sameSp.filter((a) => !usedIds.has(a.id)),
+        sameSp,
+        others.filter((a) => !usedIds.has(a.id)),
+        others,
+      ];
+      const out = [];
+      const seen = new Set();
+      for (const tier of tiers) {
+        for (const cand of shuffle(tier)) {
+          if (out.length >= 2) break;
+          if (!seen.has(cand.id)) { out.push(cand); seen.add(cand.id); }
+        }
+        if (out.length >= 2) break;
+      }
+      return out;
+    }
+
+    function renderRound() {
+      roundLocked = false;
+      const target = deck[roundIdx];
+      $('adopterPrompt').textContent = target.adopter_prompt;
+      $('feedback').className = 'feedback';
+      $('feedback').textContent = '';
+      $('nextWrap').className = 'next-wrap';
+
+      const distractors = pickDistractors(target);
+      distractors.forEach((d) => usedIds.add(d.id));
+      const options = shuffle([target, ...distractors]);
+
+      const container = $('choices');
+      container.textContent = '';
+      options.forEach((pet) => {
+        const btn = el('button', 'pet-btn');
+        btn.type = 'button';
+        btn.dataset.id = pet.id;
+        const img = safeImg(pet.photo, pet.name);
+        img.className = 'pet-photo';
+        const info = el('div', 'pet-info');
+        const row = el('div', 'pet-name-row');
+        row.append(el('span', 'pet-name', pet.name), el('span', 'pet-meta', `${pet.species === 'dog' ? 'Dog' : 'Cat'} | ${pet.age}`));
+        const tags = el('div', 'pet-tags');
+        pet.tags.forEach((t) => tags.appendChild(el('span', 'pet-tag', t)));
+        info.append(row, tags);
+        btn.append(img, info);
+        btn.addEventListener('click', () => handlePick(pet, target, btn));
+        container.appendChild(btn);
+      });
+
+      startRoundTimer();
+    }
+
+    function handleTimeout() {
+      if (roundLocked) return;
+      roundLocked = true;
+      const target = deck[roundIdx];
+      const btns = Array.from(document.querySelectorAll('.pet-btn'));
+      btns.forEach((b) => { b.disabled = true; });
+      const rightBtn = btns.find((b) => b.dataset.id === target.id);
+      if (rightBtn) rightBtn.classList.add('correct');
+
+      streak = 0;
+      $('streakWrap').classList.add('hidden');
+      resultsLog.push(false);
+      playMiss();
+      setFeedback('no', `Time's up! Best fit was ${target.name}`, target.miss_hint);
+
+      $('nextBtn').textContent = nextLabel();
+      $('nextWrap').className = 'next-wrap show';
+      $('nextBtn').focus({ preventScroll: true });
+    }
+
+    function handlePick(picked, target, clickedBtn) {
+      if (roundLocked) return;
+      roundLocked = true;
+      clearInterval(timerId);
+      const btns = Array.from(document.querySelectorAll('.pet-btn'));
+      btns.forEach((b) => { b.disabled = true; });
+
+      track('answer', { id: target.id, correct: picked.id === target.id, round: roundIdx + 1 });
+      if (picked.id === target.id) {
+        score += 1;
+        streak += 1;
+        if (streak > bestStreak) bestStreak = streak;
+        resultsLog.push(true);
+        clickedBtn.classList.add('correct');
+        playSuccess();
+        if (streak >= 2) {
+          $('streakPill').textContent = `${streak} in a row!`;
+          $('streakWrap').classList.remove('hidden');
+        }
+        if (streak >= 3) burstConfetti(18);
+        setFeedback('ok', `Great match: ${target.name}!`, target.match_reason);
+      } else {
+        streak = 0;
+        $('streakWrap').classList.add('hidden');
+        resultsLog.push(false);
+        clickedBtn.classList.add('wrong');
+        const rightBtn = btns.find((b) => b.dataset.id === target.id);
+        if (rightBtn) rightBtn.classList.add('correct');
+        playMiss();
+        setFeedback('no', `Best fit was ${target.name}`, target.miss_hint);
+      }
+
+      updateHud();
+      $('nextBtn').textContent = nextLabel();
+      $('nextWrap').className = 'next-wrap show';
+      $('nextBtn').focus({ preventScroll: true });
+    }
+
+    function finishGame() {
+      clearInterval(timerId);
+      $('gameScreen').classList.add('hidden');
+      $('resultScreen').classList.remove('hidden');
+
+      const total = deck.length;
+      const pct = score / total;
+      let rank = 'Junior Kennel Helper';
+      if (pct === 1) {
+        rank = 'Certified Castoff Matchmaker';
+        burstConfetti(42);
+      } else if (pct >= 0.66) rank = 'Shelter Bio Whisperer';
+      else if (pct >= 0.34) rank = 'Rising Rescue Pro';
+
+      $('rankBadge').textContent = rank;
+      $('finalScore').textContent = `${score} / ${total}`;
+      $('finalSub').textContent = relaxed
+        ? `You made it through all ${total} rounds. Every match helps pets find the right home.`
+        : `You made it through all ${total} rounds (from 40s down to 16s)! Every match helps pets find the right home.`;
+
+      // Save best score and streak, and today's daily result
+      const best = store(CM.best) || { score: 0, total: total, streak: 0 };
+      const better = best.total && score / total > best.score / best.total;
+      store(CM.best, { score: better || !best.score ? score : best.score, total: better || !best.score ? total : best.total, streak: Math.max(best.streak || 0, bestStreak) });
+      if (dailyMode) store(CM.daily, { date: todayKey(), score, total, log: resultsLog });
+      renderBest();
+      countGame('finished');
+      track('finish', { score, total, daily: dailyMode, relaxed });
+
+      const box = $('spotlightBox');
+      if (dataMode !== 'live') {
+        box.classList.add('hidden'); // practice list: never advertise these pets as available
+      } else {
+        box.classList.remove('hidden');
+        const spot = deck[Math.floor(Math.random() * deck.length)];
+        const spSlug = spot.species === 'dog' ? 'Dog' : 'Cat';
+        const photo = $('spotPhoto');
+        photo.onerror = () => { photo.onerror = null; photo.src = 'images/cpr_logo.png'; };
+        photo.src = spot.photo;
+        photo.alt = spot.name;
+        $('spotName').textContent = `${spot.name} (${spot.age})`;
+        $('spotFee').textContent = spot.fee;
+        $('spotWhere').textContent = spot.status ? (/foster/i.test(spot.status) ? 'Lives in a foster home' : 'At our shelter in Blairsville') : '';
+        const tagBox = $('spotTags');
+        tagBox.textContent = '';
+        spot.tags.forEach((t) => tagBox.appendChild(el('span', 'pet-tag', t)));
+        $('spotBlurb').textContent = spot.blurb;
+        $('adoptLink').href = `https://new.shelterluv.com/matchme/adopt/CPRG/${spSlug}?source=game`;
+        $('fosterLink').href = `https://new.shelterluv.com/matchme/foster/CPRG/${spSlug}?source=game`;
+      }
+      $('shareToast').textContent = '';
+      $('resultScreen').scrollIntoView({ block: 'start' });
+    }
+
+    document.querySelectorAll('.mode-btn[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn[data-mode]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+      });
+    });
+
+    function setRelaxed(on) {
+      relaxed = on;
+      $('relaxBtn').textContent = `Relaxed mode (no timer): ${on ? 'On' : 'Off'}`;
+      $('relaxBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('relaxBtn').classList.toggle('active', on);
+    }
+    $('relaxBtn').addEventListener('click', () => { setRelaxed(!relaxed); store(CM.relaxed, relaxed); });
+
+    $('startBtn').addEventListener('click', () => startGame(false));
+    $('replayBtn').addEventListener('click', () => startGame(false));
+    $('dailyBtn').addEventListener('click', () => startGame(true));
+    $('nextBtn').addEventListener('click', () => {
+      roundIdx += 1;
+      if (roundIdx >= deck.length) finishGame(false);
+      else {
+        updateHud();
+        renderRound();
+      }
+    });
+
+    $('muteBtn').addEventListener('click', () => {
+      muted = !muted;
+      $('muteBtn').textContent = muted ? 'Sound: Off' : 'Sound: On';
+    });
+
+    $('shareBtn').addEventListener('click', async () => {
+      const squares = resultsLog.map((ok) => (ok ? '🟣' : '⬜')).join('');
+      const label = dailyMode ? `Castoff Matchmaker Daily ${todayKey()}` : 'Castoff Matchmaker';
+      const msg = `${label}: ${score}/${deck.length} (${$('rankBadge').textContent})\n${squares}\nPlay & meet real Blairsville shelter pets: https://castoffpetrescue.org/?source=game`;
+      track('share', { score, daily: dailyMode });
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Castoff Matchmaker', text: msg }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      try {
+        await navigator.clipboard.writeText(msg);
+        $('shareToast').textContent = 'Score copied! Paste it in a Facebook comment or text.';
+      } catch (_) {
+        $('shareToast').textContent = msg;
+      }
+    });
+
+    $('treatLink').addEventListener('click', () => countGame('treat-tap'));
+    document.querySelectorAll('[data-track]').forEach((a) => a.addEventListener('click', () => track('click', { target: a.dataset.track })));
+
+    setRelaxed(store(CM.relaxed) === true);
+    renderBest();
+    loadAnimals();
+  </script>
+</body>
+</html>
