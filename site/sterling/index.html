@@ -173,6 +173,9 @@
     #win-cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
     #modal-win .victory-grid { grid-template-columns:repeat(2, 104px); justify-content:center; margin:0; }
   }
+  .card-sound { position:absolute; top:6px; right:8px; z-index:2; background:rgba(45,22,70,0.92); color:var(--cream); border:1.5px solid rgba(255,214,70,0.6); border-radius:999px; font-size:12px; font-weight:700; padding:5px 10px; cursor:pointer; }
+  .card .music-credit { font-size:11.5px; margin:8px 0 0; }
+  .music-credit a { color:var(--gold); }
   .ctrl-btn { touch-action:none; }
   @media (max-width:600px) {
     #hud { top:6px; left:6px; right:6px; flex-wrap:wrap; gap:4px; }
@@ -215,7 +218,7 @@
       <div class="pill">🐾 Friends: <span id="hud-friends">0 / 4</span></div>
     </div>
     <div class="hud-group">
-      <button class="pill pill-btn" id="btn-sound" title="Toggle sound">🔊 Sound On</button>
+      <button class="pill pill-btn" id="btn-sound" data-sound title="Turn music and sounds on or off">🔊 Sound On</button>
       <a class="pill pill-btn" href="https://www.castoffpetrescue.org/adopt-a-dog?source=sterling_yard_game" target="_blank" rel="noopener" style="text-decoration:none;">💜 Adopt</a>
     </div>
   </div>
@@ -235,6 +238,7 @@
 
   <!-- Title Modal -->
   <div class="modal-backdrop" id="modal-start">
+    <button class="card-sound" data-sound title="Turn music and sounds on or off">🔊 Sound On</button>
     <div class="card">
       <img class="hero-preview" src="assets/sterling_3.png" alt="Sterling with yellow duck">
       <h1>Sterling's Yard Adventure</h1>
@@ -247,11 +251,13 @@
         <button class="btn btn-primary" id="btn-play" disabled>🐾 Let's Play!</button>
       </div>
       <p class="sub" style="margin-top:12px;margin-bottom:0;" id="roster-status">Loading live Castoff roster...</p>
+      <p class="sub music-credit">Music: "Porch Blues" and "Cattails" by <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod</a> (incompetech.com), made quieter for this game. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </div>
   </div>
 
   <!-- Real Adoptable Pet Card Modal -->
   <div class="modal-backdrop hidden" id="modal-pet">
+    <button class="card-sound" data-sound title="Turn music and sounds on or off">🔊 Sound On</button>
     <div class="card">
       <h2 id="pet-name">Meet Bean!</h2>
       <div class="badge-row" id="pet-badges"></div>
@@ -268,6 +274,7 @@
 
   <!-- Victory Modal -->
   <div class="modal-backdrop hidden" id="modal-win">
+    <button class="card-sound" data-sound title="Turn music and sounds on or off">🔊 Sound On</button>
     <div class="card">
       <h1>Best Yard Day Ever!</h1>
       <p id="win-summary">Sterling collected every chicken nugget and greeted all 4 Castoff friends!</p>
@@ -319,8 +326,10 @@
   const WORLD_W = 2800;
   const GROUND_Y = 612;
 
-  // WebAudio cute cozy synth (zero external audio files needed)
+  // Sound effects are made in code. Music: Kevin MacLeod (CC BY 4.0), see the credit on the start card.
+  const SOUND_KEY = 'sterlingYardSound';
   let soundOn = true;
+  try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (_) { /* private mode */ }
   let audioCtx = null;
   function ensureAudio() {
     if (!soundOn) return null;
@@ -344,6 +353,48 @@
     o.connect(g); g.connect(ac.destination);
     o.start(); o.stop(ac.currentTime + dur);
   }
+  // Porch Blues in the yard, Cattails on the ending card. The files are already quiet,
+  // because iPhones ignore the volume setting (there the songs switch without a fade).
+  const music = { yard: 'porch_blues', ending: 'cattails' };
+  for (const k of Object.keys(music)) {
+    const el = new Audio(`assets/music/${music[k]}.mp3`);
+    el.loop = true; el.preload = k === 'yard' ? 'auto' : 'none'; el.volume = 0;
+    music[k] = el;
+  }
+  function wantedSong() { return !started || !soundOn || document.hidden ? null : (won ? music.ending : music.yard); }
+  function playMusic() {
+    const el = wantedSong();
+    if (el && el.paused) el.play().catch(() => {});
+    if (!el) for (const m of Object.values(music)) m.pause();
+  }
+  // Phones only let a song start from a tap, so the first tap also readies the ending song.
+  function readyMusic() {
+    if (soundOn && music.ending.paused) { music.ending.play().catch(() => {}); music.ending.pause(); }
+    playMusic();
+  }
+  function fadeMusic(dt) {
+    const el = wantedSong();
+    for (const m of Object.values(music)) {
+      if (m.paused) continue;
+      const vol = Math.max(0, Math.min(1, m.volume + (m === el ? dt / 1.5 : -dt / 0.8)));
+      m.volume = vol;
+      const cannotFade = Math.abs(m.volume - vol) > 0.01;
+      if (m !== el && (vol <= 0.01 || cannotFade)) m.pause();
+    }
+  }
+  function showSound() {
+    document.querySelectorAll('[data-sound]').forEach(b => { b.textContent = soundOn ? '🔊 Sound On' : '🔇 Muted'; });
+  }
+  showSound();
+  document.querySelectorAll('[data-sound]').forEach(b => b.addEventListener('click', () => {
+    soundOn = !soundOn;
+    try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (_) { /* private mode */ }
+    showSound();
+    if (started && soundOn) readyMusic(); else playMusic();
+  }));
+  document.addEventListener('visibilitychange', playMusic);
+  // If a browser blocked a song, the next tap or key starts it.
+  for (const ev of ['pointerup', 'keydown']) window.addEventListener(ev, playMusic);
   const sfxJump = () => beep(320, 0.14, 'sine', 0.14, 580);
   const sfxNugget = () => { beep(587, 0.09, 'triangle', 0.15, 880); setTimeout(() => beep(880, 0.12, 'triangle', 0.14, 1175), 70); };
   const sfxDuck = () => { beep(660, 0.08, 'sine', 0.15, 920); setTimeout(() => beep(740, 0.11, 'sine', 0.14, 520), 80); };
@@ -604,6 +655,7 @@
     const allF = npcs.every(n => n.greeted);
     if (allN && allF) {
       won = true;
+      playMusic();
       countGame('finished');
       paused = true;
       sfxWin();
@@ -743,6 +795,7 @@
     ensureAudio();
     started = true;
     paused = false;
+    readyMusic();
     document.getElementById('modal-start').classList.add('hidden');
     countGame('started');
   });
@@ -758,12 +811,9 @@
     countGame('started');
     started = true;
     paused = false;
+    playMusic();
   });
   document.getElementById('treat-link').addEventListener('click', () => countGame('treat-tap'));
-  document.getElementById('btn-sound').addEventListener('click', () => {
-    soundOn = !soundOn;
-    document.getElementById('btn-sound').textContent = soundOn ? '🔊 Sound On' : '🔇 Muted';
-  });
 
   // Physics & update
   function update(dt) {
@@ -1069,6 +1119,7 @@
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     update(dt);
+    fadeMusic(dt);
     draw();
     requestAnimationFrame(loop);
   }
