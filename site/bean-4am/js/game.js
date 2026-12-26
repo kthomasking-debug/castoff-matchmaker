@@ -848,6 +848,9 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Space') { swat(); e.preventDefault(); }
   if (e.code === 'KeyM') toggleMap();
   if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'KeyF') toggleFull();
+  if (e.code === 'KeyL') toggleLook();
 });
 window.addEventListener('keyup', (e) => {
   if (keyMap[e.code]) keys[keyMap[e.code]] = false;
@@ -921,10 +924,26 @@ $('musicBtn').addEventListener('click', () => {
   Snd.setMusic(!Snd.musicOn);
   $('musicBtn').textContent = Snd.musicOn ? 'Music: On' : 'Music: Off';
 });
-$('lookBtn').addEventListener('click', () => {
+function toggleLook() {
   if (document.pointerLockElement === canvas) document.exitPointerLock();
   else if (canvas.requestPointerLock) canvas.requestPointerLock();
-});
+}
+$('lookBtn').addEventListener('click', toggleLook);
+
+// Full screen, on computers only (phones keep the buttons under the picture). If the website's frame does not
+// allow it, the button opens the game's own page, where it works.
+const cabinet = document.querySelector('.cabinet');
+const canFull = !!cabinet.requestFullscreen && !matchMedia('(pointer: coarse)').matches;
+const framed = window.self !== window.top;
+function toggleFull() {
+  if (!canFull) return;
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (document.fullscreenEnabled) cabinet.requestFullscreen().catch(() => {});
+  else if (framed) { togglePause(true); window.open(location.href, '_blank', 'noopener'); }
+}
+if (canFull && (document.fullscreenEnabled || framed)) $('fullBtn').classList.remove('hidden');
+$('fullBtn').addEventListener('click', () => { $('fullBtn').blur(); toggleFull(); }); // blur so Space swats instead of pressing the button again
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) togglePause(true); });
 $('sfxVol').addEventListener('input', (e) => { Snd.resume(); Snd.setSfxVol(e.target.value / 100); });
 $('musicVol').addEventListener('input', (e) => { Snd.resume(); Snd.setMusicVol(e.target.value / 100); });
 document.querySelector('[data-track="treat"]').addEventListener('click', () => window.countGame?.('treat-tap'));
