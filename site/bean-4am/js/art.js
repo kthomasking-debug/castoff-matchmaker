@@ -91,56 +91,57 @@ const Art = (() => {
     return c;
   }
 
+  // Modeled on the real cat door in the Castoff catio: black frame and flap, tan metal siding, purple step.
+  // Trim is orange while locked and green once Bean has the key, so it can be spotted from across the room.
   function texDoor(open) {
     const c = mkCanvas(T, T);
     const g = c.getContext('2d');
-    const body = open ? '#22a85a' : '#ff6d4d';
-    const dark = open ? '#16783f' : '#d4492e';
-    const light = open ? '#5be08f' : '#ff9a80';
-    g.fillStyle = body;
-    g.fillRect(0, 0, T, T);
-    g.fillStyle = dark;
-    g.fillRect(0, 0, 3, T);
-    g.fillRect(T - 3, 0, 3, T);
-    g.fillRect(0, 0, T, 3);
-    // panels
-    g.fillStyle = dark;
-    g.fillRect(8, 22, 20, 30);
-    g.fillRect(36, 22, 20, 30);
-    g.fillStyle = light;
-    g.fillRect(10, 24, 16, 26);
-    g.fillRect(38, 24, 16, 26);
-    g.fillStyle = body;
-    g.fillRect(11, 25, 14, 24);
-    g.fillRect(39, 25, 14, 24);
+    const box = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    const trim = open ? '#22a85a' : '#ff6d4d';
+    const trimLight = open ? '#5be08f' : '#ff9a80';
+    // ribbed siding
+    box('#b89a78', 0, 0, T, T);
+    for (let x = 3; x < T; x += 10) { box('#96795a', x, 0, 2, T); box('#d2b592', x + 2, 0, 1, T); }
+    // colored edge
+    box(trim, 0, 0, 4, T); box(trim, T - 4, 0, 4, T); box(trim, 0, 0, T, 4);
+    box(trimLight, 4, 4, 1, T); box(trimLight, T - 5, 4, 1, T);
     // sign
+    box(trim, 13, 3, 38, 12);
     g.fillStyle = '#fff';
-    g.fillRect(14, 6, 36, 12);
-    g.fillStyle = open ? '#16783f' : '#2a1640';
     g.font = 'bold 10px sans-serif';
     g.textAlign = 'center';
-    g.fillText(open ? 'GO!' : 'EXIT', 32, 16);
-    if (!open) {
-      // padlock
-      g.fillStyle = '#fde047';
-      g.fillRect(26, 34, 12, 10);
+    g.fillText(open ? 'GO!' : 'EXIT', 32, 13);
+    // door frame with screws
+    box('#15131a', 12, 17, 40, 41);
+    box('#3b3842', 13, 18, 38, 1);
+    for (const [x, y] of [[14, 20], [48, 20], [14, 54], [48, 54]]) box('#8d8a96', x, y, 2, 2);
+    if (open) {
+      // flap swung up, warm light, and somebody waiting on the other side
+      box('#ffe9a8', 18, 22, 28, 34);
+      box('#fff6d6', 21, 27, 22, 26);
+      box('#4a4654', 17, 20, 30, 5);
+      box('#7d7889', 17, 24, 30, 1);
+      box('#121016', 25, 40, 14, 16);
+      box('#121016', 23, 46, 18, 10);
+      box('#121016', 25, 36, 4, 5); box('#121016', 35, 36, 4, 5);
+      box('#7CFC8A', 27, 43, 3, 2); box('#7CFC8A', 34, 43, 3, 2);
+      box('#f49ac1', 31, 46, 2, 1);
+    } else {
+      // smoky flap with a paw print and a padlock
+      box('#4a4654', 18, 21, 28, 35);
+      box('#5d5869', 19, 22, 26, 32);
+      box('#77718a', 21, 24, 2, 26);
+      g.fillStyle = '#cab6e1';
+      for (const [x, y, r] of [[32, 35, 4], [26, 31, 2], [30, 28, 2], [34, 28, 2], [38, 31, 2]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
       g.strokeStyle = '#fde047';
       g.lineWidth = 2;
-      g.beginPath();
-      g.arc(32, 34, 4, Math.PI, 0);
-      g.stroke();
-      g.fillStyle = '#2a1640';
-      g.fillRect(31, 37, 2, 4);
-    } else {
-      g.fillStyle = 'rgba(255,255,255,0.35)';
-      g.fillRect(4, 4, T - 8, 2);
+      g.beginPath(); g.arc(32, 46, 3.5, Math.PI, 0); g.stroke();
+      box('#fde047', 27, 46, 10, 8);
+      box('#2a1640', 31, 48, 2, 4);
     }
-    g.fillStyle = '#fde047';
-    g.beginPath();
-    g.arc(56, 38, 2, 0, 7);
-    g.fill();
-    g.fillStyle = 'rgba(0,0,0,0.28)';
-    g.fillRect(0, 58, T, 6);
+    // purple step
+    box('#5a3aa0', 5, 58, T - 10, 6);
+    box('#7d5cc8', 5, 58, T - 10, 1);
     return c;
   }
 

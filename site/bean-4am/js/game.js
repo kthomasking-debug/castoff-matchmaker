@@ -494,7 +494,7 @@ function update(dt) {
         return;
       }
       if (doorMsgCd <= 0) {
-        showBanner('Door locked! Grab the Golden Catnip Key first!', 2.0);
+        showBanner('Cat door locked! Grab the Golden Catnip Key first!', 2.0);
         Snd.fx.locked();
         doorMsgCd = 1.8;
       }
@@ -579,7 +579,7 @@ function update(dt) {
       player.happyFlash = 0.6;
       Snd.fx.key(); // no meow: Bean is famously quiet
       floater(e.x, e.y, '+250', '#fde047');
-      showBanner('Catnip Key! Bean says nothing. Head to the orange door!', 3.2);
+      showBanner('Catnip Key! Bean says nothing. Head to the cat door!', 3.2);
     } else if (POWER_TIME[e.type] && dist < 0.55) {
       e.alive = false;
       player.powers[e.type] = POWER_TIME[e.type];
