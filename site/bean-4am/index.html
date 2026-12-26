@@ -147,7 +147,9 @@
     .spot-note { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.68rem; color: var(--lilac); margin-bottom: 8px; min-height: 1em; }
     .treat-joke { max-width: 440px; margin: 10px auto 4px; line-height: 1.4; }
     .treat-joke b { color: #ff6d4d; }
-    .treat-joke.hidden { display: none; }
+    .treat-joke.hidden, .btn.hidden { display: none; }
+    #endTop.can-retry #replayBtn { order: 3; background: none; border-color: transparent; color: var(--lilac); font-size: 0.8rem; padding: 6px 10px; box-shadow: none; text-decoration: underline; }
+    #endOverlay .treat-joke { margin: 4px auto 8px; }
     .treat-joke a { display: inline-block; padding: 8px 2px; color: #ff6d4d; font-weight: 700; text-decoration: underline; }
     .end-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; }
     .qr { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.72rem; color: var(--lilac); text-align: left; }
@@ -228,6 +230,7 @@
           It is 4:00 AM in the Castoff Cat Room. Bean has been seen being cute, and the cameras are out.
           Swat them all, grab each Golden Catnip Key, and reach the Forever Couch with your dignity.
         </p>
+        <button id="continueBtn" class="btn btn-play hidden" type="button"></button>
         <button id="startBtn" class="btn" type="button">START MISSION</button>
         <ul class="tips">
           <li><b>Swat yarn</b> at cameras and phones. Chain hits within 3 seconds for a combo.</li>
@@ -260,20 +263,23 @@
       <div id="endOverlay" class="overlay hidden">
         <h2 id="endTitle">FOREVER COUCH REACHED!</h2>
         <p id="endSub"></p>
+        <div class="end-actions" id="endTop">
+          <button id="retryBtn" class="btn btn-play hidden" type="button"></button>
+          <button id="replayBtn" class="btn btn-play" type="button">Play Again</button>
+          <a class="btn btn-sec" data-track="treat" href="https://treatva.onelink.me/rVix/GA447" target="_blank" rel="noopener">🦴 Play TREAT, feed our dogs</a>
+        </div>
+        <p class="treat-joke"><b>Dogs fed by this game: 0.</b> TREAT sends them real food.</p>
         <div id="endHi" class="hi-line"></div>
         <div id="albumTitle" class="album-title"></div>
         <div id="albumList" class="album-list"></div>
         <p class="meet">The real Castoff cats:</p>
         <div class="spot-list" id="spotList"></div>
         <div class="spot-note" id="spotNote"></div>
-        <p class="treat-joke"><b>Dogs fed by this game: 0.</b><br />Bean is fine with that. If you aren't, TREAT is a phone game that sends our dogs real food.</p>
         <div class="end-actions">
           <a id="adoptBtn" class="btn" data-track="adopt" href="https://new.shelterluv.com/matchme/adopt/CPRG/Cat?source=bean_4am" target="_blank" rel="noopener">Adopt a Cat</a>
-          <a class="btn btn-sec" data-track="treat" href="https://treatva.onelink.me/rVix/GA447" target="_blank" rel="noopener">🦴 Play TREAT, feed our dogs</a>
           <a class="btn btn-sec" data-track="foster" href="https://new.shelterluv.com/matchme/foster/CPRG/Cat?source=bean_4am" target="_blank" rel="noopener">Foster a Cat</a>
           <a class="btn btn-sec" data-track="list" href="https://www.castoffpetrescue.org/adopt-a-cat?source=bean_4am" target="_blank" rel="noopener">Our Adoptable Cats</a>
           <button id="shareBtn" class="btn btn-sec" type="button">Share Score</button>
-          <button id="replayBtn" class="btn btn-play" type="button">Play Again</button>
         </div>
         <div class="qr">
           <img src="images/qr_adopt.png" alt="QR code for the Castoff adoptable cats page" />
@@ -314,7 +320,7 @@
     </div>
 
     <footer class="footer">
-      <div>Original 1993-style HTML5 raycaster made for Castoff Pet Rescue. Textures, sprites and most sound effects are generated in code (no copyrighted WAD assets). Music: "I Knew a Guy", "Cool Vibes" and "Covert Affair" by Kevin MacLeod (incompetech.com), shortened to loop, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a>. Cat photos are real. Your high score is saved only in your own browser.</div>
+      <div>Original 1993-style HTML5 raycaster made for Castoff Pet Rescue. Textures, sprites and most sound effects are generated in code (no copyrighted WAD assets). Music: "I Knew a Guy", "Cool Vibes" and "Covert Affair" by Kevin MacLeod (incompetech.com), shortened to loop, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a>. Cat photos are real. Your high score and level are saved only in your own browser.</div>
       <div>Castoff Pet Rescue | 240 Patton Place, Blairsville, GA | <a href="https://castoffpetrescue.org/?source=bean_4am" target="_blank" rel="noopener">castoffpetrescue.org</a></div>
       <img src="images/charter_badge.png" alt="Responsible AI Charter" />
       <div>Proud supporter of the Charter for the Responsible Use of AI in Animal Welfare: <a href="https://bestfriends.org/charter" target="_blank" rel="noopener">bestfriends.org/charter</a></div>

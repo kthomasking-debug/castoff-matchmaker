@@ -54,6 +54,21 @@ let doorMsgCd = 0;
 let animalsData = null;
 const keys = { up: false, down: false, left: false, right: false, sl: false, sr: false };
 
+// Checkpoint: the level reached, kept in this browser. Private mode or blocked storage just means no Continue button.
+const SAVE_KEY = 'beanRunSave';
+let checkpoint = null;
+function readSave() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    const ok = s && Number.isInteger(s.level) && s.level > 0 && s.level < LEVELS.length && Number.isFinite(s.score) && Array.isArray(s.album);
+    return ok ? s : null;
+  } catch (_) { return null; }
+}
+function writeSave(s) {
+  checkpoint = s;
+  try { if (s) localStorage.setItem(SAVE_KEY, JSON.stringify(s)); else localStorage.removeItem(SAVE_KEY); } catch (_) { /* private mode */ }
+}
+
 function loadHi() {
   try { return parseInt(localStorage.getItem(HI_KEY) || '0', 10) || 0; } catch (_) { return 0; }
 }
@@ -193,6 +208,7 @@ function loadLevel(idx, keepHp) {
 }
 
 function startNewRun() {
+  writeSave(null);
   game.score = 0;
   game.kills = 0;
   game.totalTime = 0;
@@ -206,6 +222,24 @@ function startNewRun() {
   hideAll();
   window.countGame?.('started');
   track('start');
+}
+
+// Back to the start of the last level reached, with the score and photos from that moment and full Dignity
+function continueRun() {
+  if (!checkpoint) { startNewRun(); return; }
+  game.score = checkpoint.score;
+  game.kills = checkpoint.kills || 0;
+  game.totalTime = checkpoint.totalTime || 0;
+  album = checkpoint.album.map((i) => CAUGHT[i]).filter(Boolean);
+  hideCaught();
+  player = null;
+  loadLevel(checkpoint.level, false);
+  game.mode = 'play';
+  Snd.resume();
+  Snd.startMusic(level.theme.tempo, level.theme.track, level.theme.loop);
+  hideAll();
+  window.countGame?.('continued');
+  track('continue', { level: game.levelIdx + 1 });
 }
 
 // ---------- Combat ----------
@@ -612,6 +646,7 @@ function clearLevel() {
     $('lvlStats').appendChild(row);
   }
   $('nextBtn').textContent = last ? 'MEET REAL CATS' : 'NEXT LEVEL';
+  if (!last) writeSave({ level: game.levelIdx + 1, score: game.score, kills: game.kills, totalTime: game.totalTime, album: album.map((c) => CAUGHT.indexOf(c)) });
   $('lvlTreat').classList.toggle('hidden', last); // the end screen has its own TREAT button
   track('level_clear', { level: game.levelIdx + 1, score: game.score });
   hideAll();
@@ -732,6 +767,12 @@ function endGame(won) {
   $('endSub').textContent = won
     ? `Bean cleared all ${LEVELS.length} levels with ${game.score} points.${clean ? ' Nobody got a single photo. +1000 for perfect dignity.' : ''}`
     : `The photos are online now. Bean scored ${game.score} points and has retired to the top shelf. He has no comment.`;
+  if (won) writeSave(null);
+  const retry = !won && checkpoint;
+  $('retryBtn').classList.toggle('hidden', !retry);
+  $('endTop').classList.toggle('can-retry', !!retry);
+  if (retry) $('retryBtn').textContent = `Retry Level ${checkpoint.level + 1}`;
+  $('replayBtn').textContent = retry ? 'Start over at Level 1' : 'Play Again';
   renderAlbum();
   $('endHi').textContent = record ? `NEW HIGH SCORE: ${game.hi}` : `High score: ${game.hi}`;
   renderSpotlight();
@@ -865,6 +906,8 @@ function toggleMap() {
 
 $('startBtn').addEventListener('click', startNewRun);
 $('replayBtn').addEventListener('click', startNewRun);
+$('retryBtn').addEventListener('click', continueRun);
+$('continueBtn').addEventListener('click', continueRun);
 $('nextBtn').addEventListener('click', nextLevel);
 $('resumeBtn').addEventListener('click', () => togglePause(false));
 $('shareBtn').addEventListener('click', shareScore);
@@ -903,6 +946,12 @@ const logo = new Image();
 logo.onload = () => Art.buildWalls(logo);
 logo.src = 'images/cpr_logo.png';
 
+checkpoint = readSave();
+if (checkpoint) {
+  $('continueBtn').textContent = `CONTINUE: LEVEL ${checkpoint.level + 1}`;
+  $('continueBtn').classList.remove('hidden');
+  $('startBtn').textContent = 'START OVER';
+}
 $('hiTitle').textContent = game.hi ? `Your high score: ${game.hi}` : '';
 
 // Title screen backdrop: render level 1 behind the overlay
