@@ -26,7 +26,7 @@ const Snd = (() => {
   // Recorded sounds. Until one has loaded (or if it can't), the generated version plays instead.
   const samples = {};
   function loadSamples() {
-    for (const n of ['bean_purr', 'shutter']) {
+    for (const n of ['bean_purr', 'shutter', 'door_meow']) {
       if (samples[n]) continue;
       samples[n] = { buf: null };
       fetch(`audio/sfx/${n}.mp3`)
@@ -36,7 +36,7 @@ const Snd = (() => {
         .catch(() => {});
     }
   }
-  function sample(name, vol) {
+  function sample(name, vol, delay = 0) {
     const s = samples[name];
     if (!ctx || !s || !s.buf) return false;
     const src = ctx.createBufferSource();
@@ -45,7 +45,7 @@ const Snd = (() => {
     g.gain.value = vol;
     src.connect(g);
     g.connect(sfxGain);
-    src.start();
+    src.start(ctx.currentTime + delay);
     return true;
   }
 
@@ -161,6 +161,8 @@ const Snd = (() => {
     locked() { tone(160, 0.12, 'square', 0.08); tone(130, 0.14, 'square', 0.08, null, 0.1); },
     bounce() { tone(700, 0.05, 'triangle', 0.05, 1000); },
     windup() { tone(200, 0.3, 'sawtooth', 0.05, 420); },
+    // A cat from the real Castoff catio, calling as the door opens. Waits for the level-clear chime to finish.
+    doorMeow() { sample('door_meow', 0.9, 0.7); },
     clear() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.2, 'square', 0.1, null, i * 0.11)); },
     lose() { [392, 330, 262, 196].forEach((f, i) => tone(f, 0.28, 'sawtooth', 0.1, null, i * 0.2)); },
     meow() {

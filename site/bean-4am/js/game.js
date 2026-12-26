@@ -621,6 +621,7 @@ function clearLevel() {
   game.mode = 'between';
   Snd.stopMusic();
   Snd.fx.clear();
+  Snd.fx.doorMeow();
   const bonus = Math.max(0, Math.round(level.par - game.time)) * 10;
   game.score += 500 + bonus;
   updateHud();
