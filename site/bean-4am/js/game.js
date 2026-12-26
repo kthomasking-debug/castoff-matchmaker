@@ -577,10 +577,9 @@ function update(dt) {
       player.hasKey = true;
       game.score += 250;
       player.happyFlash = 0.6;
-      Snd.fx.key();
-      Snd.fx.meow();
+      Snd.fx.key(); // no meow: Bean is famously quiet
       floater(e.x, e.y, '+250', '#fde047');
-      showBanner('Got the Golden Catnip Key! Head to the orange Exit Door!', 3.2);
+      showBanner('Catnip Key! Bean says nothing. Head to the orange door!', 3.2);
     } else if (POWER_TIME[e.type] && dist < 0.55) {
       e.alive = false;
       player.powers[e.type] = POWER_TIME[e.type];

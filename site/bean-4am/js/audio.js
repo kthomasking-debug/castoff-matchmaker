@@ -165,29 +165,6 @@ const Snd = (() => {
     doorMeow() { sample('door_meow', 0.9, 0.7); },
     clear() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.2, 'square', 0.1, null, i * 0.11)); },
     lose() { [392, 330, 262, 196].forEach((f, i) => tone(f, 0.28, 'sawtooth', 0.1, null, i * 0.2)); },
-    meow() {
-      if (!ctx) return;
-      const t0 = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const lp = ctx.createBiquadFilter();
-      const g = ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(520, t0);
-      osc.frequency.linearRampToValueAtTime(900, t0 + 0.12);
-      osc.frequency.linearRampToValueAtTime(560, t0 + 0.38);
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(900, t0);
-      lp.frequency.linearRampToValueAtTime(2200, t0 + 0.14);
-      lp.frequency.linearRampToValueAtTime(800, t0 + 0.38);
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(0.11, t0 + 0.05);
-      g.gain.linearRampToValueAtTime(0.0001, t0 + 0.4);
-      osc.connect(lp);
-      lp.connect(g);
-      g.connect(sfxGain);
-      osc.start(t0);
-      osc.stop(t0 + 0.42);
-    },
     purr(secs = 2) { if (!beanPurr(secs)) tone(48, 0.8, 'sawtooth', 0.08); },
   };
 
