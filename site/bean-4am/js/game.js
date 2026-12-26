@@ -612,6 +612,7 @@ function clearLevel() {
     $('lvlStats').appendChild(row);
   }
   $('nextBtn').textContent = last ? 'MEET REAL CATS' : 'NEXT LEVEL';
+  $('lvlTreat').classList.toggle('hidden', last); // the end screen has its own TREAT button
   track('level_clear', { level: game.levelIdx + 1, score: game.score });
   hideAll();
   $('levelOverlay').classList.remove('hidden');
@@ -884,6 +885,7 @@ $('lookBtn').addEventListener('click', () => {
 $('sfxVol').addEventListener('input', (e) => { Snd.resume(); Snd.setSfxVol(e.target.value / 100); });
 $('musicVol').addEventListener('input', (e) => { Snd.resume(); Snd.setMusicVol(e.target.value / 100); });
 document.querySelector('[data-track="treat"]').addEventListener('click', () => window.countGame?.('treat-tap'));
+document.querySelector('[data-track="treat-level"]').addEventListener('click', () => window.countGame?.('treat-tap-level'));
 document.querySelectorAll('[data-track]').forEach((a) => a.addEventListener('click', () => track('click', { target: a.dataset.track })));
 
 // Show remembered sound settings

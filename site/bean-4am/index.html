@@ -147,6 +147,8 @@
     .spot-note { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.68rem; color: var(--lilac); margin-bottom: 8px; min-height: 1em; }
     .treat-joke { max-width: 440px; margin: 10px auto 4px; line-height: 1.4; }
     .treat-joke b { color: #ff6d4d; }
+    .treat-joke.hidden { display: none; }
+    .treat-joke a { display: inline-block; padding: 8px 2px; color: #ff6d4d; font-weight: 700; text-decoration: underline; }
     .end-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; }
     .qr { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.72rem; color: var(--lilac); text-align: left; }
     .qr img { width: 74px; height: 74px; background: #fff; border-radius: 6px; padding: 3px; }
@@ -170,6 +172,9 @@
       .bean-hero { width: 58px; height: 58px; margin-bottom: 4px; }
       .overlay { padding: 10px; }
       .overlay p { font-size: 0.8rem; margin-bottom: 6px; }
+      #levelOverlay .stat-box { margin: 2px 0; }
+      #levelOverlay .stat-row { padding-top: 2px; padding-bottom: 2px; }
+      #levelOverlay .treat-joke { margin: 2px auto 0; }
     }
     @media (prefers-reduced-motion: reduce) { #beanMug.hp-low { animation: none; } }
   </style>
@@ -241,6 +246,7 @@
         <h2 id="lvlTitle">LEVEL CLEARED!</h2>
         <div class="stat-box" id="lvlStats"></div>
         <button id="nextBtn" class="btn" type="button">NEXT LEVEL</button>
+        <p id="lvlTreat" class="treat-joke">Dogs fed so far: still 0. <a data-track="treat-level" href="https://treatva.onelink.me/rVix/GA447" target="_blank" rel="noopener">TREAT feeds real ones.</a></p>
       </div>
 
       <!-- PAUSED -->
