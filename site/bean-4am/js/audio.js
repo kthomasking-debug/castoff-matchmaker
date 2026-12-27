@@ -105,7 +105,7 @@ const Snd = (() => {
   function apply() {
     if (!ctx) return;
     sfxGain.gain.value = sfxOn ? sfxVol : 0;
-    musicGain.gain.value = musicOn ? musicVol * 0.7 : 0;
+    musicGain.gain.value = musicOn ? musicVol * 1.1 : 0;
   }
 
   function tone(freq, dur, type = 'square', vol = 0.09, slideTo = null, delay = 0, dest = null) {
