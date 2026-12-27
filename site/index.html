@@ -699,6 +699,7 @@
 
     <footer class="footer">
       <div>Every animal, photo, and bio fact is real. No personal info is collected in this game.</div>
+      <div>Music created with ElevenLabs AI music.</div>
       <div>Castoff Pet Rescue | 240 Patton Place, Blairsville, GA | (706) 400-7089</div>
       <img class="footer-badge" src="images/charter_badge.png" alt="Charter for the Responsible Use of AI in Animal Welfare" />
       <div>Proud supporter of the Charter for the Responsible Use of AI in Animal Welfare: <a href="https://bestfriends.org/charter" target="_blank" rel="noopener">bestfriends.org/charter</a></div>
@@ -729,13 +730,13 @@
           "miss_hint": "Socko needs an experienced adult-only, only-pet home with a tall fence because he can scale a 4-foot fence."
         },
         {
-          "id": "CPRG-A-39", "name": "Izzy", "species": "dog", "age": "4 years",
-          "photo": "images/izzy.jpg", "fee": "Rehoming fee: $300",
-          "tags": ["Adult-only", "Tall fence", "Treat-motivated"],
-          "blurb": "Smart, energetic American Foxhound who starts shy, then gives you 'I would do crimes for treats' eyes. Olympic-level yard jumper.",
-          "adopter_prompt": "Active adult household with a tall fenced yard and a fully stocked treat jar, looking for a clever, adventurous foxhound.",
-          "match_reason": "Izzy is an energetic, treat-motivated American Foxhound who thrives in an adult-only home with a tall fence to match her athletic hops!",
-          "miss_hint": "Izzy is a smart, adventurous foxhound who needs an adult-only home, lots of snacks, and a tall fence."
+          "id": "CPRG-A-1093", "name": "Cricket", "species": "dog", "age": "1 year",
+          "photo": "images/cricket.jpg", "fee": "Rehoming fee: $300",
+          "tags": ["Kid-friendly", "Dog-friendly", "Housetrained"],
+          "blurb": "One-year-old dog who is listed as good with kids, does well with other dogs, and is housetrained.",
+          "adopter_prompt": "Family with kids and a friendly resident dog, looking for a housetrained young dog to join them.",
+          "match_reason": "Cricket is housetrained, listed as good with kids, and does well with other dogs!",
+          "miss_hint": "Look for the dog who is good with kids, friendly with other dogs, and housetrained."
         },
         {
           "id": "CPRG-A-178", "name": "Dahlia", "species": "dog", "age": "5 years",
@@ -867,10 +868,51 @@
       $('bestLine').textContent = parts.join(' | ');
     }
 
+    // Music: made for this game with ElevenLabs. After the opening it repeats LOOP forever with no gap.
+    // The file is already quiet. It speeds up a little each round as the timer gets shorter.
+    const LOOP = [8.68399, 54.83844];
+    const ROUND_SPEED = [1, 1.02, 1.04, 1.06, 1.08, 1.1];
+    let musicStarted = false;
+    let musicBuf = null;
+    let musicSrc = null;
+    let musicGain = null;
+    const musicFile = fetch('audio/matchmaker_thinking.mp3').then((r) => { if (!r.ok) throw new Error('music'); return r.arrayBuffer(); }).catch(() => null);
+    function audio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+    function syncMusic() {
+      try {
+        if (!musicStarted) return;
+        const ac = audio();
+        if (muted || document.hidden) { ac.suspend(); return; }
+        ac.resume();
+        if (musicBuf && !musicSrc) {
+          musicGain = ac.createGain();
+          musicGain.connect(ac.destination);
+          musicSrc = ac.createBufferSource();
+          musicSrc.buffer = musicBuf;
+          musicSrc.loop = true;
+          [musicSrc.loopStart, musicSrc.loopEnd] = LOOP;
+          musicSrc.connect(musicGain);
+          musicSrc.start();
+        }
+      } catch (_) { /* the game works without music */ }
+    }
+    function loadMusic() {
+      musicFile.then((ab) => ab && new Promise((ok, no) => audio().decodeAudioData(ab.slice(0), ok, no)))
+        .then((buf) => { if (buf) { musicBuf = buf; syncMusic(); } }).catch(() => {});
+    }
+    function musicSpeed(rate) {
+      if (musicSrc) musicSrc.playbackRate.setTargetAtTime(relaxed ? 1 : rate, audioCtx.currentTime, 0.4);
+    }
+    function showMute() { $('muteBtn').textContent = muted ? 'Sound: Off' : 'Sound: On'; }
+    document.addEventListener('visibilitychange', syncMusic);
+
     function playTone(freq, dur, type = 'sine', gainVal = 0.14) {
       if (muted) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        audio();
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         osc.type = type;
@@ -985,6 +1027,8 @@
       $('gameScreen').classList.remove('hidden');
       $('streakWrap').classList.add('hidden');
       countGame('started');
+      if (!musicStarted) { musicStarted = true; loadMusic(); }
+      syncMusic();
       track('start', { daily: dailyMode, mode: selectedMode, relaxed });
 
       renderRound();
@@ -992,6 +1036,7 @@
 
     function startRoundTimer() {
       clearInterval(timerId);
+      musicSpeed(ROUND_SPEED[roundIdx] ?? 1.1);
       roundMaxTime = ROUND_TIMES[roundIdx] ?? 16;
       timeLeft = roundMaxTime;
       updateHud();
@@ -1150,6 +1195,7 @@
     }
 
     function finishGame() {
+      musicSpeed(1);
       clearInterval(timerId);
       $('gameScreen').classList.add('hidden');
       $('resultScreen').classList.remove('hidden');
@@ -1235,7 +1281,9 @@
 
     $('muteBtn').addEventListener('click', () => {
       muted = !muted;
-      $('muteBtn').textContent = muted ? 'Sound: Off' : 'Sound: On';
+      store('cprMatchmakerMuted', muted);
+      showMute();
+      syncMusic();
     });
 
     $('shareBtn').addEventListener('click', async () => {
@@ -1258,6 +1306,8 @@
     document.querySelectorAll('[data-track]').forEach((a) => a.addEventListener('click', () => track('click', { target: a.dataset.track })));
 
     setRelaxed(store(CM.relaxed) === true);
+    muted = store('cprMatchmakerMuted') === true;
+    showMute();
     renderBest();
     loadAnimals();
   </script>

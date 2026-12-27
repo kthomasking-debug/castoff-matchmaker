@@ -1,12 +1,30 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-27",
   "source": "Shelterluv live API (CPRG)",
   "counts": {
-    "total": 55,
+    "total": 53,
     "dogs": 15,
-    "cats": 40
+    "cats": 38
   },
   "animals": [
+    {
+      "id": "CPRG-A-835",
+      "name": "Adeline",
+      "species": "cat",
+      "age": "3 yrs",
+      "status": "Available In Shelter",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/ea15075be272690e67cab6ae51dc766c/087a8ea5f7ef01acd6efd061bc5e89f1.png",
+      "fee": "Ask us about rehoming details",
+      "curated": true,
+      "tags": [
+        "No other cats",
+        "Litter box trained"
+      ],
+      "blurb": "Adeline came to Castoff pregnant and raised her babies in foster care. Now it is her turn for a home. A volunteer filmed her enjoying head scratches and meowing.",
+      "adopter_prompt": "A home without other cats for a mother cat ready for her own family.",
+      "match_reason": "Adeline raised her babies in foster care and is ready for a home without other cats.",
+      "miss_hint": "Adeline needs a home without other cats."
+    },
     {
       "id": "CPRG-A-421",
       "name": "Bean",
@@ -65,25 +83,6 @@
       "miss_hint": "Dahlia is an athletic long-stay girl looking for an adult-only home as your only pet."
     },
     {
-      "id": "CPRG-A-39",
-      "name": "Izzy",
-      "species": "dog",
-      "age": "4 yrs",
-      "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/56f587bec122635fd0775ccb750f9ad5/0a8ff9a064d1f72b8df5bfa1b90d1c9a.jpg",
-      "fee": "Rehoming fee: $300",
-      "curated": true,
-      "tags": [
-        "Adult-only",
-        "Tall fence",
-        "Treat-motivated"
-      ],
-      "blurb": "Smart, energetic American Foxhound who starts shy, then gives you 'I would do crimes for treats' eyes. Olympic-level yard jumper.",
-      "adopter_prompt": "Active adult household with a tall fenced yard and a fully stocked treat jar, looking for a clever, adventurous foxhound.",
-      "match_reason": "Izzy is an energetic, treat-motivated American Foxhound who thrives in an adult-only home with a tall fence to match her athletic hops!",
-      "miss_hint": "Izzy is a smart, adventurous foxhound who needs an adult-only home, lots of snacks, and a tall fence."
-    },
-    {
       "id": "CPRG-A-569",
       "name": "Socko",
       "species": "dog",
@@ -122,24 +121,6 @@
       "miss_hint": "Sterling needs frequent potty breaks, a calm pace, and an only-pet home (CPR covers his medical care for life)."
     },
     {
-      "id": "CPRG-A-835",
-      "name": "Adeline",
-      "species": "cat",
-      "age": "3 yrs",
-      "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/ea15075be272690e67cab6ae51dc766c/087a8ea5f7ef01acd6efd061bc5e89f1.png",
-      "fee": "Ask us about rehoming details",
-      "curated": true,
-      "tags": [
-        "No other cats",
-        "Litter box trained"
-      ],
-      "blurb": "Adeline came to Castoff pregnant and raised her babies in foster care. Now it is her turn for a home. A volunteer filmed her enjoying head scratches and meowing.",
-      "adopter_prompt": "A home without other cats for a mother cat ready for her own family.",
-      "match_reason": "Adeline raised her babies in foster care and is ready for a home without other cats.",
-      "miss_hint": "Adeline needs a home without other cats."
-    },
-    {
       "id": "CPRG-A-985",
       "name": "Annie",
       "species": "cat",
@@ -152,7 +133,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Annie is adventurous, affectionate and playful. Her kennel memo says she gets along with other cats.",
+      "blurb": "7 mo cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits resident cats already at home.",
       "match_reason": "Annie is good with cats!",
       "miss_hint": "Check Annie's tags (Cat-friendly, Litter box trained) to spot her ideal match."
@@ -171,7 +152,7 @@
         "Cat-friendly",
         "Pets for Patriots"
       ],
-      "blurb": "Banjo is a sleek black cat whose shelter profile describes him as relaxed and good with people and other cats.",
+      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Pets for Patriots.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits a family with kids, resident cats already at home and a military veteran household.",
       "match_reason": "Banjo is listed as good with kids and is good with cats!",
       "miss_hint": "Check Banjo's tags (Kid-friendly, Cat-friendly, Pets for Patriots) to spot his ideal match."
@@ -190,7 +171,7 @@
         "Dog-friendly",
         "Cat-friendly"
       ],
-      "blurb": "Boo Boo is friendly and litter box trained. His kennel memo lists him as good with children, dogs and other cats.",
+      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Cat-friendly.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
       "match_reason": "Boo Boo is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Boo Boo's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot his ideal match."
@@ -201,7 +182,7 @@
       "species": "cat",
       "age": "4 yrs",
       "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/073b3c9b63c3f347c5d69a211a3d6bd5/51d29ecb497593426799d7563e3a830b.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/a4ffaaaf1ed0931c8871ff5f991b89ca/9b8cdf0581c5a7fbdfd643760bb000f2.png",
       "fee": "Rehoming fee: $100",
       "curated": false,
       "tags": [
@@ -209,48 +190,10 @@
         "Cat-friendly",
         "Pets for Patriots"
       ],
-      "blurb": "Boots is a shy gray-and-white cat looking for a calm home. He appreciates patience and a person who enjoys a cat’s quiet company.",
+      "blurb": "4 yrs cat available at Castoff Pet Rescue. Key traits: Adult-only, Cat-friendly, Pets for Patriots.",
       "adopter_prompt": "North Georgia adopter looking for a 4-year-old cat who fits a calm adults-only home, resident cats already at home and a military veteran household.",
       "match_reason": "Boots prefers an adult-only home and is good with cats!",
       "miss_hint": "Check Boots's tags (Adult-only, Cat-friendly, Pets for Patriots) to spot his ideal match."
-    },
-    {
-      "id": "CPRG-A-1145",
-      "name": "Cheddar Dills",
-      "species": "cat",
-      "age": "6 mo",
-      "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/bff4364c69de732dfc81adc15290e3d6/5e74f6a6bbed0818537519503d564614.png",
-      "fee": "Ask us about rehoming details",
-      "curated": false,
-      "tags": [
-        "Kid-friendly",
-        "Dog-friendly",
-        "Cat-friendly"
-      ],
-      "blurb": "Cheddar Dills is friendly, gentle and affectionate, with plenty of playful energy. His memo says he gets along with cats, dogs and children.",
-      "adopter_prompt": "North Georgia adopter looking for a 6-month-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
-      "match_reason": "Cheddar Dills is listed as good with kids and does well with other dogs!",
-      "miss_hint": "Check Cheddar Dills's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot his ideal match."
-    },
-    {
-      "id": "CPRG-A-1146",
-      "name": "Cheeto Dills",
-      "species": "cat",
-      "age": "6 mo",
-      "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/372919bb71d7ce483499391537188368/fd9a407bffc061fa63e714c81d4a1a08.jpeg",
-      "fee": "Ask us about rehoming details",
-      "curated": false,
-      "tags": [
-        "Kid-friendly",
-        "Dog-friendly",
-        "Cat-friendly"
-      ],
-      "blurb": "Cheeto Dills is adventurous, affectionate and gentle. His memo says he gets along with cats, dogs and children.",
-      "adopter_prompt": "North Georgia adopter looking for a 6-month-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
-      "match_reason": "Cheeto Dills is listed as good with kids and does well with other dogs!",
-      "miss_hint": "Check Cheeto Dills's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot his ideal match."
     },
     {
       "id": "CPRG-A-255",
@@ -265,7 +208,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "Cleo is a gentle girl who has been waiting at Castoff since May 2024 for a person of her own.",
+      "blurb": "3 yrs cat available at Castoff Pet Rescue. Key traits: Pets for Patriots, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 3-year-old cat who fits a military veteran household.",
       "match_reason": "Cleo is Pets for Patriots eligible!",
       "miss_hint": "Check Cleo's tags (Pets for Patriots, Litter box trained) to spot her ideal match."
@@ -274,7 +217,7 @@
       "id": "CPRG-A-1147",
       "name": "Daisy Dills",
       "species": "cat",
-      "age": "6 mo",
+      "age": "7 mo",
       "status": "Available In Shelter",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/a0be083eb5262bcd0ac1dcf1d5de6f29/84671bab6dc205c323c32b69c8b9acab.jpeg",
       "fee": "Ask us about rehoming details",
@@ -284,29 +227,28 @@
         "Dog-friendly",
         "Cat-friendly"
       ],
-      "blurb": "Daisy Dills is affectionate, friendly and huggable. Her memo says she gets along with cats, dogs and children.",
-      "adopter_prompt": "North Georgia adopter looking for a 6-month-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
+      "blurb": "7 mo cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Cat-friendly.",
+      "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
       "match_reason": "Daisy Dills is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Daisy Dills's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot her ideal match."
     },
     {
-      "id": "CPRG-A-919",
-      "name": "Dennis",
+      "id": "CPRG-A-986",
+      "name": "Eddie",
       "species": "cat",
-      "age": "8 mo",
-      "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/f14f4b65fdd2f8083489d4c43054f766/17f3df575fd9039569893ecca92e2950.png",
+      "age": "7 mo",
+      "status": "Available Foster",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/935e740141bac1e34f4de45b8352ca49/3b1936b77a58e467995e2d968e9d68c0.jpeg",
       "fee": "Rehoming fee: $150",
       "curated": false,
       "tags": [
-        "Kid-friendly",
-        "Dog-friendly",
-        "Cat-friendly"
+        "Cat-friendly",
+        "Litter box trained"
       ],
-      "blurb": "8 mo cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Cat-friendly.",
-      "adopter_prompt": "North Georgia adopter looking for a 8-month-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
-      "match_reason": "Dennis is listed as good with kids and does well with other dogs!",
-      "miss_hint": "Check Dennis's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot his ideal match."
+      "blurb": "7 mo cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
+      "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits resident cats already at home.",
+      "match_reason": "Eddie is good with cats!",
+      "miss_hint": "Check Eddie's tags (Cat-friendly, Litter box trained) to spot his ideal match."
     },
     {
       "id": "CPRG-A-259",
@@ -322,7 +264,7 @@
         "Cat-friendly",
         "Pets for Patriots"
       ],
-      "blurb": "Edwina likes to watch from a perch and get to know people on her own timeline. She is looking for a patient home.",
+      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Adult-only, Cat-friendly, Pets for Patriots.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits a calm adults-only home, resident cats already at home and a military veteran household.",
       "match_reason": "Edwina prefers an adult-only home and is good with cats!",
       "miss_hint": "Check Edwina's tags (Adult-only, Cat-friendly, Pets for Patriots) to spot her ideal match."
@@ -340,7 +282,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Eeyore is a friendly, gentle and playful tabby. Her memo says she gets along with other cats.",
+      "blurb": "5 mo cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 5-month-old cat who fits resident cats already at home.",
       "match_reason": "Eeyore is good with cats!",
       "miss_hint": "Check Eeyore's tags (Cat-friendly, Litter box trained) to spot her ideal match."
@@ -359,7 +301,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Emmy is an affectionate, gentle tabby who enjoys attention.",
+      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits a family with kids and resident cats already at home.",
       "match_reason": "Emmy is listed as good with kids and is good with cats!",
       "miss_hint": "Check Emmy's tags (Kid-friendly, Cat-friendly, Litter box trained) to spot her ideal match."
@@ -378,7 +320,7 @@
         "Cat-friendly",
         "Pets for Patriots"
       ],
-      "blurb": "Flower is semi-socialized and needs time to settle in. Her memo lists her as good with other cats and dogs.",
+      "blurb": "3 yrs cat available at Castoff Pet Rescue. Key traits: Dog-friendly, Cat-friendly, Pets for Patriots.",
       "adopter_prompt": "North Georgia adopter looking for a 3-year-old cat who fits a friendly resident dog already at home, resident cats already at home and a military veteran household.",
       "match_reason": "Flower does well with other dogs and is good with cats!",
       "miss_hint": "Check Flower's tags (Dog-friendly, Cat-friendly, Pets for Patriots) to spot her ideal match."
@@ -397,7 +339,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "George is a quiet, easygoing tuxedo cat who enjoys sharing a room without demanding constant attention.",
+      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Adult-only, Pets for Patriots, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits a calm adults-only home and a military veteran household.",
       "match_reason": "George prefers an adult-only home and is Pets for Patriots eligible!",
       "miss_hint": "Check George's tags (Adult-only, Pets for Patriots, Litter box trained) to spot his ideal match."
@@ -406,7 +348,7 @@
       "id": "CPRG-A-1061",
       "name": "Hitch",
       "species": "cat",
-      "age": "5 mo",
+      "age": "6 mo",
       "status": "Available Foster",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/5b2d71a535f9fc6638b5a02171eaa960/58b1f6efa444c7d13c702aae0cc58bac.jpg",
       "fee": "Rehoming fee: $150",
@@ -416,8 +358,8 @@
         "Dog-friendly",
         "Cat-friendly"
       ],
-      "blurb": "Hitch loves playing and snuggling, and enjoys sharing snacks. His memo says he is bonded with his brother MoonPie and is good with dogs.",
-      "adopter_prompt": "North Georgia adopter looking for a 5-month-old cat who fits a family with kids, a friendly resident dog already at home, resident cats already at home and room for a bonded best-friend pair.",
+      "blurb": "6 mo cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Cat-friendly.",
+      "adopter_prompt": "North Georgia adopter looking for a 6-month-old cat who fits a family with kids, a friendly resident dog already at home, resident cats already at home and room for a bonded best-friend pair.",
       "match_reason": "Hitch is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Hitch's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot his ideal match."
     },
@@ -427,7 +369,7 @@
       "species": "cat",
       "age": "7 mo",
       "status": "Available Foster",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/e119565e992859140cf9deb490a05eee/7613a48cfbca0cb32d50679aacf36077.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/4c0fe31ebb50b28092e4e86aec8b25b0/486d6beeb98b1759ae748d908fbefe9e.jpeg",
       "fee": "Rehoming fee: $150",
       "curated": false,
       "tags": [
@@ -435,7 +377,7 @@
         "Dog-friendly",
         "Cat-friendly"
       ],
-      "blurb": "Jade has been enjoying foster care. Her foster reports that she has come out of her shell and now lets people hold and pet her.",
+      "blurb": "7 mo cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Cat-friendly.",
       "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
       "match_reason": "Jade is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Jade's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot her ideal match."
@@ -444,7 +386,7 @@
       "id": "CPRG-A-1084",
       "name": "Jelly",
       "species": "cat",
-      "age": "7 mo",
+      "age": "8 mo",
       "status": "Available In Shelter",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/5355b051499ce6f95d965dcd5f176b5b/9a481ad7607a08b05dcf57ff27e0fe45.jpeg",
       "fee": "Rehoming fee: $150",
@@ -453,28 +395,10 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Jelly is a sleek black cat who is litter box trained and good with other cats, according to her kennel memo.",
-      "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits resident cats already at home.",
+      "blurb": "8 mo cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
+      "adopter_prompt": "North Georgia adopter looking for a 8-month-old cat who fits resident cats already at home.",
       "match_reason": "Jelly is good with cats!",
       "miss_hint": "Check Jelly's tags (Cat-friendly, Litter box trained) to spot her ideal match."
-    },
-    {
-      "id": "CPRG-A-982",
-      "name": "Lewis",
-      "species": "cat",
-      "age": "7 mo",
-      "status": "Available Foster",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/f87c808b9fe8f998499cee19c8b3190d/1b3185b03c5d3cf7639de873265a0268.jpeg",
-      "fee": "Rehoming fee: $150",
-      "curated": false,
-      "tags": [
-        "Cat-friendly",
-        "Litter box trained"
-      ],
-      "blurb": "Lewis is adventurous, affectionate and friendly. His memo says he likes being picked up and gets along with other cats.",
-      "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits resident cats already at home.",
-      "match_reason": "Lewis is good with cats!",
-      "miss_hint": "Check Lewis's tags (Cat-friendly, Litter box trained) to spot his ideal match."
     },
     {
       "id": "CPRG-A-965",
@@ -490,7 +414,7 @@
         "Dog-friendly",
         "Cat-friendly"
       ],
-      "blurb": "Livy has been living in foster care. Her memo lists her as good with children, dogs and other cats.",
+      "blurb": "7 mo cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Cat-friendly.",
       "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits a family with kids, a friendly resident dog already at home and resident cats already at home.",
       "match_reason": "Livy is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Livy's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot her ideal match."
@@ -508,7 +432,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Lola is a gentle, quiet tortoiseshell who enjoys having her own space. Her memo says she gets along with other cats.",
+      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits resident cats already at home.",
       "match_reason": "Lola is good with cats!",
       "miss_hint": "Check Lola's tags (Cat-friendly, Litter box trained) to spot her ideal match."
@@ -535,7 +459,7 @@
       "id": "CPRG-A-1077",
       "name": "MoonPie",
       "species": "cat",
-      "age": "4 mo",
+      "age": "5 mo",
       "status": "Available Foster",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/e6bef52bf24dd800d4111e308ad4bbf2/b3462b82de7c49dedb005e108de62409.jpg",
       "fee": "Rehoming fee: $150",
@@ -545,8 +469,8 @@
         "Cat-friendly",
         "Bonded pair"
       ],
-      "blurb": "MoonPie loves playing with his brother Hitch and curling up in a lap. His memo says the brothers are bonded and grew up around other cats and a dog.",
-      "adopter_prompt": "North Georgia adopter looking for a 4-month-old cat who fits a friendly resident dog already at home, resident cats already at home and room for a bonded best-friend pair.",
+      "blurb": "5 mo cat available at Castoff Pet Rescue. Key traits: Dog-friendly, Cat-friendly, Bonded pair.",
+      "adopter_prompt": "North Georgia adopter looking for a 5-month-old cat who fits a friendly resident dog already at home, resident cats already at home and room for a bonded best-friend pair.",
       "match_reason": "MoonPie does well with other dogs and is good with cats!",
       "miss_hint": "Check MoonPie's tags (Dog-friendly, Cat-friendly, Bonded pair) to spot his ideal match."
     },
@@ -564,7 +488,7 @@
         "Dog-friendly",
         "No cats"
       ],
-      "blurb": "Nona is playful, curious and likes being near her people. Her memo says she does well with children and can be selective about other cats.",
+      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, No cats.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits a family with kids, a friendly resident dog already at home and a cat-free home.",
       "match_reason": "Nona is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Nona's tags (Kid-friendly, Dog-friendly, No cats) to spot her ideal match."
@@ -582,7 +506,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Penny is a mature black cat looking for a peaceful home. Her kennel memo says she is good with other cats.",
+      "blurb": "8 yrs cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 8-year-old cat who fits resident cats already at home.",
       "match_reason": "Penny is good with cats!",
       "miss_hint": "Check Penny's tags (Cat-friendly, Litter box trained) to spot her ideal match."
@@ -591,7 +515,7 @@
       "id": "CPRG-A-1083",
       "name": "Puddin'",
       "species": "cat",
-      "age": "7 mo",
+      "age": "8 mo",
       "status": "Available In Shelter",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/36166b96f32b63b26cb35245fd5683d7/b304c8654e5083113479a1ac3a44c1ad.jpeg",
       "fee": "Rehoming fee: $150",
@@ -600,8 +524,8 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Puddin’ is a sleek black cat whose kennel memo says she is litter box trained and good with other cats.",
-      "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits resident cats already at home.",
+      "blurb": "8 mo cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
+      "adopter_prompt": "North Georgia adopter looking for a 8-month-old cat who fits resident cats already at home.",
       "match_reason": "Puddin' is good with cats!",
       "miss_hint": "Check Puddin''s tags (Cat-friendly, Litter box trained) to spot her ideal match."
     },
@@ -609,7 +533,7 @@
       "id": "CPRG-A-1081",
       "name": "Puddles",
       "species": "cat",
-      "age": "5 mo",
+      "age": "6 mo",
       "status": "Available Foster",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/bd635f23deea7a96bb6aaf1d67661edf/2df659dde97cd410ae482a5fa835b633.jpeg",
       "fee": "Rehoming fee: $150",
@@ -619,8 +543,8 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Puddles is a spunky torbie who has been living in foster care. Her memo lists her as good with children and other cats.",
-      "adopter_prompt": "North Georgia adopter looking for a 5-month-old cat who fits a family with kids and resident cats already at home.",
+      "blurb": "6 mo cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Litter box trained.",
+      "adopter_prompt": "North Georgia adopter looking for a 6-month-old cat who fits a family with kids and resident cats already at home.",
       "match_reason": "Puddles is listed as good with kids and is good with cats!",
       "miss_hint": "Check Puddles's tags (Kid-friendly, Cat-friendly, Litter box trained) to spot her ideal match."
     },
@@ -638,7 +562,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "River came to Castoff as a mother cat and raised her kittens. She is waiting for a home of her own.",
+      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits a family with kids and resident cats already at home.",
       "match_reason": "River is listed as good with kids and is good with cats!",
       "miss_hint": "Check River's tags (Kid-friendly, Cat-friendly, Litter box trained) to spot her ideal match."
@@ -668,7 +592,7 @@
       "species": "cat",
       "age": "2 yrs",
       "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/a0b8635b6d3f10090287b70717f3f9bf/fd36103787cfea376ecd84dd1c0ef345.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/f6b37b210678e679dd59a7dce74e691c/7617a39c81ac67826efb9f67d03f5e54.jpeg",
       "fee": "Rehoming fee: $100",
       "curated": false,
       "tags": [
@@ -676,7 +600,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "Rosie came to Castoff as a kitten and has spent her life at the rescue. She is waiting for a home of her own.",
+      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Pets for Patriots, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits resident cats already at home and a military veteran household.",
       "match_reason": "Rosie is good with cats and is Pets for Patriots eligible!",
       "miss_hint": "Check Rosie's tags (Cat-friendly, Pets for Patriots, Litter box trained) to spot her ideal match."
@@ -704,7 +628,7 @@
       "id": "CPRG-A-824",
       "name": "Shadow",
       "species": "cat",
-      "age": "11 mo",
+      "age": "1 yr",
       "status": "Available In Shelter",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/8b49c976b805d8b8a168e33bfbc4fa85/cc62cde8ed91f8949dd97988f490961f.jpeg",
       "fee": "Rehoming fee: $100",
@@ -713,8 +637,8 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "11 mo cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
-      "adopter_prompt": "North Georgia adopter looking for a 11-month-old cat who fits resident cats already at home.",
+      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
+      "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits resident cats already at home.",
       "match_reason": "Shadow is good with cats!",
       "miss_hint": "Check Shadow's tags (Cat-friendly, Litter box trained) to spot her ideal match."
     },
@@ -731,7 +655,7 @@
         "No cats",
         "Litter box trained"
       ],
-      "blurb": "Snowflake is a white cat looking for a quiet home where he can be the only cat.",
+      "blurb": "5 yrs cat available at Castoff Pet Rescue. Key traits: No cats, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 5-year-old cat who fits a cat-free home.",
       "match_reason": "Snowflake needs a cat-free home!",
       "miss_hint": "Check Snowflake's tags (No cats, Litter box trained) to spot his ideal match."
@@ -769,7 +693,7 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Stella is a gentle black-and-white cat who is bonded with Lola. Her kennel memo asks that they stay together.",
+      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits a family with kids and resident cats already at home.",
       "match_reason": "Stella is listed as good with kids and is good with cats!",
       "miss_hint": "Check Stella's tags (Kid-friendly, Cat-friendly, Litter box trained) to spot her ideal match."
@@ -787,7 +711,7 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "Sunbeam is a shy cat looking for a patient person who will give him time to feel safe.",
+      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Pets for Patriots, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits a military veteran household.",
       "match_reason": "Sunbeam is Pets for Patriots eligible!",
       "miss_hint": "Check Sunbeam's tags (Pets for Patriots, Litter box trained) to spot his ideal match."
@@ -796,7 +720,7 @@
       "id": "CPRG-A-1160",
       "name": "Texaco",
       "species": "cat",
-      "age": "7 mo",
+      "age": "8 mo",
       "status": "Available In Shelter",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/ff726b139d1d849dbed6d1403d693674/5b964d306524e9474285b1f0dabd19dd.jpeg",
       "fee": "Rehoming fee: $150",
@@ -805,8 +729,8 @@
         "Cat-friendly",
         "Litter box trained"
       ],
-      "blurb": "Texaco is an adventurous, affectionate orange-and-white cat. His memo says he gets along with other cats.",
-      "adopter_prompt": "North Georgia adopter looking for a 7-month-old cat who fits resident cats already at home.",
+      "blurb": "8 mo cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
+      "adopter_prompt": "North Georgia adopter looking for a 8-month-old cat who fits resident cats already at home.",
       "match_reason": "Texaco is good with cats!",
       "miss_hint": "Check Texaco's tags (Cat-friendly, Litter box trained) to spot his ideal match."
     },
@@ -824,16 +748,34 @@
         "Pets for Patriots",
         "Litter box trained"
       ],
-      "blurb": "Toby was rescued after taking shelter under a car dashboard. Shelter notes describe him as semi-socialized and easily scared, so he needs patience.",
+      "blurb": "2 yrs cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Pets for Patriots, Litter box trained.",
       "adopter_prompt": "North Georgia adopter looking for a 2-year-old cat who fits resident cats already at home and a military veteran household.",
       "match_reason": "Toby is good with cats and is Pets for Patriots eligible!",
       "miss_hint": "Check Toby's tags (Cat-friendly, Pets for Patriots, Litter box trained) to spot his ideal match."
     },
     {
+      "id": "CPRG-A-548",
+      "name": "Traveler",
+      "species": "cat",
+      "age": "1 yr",
+      "status": "Available Foster",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/909c703a06d25693192824a3e42b73ec/46c49e120a7111a8b3e72d736ef66ec1.png",
+      "fee": "Rehoming fee: $100",
+      "curated": false,
+      "tags": [
+        "Cat-friendly",
+        "Litter box trained"
+      ],
+      "blurb": "1 yr cat available at Castoff Pet Rescue. Key traits: Cat-friendly, Litter box trained.",
+      "adopter_prompt": "North Georgia adopter looking for a 1-year-old cat who fits resident cats already at home.",
+      "match_reason": "Traveler is good with cats!",
+      "miss_hint": "Check Traveler's tags (Cat-friendly, Litter box trained) to spot his ideal match."
+    },
+    {
       "id": "CPRG-A-1192",
       "name": "Boyd",
       "species": "dog",
-      "age": "8 mo",
+      "age": "9 mo",
       "status": "Available In Shelter",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/5ccd65a6c81067cf2501a613f5cb2512/fa82a4eeef555a3937383e148c6ff74e.jpeg",
       "fee": "Rehoming fee: $300",
@@ -843,8 +785,8 @@
         "Dog-friendly",
         "No cats"
       ],
-      "blurb": "Boyd is a happy, playful and energetic dog who greets new people like friends.",
-      "adopter_prompt": "North Georgia adopter looking for a 8-month-old dog who fits a family with kids, a friendly resident dog already at home, a cat-free home and plenty of North Georgia road trips.",
+      "blurb": "9 mo dog available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, No cats.",
+      "adopter_prompt": "North Georgia adopter looking for a 9-month-old dog who fits a family with kids, a friendly resident dog already at home, a cat-free home and plenty of North Georgia road trips.",
       "match_reason": "Boyd is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Boyd's tags (Kid-friendly, Dog-friendly, No cats) to spot his ideal match."
     },
@@ -862,7 +804,7 @@
         "Only dog",
         "No cats"
       ],
-      "blurb": "Buddy Boy loves fetch and swimming. He is house-trained and needs a structured, adult-only home with people ready to help him feel secure.",
+      "blurb": "3 yrs dog available at Castoff Pet Rescue. Key traits: Adult-only, Only dog, No cats.",
       "adopter_prompt": "North Georgia adopter looking for a 3-year-old dog who fits a calm adults-only home, no other dogs in the house, a cat-free home and a military veteran household.",
       "match_reason": "Buddy Boy prefers an adult-only home and wants to be your only dog!",
       "miss_hint": "Check Buddy Boy's tags (Adult-only, Only dog, No cats) to spot his ideal match."
@@ -871,7 +813,7 @@
       "id": "CPRG-A-391",
       "name": "Chester",
       "species": "dog",
-      "age": "2 yrs",
+      "age": "3 yrs",
       "status": "Available Foster",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/caa1e50f850af82519140c043f0a529c/d8db704908b3ef34c9805510dc3f84ca.jpeg",
       "fee": "Rehoming fee: $200",
@@ -881,8 +823,8 @@
         "Dog-friendly",
         "Bonded pair"
       ],
-      "blurb": "Chester is the laid-back half of a bonded Great Pyrenees pair. He and his brother Cooper must be adopted together and need a tall, secure fence.",
-      "adopter_prompt": "North Georgia adopter looking for a 2-year-old dog who fits a family with kids, a friendly resident dog already at home and room for a bonded best-friend pair.",
+      "blurb": "3 yrs dog available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Bonded pair.",
+      "adopter_prompt": "North Georgia adopter looking for a 3-year-old dog who fits a family with kids, a friendly resident dog already at home and room for a bonded best-friend pair.",
       "match_reason": "Chester is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Chester's tags (Kid-friendly, Dog-friendly, Bonded pair) to spot his ideal match."
     },
@@ -890,17 +832,17 @@
       "id": "CPRG-A-390",
       "name": "Cooper",
       "species": "dog",
-      "age": "2 yrs",
+      "age": "3 yrs",
       "status": "Available Foster",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/fc6387a231fe773d0d684765d0757a3e/641732ffd3565c77ceffb775aaea289c.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/c6475e5efa2131142f9e75b5f0491900/43b2c75216bb0f65f37be50db5426b8a.jpeg",
       "fee": "Rehoming fee: $200",
       "curated": false,
       "tags": [
         "Kid-friendly",
         "Dog-friendly"
       ],
-      "blurb": "Cooper is a watchful Great Pyrenees who is bonded with his brother Chester. They must be adopted together and need a tall, secure fence.",
-      "adopter_prompt": "North Georgia adopter looking for a 2-year-old dog who fits a family with kids and a friendly resident dog already at home.",
+      "blurb": "3 yrs dog available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly.",
+      "adopter_prompt": "North Georgia adopter looking for a 3-year-old dog who fits a family with kids and a friendly resident dog already at home.",
       "match_reason": "Cooper is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Cooper's tags (Kid-friendly, Dog-friendly) to spot his ideal match."
     },
@@ -918,7 +860,7 @@
         "Dog-friendly",
         "Housetrained"
       ],
-      "blurb": "Cricket is an affectionate, energetic and playful coonhound with a gentle disposition.",
+      "blurb": "1 yr dog available at Castoff Pet Rescue. Key traits: Kid-friendly, Dog-friendly, Housetrained.",
       "adopter_prompt": "North Georgia adopter looking for a 1-year-old dog who fits a family with kids and a friendly resident dog already at home.",
       "match_reason": "Cricket is listed as good with kids and does well with other dogs!",
       "miss_hint": "Check Cricket's tags (Kid-friendly, Dog-friendly, Housetrained) to spot his ideal match."
@@ -943,6 +885,24 @@
       "miss_hint": "Check Damon's tags (No cats, Loves car rides, Great on leash) to spot his ideal match."
     },
     {
+      "id": "CPRG-A-1248",
+      "name": "Fenrir",
+      "species": "dog",
+      "age": "1 yr",
+      "status": "Available Foster",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/7d181eba78d610fdb422dd5446ebe841/96f54602a098d556b0ad9f5eaa624bf0.jpeg",
+      "fee": "Rehoming fee: $300",
+      "curated": false,
+      "tags": [
+        "Loves car rides",
+        "Great on leash"
+      ],
+      "blurb": "1 yr dog available at Castoff Pet Rescue. Key traits: Loves car rides, Great on leash.",
+      "adopter_prompt": "North Georgia adopter looking for a 1-year-old dog who fits plenty of North Georgia road trips.",
+      "match_reason": "Fenrir loves riding in the car and walks well on a leash!",
+      "miss_hint": "Check Fenrir's tags (Loves car rides, Great on leash) to spot his ideal match."
+    },
+    {
       "id": "CPRG-A-1212",
       "name": "Ginger Plourde",
       "species": "dog",
@@ -956,10 +916,29 @@
         "Loves car rides",
         "Great on leash"
       ],
-      "blurb": "Ginger is a laid-back, affectionate dog who enjoys lounging near people.",
+      "blurb": "5 yrs dog available at Castoff Pet Rescue. Key traits: Housetrained, Loves car rides, Great on leash.",
       "adopter_prompt": "North Georgia adopter looking for a 5-year-old dog who fits plenty of North Georgia road trips.",
       "match_reason": "Ginger Plourde is already housetrained and loves riding in the car!",
       "miss_hint": "Check Ginger Plourde's tags (Housetrained, Loves car rides, Great on leash) to spot her ideal match."
+    },
+    {
+      "id": "CPRG-A-1254",
+      "name": "Gus M",
+      "species": "dog",
+      "age": "3 yrs",
+      "status": "Available Foster",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/9f4a276daa525b3129db106e1dbd955e/98052a8bd42f08ff4e180b24ce38cab8.jpg",
+      "fee": "Rehoming fee: $300",
+      "curated": false,
+      "tags": [
+        "Dog-friendly",
+        "Cat-friendly",
+        "Housetrained"
+      ],
+      "blurb": "3 yrs dog available at Castoff Pet Rescue. Key traits: Dog-friendly, Cat-friendly, Housetrained.",
+      "adopter_prompt": "North Georgia adopter looking for a 3-year-old dog who fits a friendly resident dog already at home, resident cats already at home and plenty of North Georgia road trips.",
+      "match_reason": "Gus M does well with other dogs and is good with cats!",
+      "miss_hint": "Check Gus M's tags (Dog-friendly, Cat-friendly, Housetrained) to spot his ideal match."
     },
     {
       "id": "CPRG-A-1250",
@@ -967,18 +946,18 @@
       "species": "dog",
       "age": "5 yrs",
       "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/e59376f8b90f8f7a19d4bf3c336986b7/1a05ce0758fdb22feb05a13d3b252752.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/b7d1e1784b71e66c2697cd6e5843c1bc/6ebf30faa4bbf34110ef0d2793ab29e6.png",
       "fee": "Rehoming fee: $300",
       "curated": false,
       "tags": [
         "Kid-friendly",
-        "Dog-friendly",
-        "Cat-friendly"
+        "Cat-friendly",
+        "Housetrained"
       ],
-      "blurb": "Jaxy is an affectionate dog who loves being close to his people and curling up with them.",
-      "adopter_prompt": "North Georgia adopter looking for a 5-year-old dog who fits a family with kids, a friendly resident dog already at home, resident cats already at home and plenty of North Georgia road trips.",
-      "match_reason": "Jaxy is listed as good with kids and does well with other dogs!",
-      "miss_hint": "Check Jaxy's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot his ideal match."
+      "blurb": "5 yrs dog available at Castoff Pet Rescue. Key traits: Kid-friendly, Cat-friendly, Housetrained.",
+      "adopter_prompt": "North Georgia adopter looking for a 5-year-old dog who fits a family with kids, resident cats already at home and plenty of North Georgia road trips.",
+      "match_reason": "Jaxy is listed as good with kids and is good with cats!",
+      "miss_hint": "Check Jaxy's tags (Kid-friendly, Cat-friendly, Housetrained) to spot his ideal match."
     },
     {
       "id": "CPRG-A-1220",
@@ -993,29 +972,10 @@
         "Dog-friendly",
         "Loves car rides"
       ],
-      "blurb": "Padre Reginald, or Reg for short, is a friendly, affectionate and smart dog waiting for a family.",
+      "blurb": "3 yrs dog available at Castoff Pet Rescue. Key traits: Dog-friendly, Loves car rides.",
       "adopter_prompt": "North Georgia adopter looking for a 3-year-old dog who fits a friendly resident dog already at home and plenty of North Georgia road trips.",
       "match_reason": "Padre Reginald does well with other dogs and loves riding in the car!",
       "miss_hint": "Check Padre Reginald's tags (Dog-friendly, Loves car rides) to spot his ideal match."
-    },
-    {
-      "id": "CPRG-A-1191",
-      "name": "Raylan",
-      "species": "dog",
-      "age": "9 mo",
-      "status": "Available In Shelter",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/c4d8f68bc54ce054f0d3829d0faacf72/42d27a501e846eeb0b89b5e16fe82973.jpeg",
-      "fee": "Rehoming fee: $300",
-      "curated": false,
-      "tags": [
-        "Kid-friendly",
-        "Dog-friendly",
-        "Cat-friendly"
-      ],
-      "blurb": "Raylan, also called Ray-Ray, is an active, playful and smart Border Collie mix.",
-      "adopter_prompt": "North Georgia adopter looking for a 9-month-old dog who fits a family with kids, a friendly resident dog already at home, resident cats already at home and plenty of North Georgia road trips.",
-      "match_reason": "Raylan is listed as good with kids and does well with other dogs!",
-      "miss_hint": "Check Raylan's tags (Kid-friendly, Dog-friendly, Cat-friendly) to spot his ideal match."
     },
     {
       "id": "CPRG-A-1202",
@@ -1031,7 +991,7 @@
         "Loves car rides",
         "Great on leash"
       ],
-      "blurb": "Sadie Rose is a sweet dog looking for a medical foster or adopter. Ask the shelter about her care needs.",
+      "blurb": "5 yrs dog available at Castoff Pet Rescue. Key traits: No cats, Loves car rides, Great on leash.",
       "adopter_prompt": "North Georgia adopter looking for a 5-year-old dog who fits a cat-free home and plenty of North Georgia road trips.",
       "match_reason": "Sadie Rose needs a cat-free home and loves riding in the car!",
       "miss_hint": "Check Sadie Rose's tags (No cats, Loves car rides, Great on leash) to spot her ideal match."
