@@ -647,7 +647,8 @@ function clearLevel() {
   }
   $('nextBtn').textContent = last ? 'MEET REAL CATS' : 'NEXT LEVEL';
   if (!last) writeSave({ level: game.levelIdx + 1, score: game.score, kills: game.kills, totalTime: game.totalTime, album: album.map((c) => CAUGHT.indexOf(c)) });
-  $('lvlTreat').classList.toggle('hidden', last); // the end screen has its own TREAT button
+  $('lvlTreat').classList.toggle('hidden', last); // the last level gets a button instead
+  $('lvlTreatBtn').classList.toggle('hidden', !last);
   track('level_clear', { level: game.levelIdx + 1, score: game.score });
   hideAll();
   $('levelOverlay').classList.remove('hidden');
