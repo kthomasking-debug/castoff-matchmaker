@@ -10,6 +10,26 @@ const ENEMY = {
 };
 const POWER_TIME = { laser: 8, zoom: 7, bounce: 10, blankey: 6 };
 const BLISS_TIME = 1.3;
+const MOUSE_STUN = 4;
+// Phones that can vibrate do (mostly Android, and only after a tap). The SFX button turns it off too.
+function buzz(pattern) { if (Snd.sfxOn) { try { navigator.vibrate?.(pattern); } catch (_) { /* not allowed here */ } } }
+
+// The toy mouse skitters about, and runs from Bean a little slower than he walks
+function updateMouse(m, dt) {
+  const dx = m.x - player.x;
+  const dy = m.y - player.y;
+  const near = Math.hypot(dx, dy) < 2.2;
+  m.turn = (m.turn || 0) - dt;
+  if (m.turn <= 0) {
+    m.dir = near ? Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.6 : Math.random() * Math.PI * 2;
+    m.turn = 0.25 + Math.random() * 0.45;
+  }
+  const step = (near ? 1.7 : 0.6) * dt;
+  const x = m.x;
+  const y = m.y;
+  moveEntity(m, Math.cos(m.dir) * step, Math.sin(m.dir) * step, 0.18);
+  if (Math.hypot(m.x - x, m.y - y) < step * 0.4) m.turn = 0; // bumped a wall
+}
 const FOE_NAME = { vac: 'vacuum', camera: 'camera', phone: 'phone', mega: 'Paparazzo' };
 // Real photos of Bean. Each time a camera gets him, one of these "goes online".
 const CAUGHT = [
@@ -257,6 +277,7 @@ function swat() {
     life: laser ? 0.9 : 1.3, bounces: bounce ? 3 : 0, dmg: laser ? 0.5 : 1,
   });
   if (laser) Snd.fx.zap(); else Snd.fx.swat();
+  buzz(25);
 }
 
 function killEnemy(e) {
@@ -307,6 +328,7 @@ function hurtPlayer(e) {
   player.combo.n = 0;
   player.combo.timer = 0;
   addShake(0.35);
+  buzz(snapped ? [120, 60, 120] : 200);
   if (snapped) {
     Snd.fx.shutter();
     const c = showCaught(player.bliss > 0);
@@ -553,8 +575,19 @@ function update(dt) {
       if (game.mode !== 'play') return;
       continue;
     }
+    if (e.type === 'mouse') updateMouse(e, dt);
     const dist = Math.hypot(player.x - e.x, player.y - e.y);
-    if (e.type === 'scratch' && dist < 0.55) {
+    if (e.type === 'mouse' && dist < 0.55) {
+      e.alive = false;
+      game.score += 300;
+      player.happyFlash = 0.6;
+      for (const f of entities) if (f.def && f.alive) { f.stun = MOUSE_STUN; f.windup = 0; }
+      addShake(0.6);
+      Snd.fx.rattle();
+      buzz([60, 40, 60, 40, 60, 40, 60, 40, 300]);
+      floater(e.x, e.y, '+300', '#f9a8d4');
+      showBanner(`You caught the buzzing mouse! Everything shakes. Nothing can move for ${MOUSE_STUN} seconds.`, 2.8);
+    } else if (e.type === 'scratch' && dist < 0.55) {
       e.alive = false;
       game.score += 200;
       player.hp = Math.min(100, player.hp + 45);

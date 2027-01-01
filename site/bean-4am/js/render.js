@@ -164,6 +164,7 @@ function drawSprites(dirX, dirY, planeX, planeY, t) {
       spr = Art.SPR[kind];
       scale = kind === 'key' || kind === 'blankey' ? 0.5 : 0.42;
       z = 0.14 + Math.sin(t * 4 + e.x * 3) * 0.04;
+      if (kind === 'mouse') { scale = 0.38; z = Math.abs(Math.sin(t * 40)) * 0.02; halo = '#f9a8d4'; } // on the floor, buzzing
       if (kind === 'key') halo = '#fde047';
       else if (kind === 'laser') halo = '#ef4444';
       else if (kind === 'zoom') halo = '#fde047';
@@ -178,6 +179,7 @@ function drawSprites(dirX, dirY, planeX, planeY, t) {
     const top = bottom - drawH;
     let jitter = 0;
     if (e.windup > 0 || e.stun > 0) jitter = Math.sin(t * 60) * (w * 0.03);
+    if (kind === 'mouse') jitter = Math.sin(t * 90) * (w * 0.07);
     const x0 = Math.floor(screenX - w / 2 + jitter);
 
     if (kind !== 'shot') drawShadow(screenX, HALF + u / 2, w, ty);
@@ -207,7 +209,7 @@ function drawSprites(dirX, dirY, planeX, planeY, t) {
     ctx.globalAlpha = 1;
 
     // name the good stuff when it is close
-    const LABEL = { kibble: 'DRY FOOD', scratch: 'CHIN SCRATCH', blankey: 'BLANKEY' }[kind];
+    const LABEL = { kibble: 'DRY FOOD', scratch: 'CHIN SCRATCH', blankey: 'BLANKEY', mouse: 'BZZZ' }[kind];
     const mid = Math.floor(screenX);
     if (LABEL && ty < 3.2 && mid >= 0 && mid < W && ty < zBuf[mid]) {
       ctx.font = "bold 12px 'Courier New', monospace";

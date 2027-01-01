@@ -512,6 +512,18 @@ const Art = (() => {
     '....yy..........',
   ];
 
+  // A wind-up toy mouse that buzzes. Nose to the left, tail to the right.
+  const MOUSE_ROWS = [
+    '.....pp.........',
+    '....pppp........',
+    '....pggggg......',
+    '..gggggggggg....',
+    '.gkgggyygggggt..',
+    'pggggyyyyggggtt.',
+    '.ggggggggggg..t.',
+    '...kk....kk..tt.',
+  ];
+
   const SPR = {};
   function buildSprites() {
     const vp = { r: '#dc2626', R: '#7f1d1d', k: '#111827', g: '#d1d5db', G: '#9ca3af', y: '#facc15', w: '#ffffff' };
@@ -528,6 +540,7 @@ const Art = (() => {
     SPR.yarnBounce = makeSprite(YARN_ROWS, { o: '#6d3fa3', O: '#cab6e1' });
     SPR.yarnLaser = makeSprite(YARN_ROWS, { o: '#b91c1c', O: '#ffffff' });
     SPR.laser = makeSprite(LASER_ROWS, { r: '#ef4444', R: '#fecaca', k: '#111827', g: '#6b7280', w: '#e5e7eb' });
+    SPR.mouse = makeSprite(MOUSE_ROWS, { g: '#b7bcc9', p: '#f9a8d4', k: '#111827', y: '#ff6d4d', t: '#f472b6' });
     SPR.zoom = makeSprite(BOLT_ROWS, { y: '#fde047' });
     SPR.bounce = makeSprite(YARN_ROWS, { o: '#6d3fa3', O: '#cab6e1' });
     ['vac', 'camera', 'phone', 'mega'].forEach((k) => {

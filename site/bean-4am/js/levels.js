@@ -1,7 +1,8 @@
 'use strict';
 // Level data. Wall chars: # violet block, W catio wood, P poster wall (CPR logo), C couch cushion wall, D exit door.
 // Entity chars (sit on floor): S start, a camera, r phone, v vacuum (one per level), M the Paparazzo,
-// c dry food, h chin scratch, B pink blankey, k golden catnip key, l laser pointer, z zoomies, b bouncy yarn.
+// c dry food, h chin scratch, B pink blankey, k golden catnip key, l laser pointer, z zoomies, b bouncy yarn,
+// q the buzzing toy mouse.
 const LEVELS = [
   {
     name: 'LEVEL 1: THE CAT ROOM',
@@ -10,7 +11,7 @@ const LEVELS = [
     theme: { floor: 'tile', ceil: 'panels', floorA: [74, 62, 94], floorB: [62, 50, 82], tempo: 112, track: 'audio/bean_jazz_catroom.mp3', loop: 51.2001 },
     rows: [
       'P#############',
-      '#S....#k....c#',
+      '#S..q.#k....c#',
       '#.WW..#..WWW.#',
       '#.W.a.....W..#',
       '#.c.##.##....#',
@@ -30,7 +31,7 @@ const LEVELS = [
     theme: { floor: 'boards', ceil: 'sky', floorA: [118, 88, 62], floorB: [100, 74, 52], tempo: 124, track: 'audio/bean_jazz_catio.mp3', loop: 52.0405 },
     rows: [
       '################',
-      '#S...#....W...c#',
+      '#S.q.#....W...c#',
       '#..h.#....W..a.#',
       '#..c.......WWW.#',
       '###.####.......#',
@@ -50,7 +51,7 @@ const LEVELS = [
     theme: { floor: 'rug', ceil: 'beams', floorA: [96, 52, 70], floorB: [74, 38, 58], tempo: 134, track: 'audio/bean_jazz_boss.mp3', loop: 56.4674 },
     rows: [
       '##P#######P#######',
-      '#S..#.......#..c.#',
+      '#Sq.#.......#..c.#',
       '#.h.#..a....#....#',
       '#.c.....CC.r....k#',
       '#.####.....#####.#',
@@ -67,7 +68,7 @@ const LEVELS = [
 ];
 
 const TILE_CHARS = { '#': 1, W: 2, D: 3, C: 4, P: 5 };
-const ENTITY_CHARS = { a: 'camera', v: 'vac', r: 'phone', M: 'mega', c: 'kibble', h: 'scratch', B: 'blankey', k: 'key', l: 'laser', z: 'zoom', b: 'bounce' };
+const ENTITY_CHARS = { a: 'camera', v: 'vac', r: 'phone', M: 'mega', c: 'kibble', h: 'scratch', B: 'blankey', k: 'key', l: 'laser', z: 'zoom', b: 'bounce', q: 'mouse' };
 
 function parseLevel(def) {
   const h = def.rows.length;

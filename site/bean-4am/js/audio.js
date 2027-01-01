@@ -158,6 +158,8 @@ const Snd = (() => {
     key() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.14, 'square', 0.1, null, i * 0.08)); },
     power() { [392, 523, 659, 880].forEach((f, i) => tone(f, 0.09, 'triangle', 0.11, null, i * 0.05)); },
     hurt() { tone(180, 0.2, 'sawtooth', 0.12, 90); },
+    // the toy mouse's little motor
+    rattle() { [0, 0.07, 0.14, 0.21, 0.28, 0.35].forEach((d) => tone(92, 0.05, 'square', 0.1, 70, d)); },
     locked() { tone(160, 0.12, 'square', 0.08); tone(130, 0.14, 'square', 0.08, null, 0.1); },
     bounce() { tone(700, 0.05, 'triangle', 0.05, 1000); },
     windup() { tone(200, 0.3, 'sawtooth', 0.05, 420); },
